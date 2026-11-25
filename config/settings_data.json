@@ -1,0 +1,353 @@
+{
+  "current": "Treasury",
+  "presets": {
+    "Treasury": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F6F2E9",
+            "text": "#17223F",
+            "accent": "#7A5812",
+            "button": "#1B2E6E",
+            "button_label": "#F6F2E9"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#1B2E6E",
+            "text": "#F4EEDF",
+            "accent": "#D8B65E",
+            "button": "#D8B65E",
+            "button_label": "#14214F"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#ECE4D2",
+            "text": "#17223F",
+            "accent": "#715210",
+            "button": "#1B2E6E",
+            "button_label": "#F6F2E9"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FCFAF5",
+            "text": "#17223F",
+            "accent": "#7A5812",
+            "button": "#1B2E6E",
+            "button_label": "#FCFAF5"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#0F1B45",
+            "text": "#EFE7D2",
+            "accent": "#DDBE6C",
+            "button": "#DDBE6C",
+            "button_label": "#0F1B45"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#17223F",
+            "accent": "#7A5812",
+            "button": "#1B2E6E",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "body_scale": 100,
+      "page_width": 1350,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": true,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "search_popular": "Gold, Lapis, Rings, Pearl, Necklaces",
+      "type_heading_font": "gilda_display_n4",
+      "type_body_font": "figtree_n4",
+      "heading_scale": 100,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "0.8",
+      "animations": "subtle",
+      "corner_style": "sharp",
+      "card_style": "vitrine",
+      "spacing": "regular",
+      "type_scale": "balanced"
+    },
+    "Onyx": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#0F0E0D",
+            "text": "#EEE8DC",
+            "accent": "#CFAE6A",
+            "button": "#CFAE6A",
+            "button_label": "#0F0E0D"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#EEE8DC",
+            "text": "#0F0E0D",
+            "accent": "#7A5A1E",
+            "button": "#0F0E0D",
+            "button_label": "#EEE8DC"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1A1917",
+            "text": "#EEE8DC",
+            "accent": "#CFAE6A",
+            "button": "#EEE8DC",
+            "button_label": "#1A1917"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#24211C",
+            "text": "#F2ECDF",
+            "accent": "#E0C489",
+            "button": "#F2ECDF",
+            "button_label": "#24211C"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#2A1E1E",
+            "text": "#F3E7E3",
+            "accent": "#E3A99B",
+            "button": "#F3E7E3",
+            "button_label": "#2A1E1E"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#111111",
+            "accent": "#7A5A1E",
+            "button": "#111111",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "body_scale": 100,
+      "page_width": 1400,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": true,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "search_popular": "Rings, Necklaces, Earrings, Watches, Gold",
+      "type_heading_font": "gilda_display_n4",
+      "type_body_font": "montserrat_n4",
+      "heading_scale": 100,
+      "corner_radius": 0,
+      "button_style": "solid",
+      "card_ratio": "0.8",
+      "animations": "expressive",
+      "corner_style": "sharp",
+      "card_style": "overlay",
+      "spacing": "airy",
+      "type_scale": "bold"
+    },
+    "Rosette": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F7ECE8",
+            "text": "#2E1F1D",
+            "accent": "#94503F",
+            "button": "#2E1F1D",
+            "button_label": "#F7ECE8"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#2E1F1D",
+            "text": "#F7ECE8",
+            "accent": "#E8B4A2",
+            "button": "#F7ECE8",
+            "button_label": "#2E1F1D"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#EFDCD5",
+            "text": "#2E1F1D",
+            "accent": "#86473A",
+            "button": "#2E1F1D",
+            "button_label": "#EFDCD5"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F3E3D6",
+            "text": "#2E1F1D",
+            "accent": "#86473A",
+            "button": "#94503F",
+            "button_label": "#FFF8F5"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FBF6F3",
+            "text": "#2E1F1D",
+            "accent": "#94503F",
+            "button": "#2E1F1D",
+            "button_label": "#FBF6F3"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#111111",
+            "accent": "#7A3E31",
+            "button": "#111111",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "body_scale": 100,
+      "page_width": 1400,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": true,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "search_popular": "Rings, Necklaces, Earrings, Watches, Gold",
+      "type_heading_font": "gilda_display_n4",
+      "type_body_font": "nunito_sans_n4",
+      "heading_scale": 100,
+      "corner_radius": 12,
+      "button_style": "pill",
+      "card_ratio": "1",
+      "animations": "subtle",
+      "corner_style": "round",
+      "card_style": "framed",
+      "spacing": "regular",
+      "type_scale": "balanced"
+    },
+    "Verdant": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#F4F1E8",
+            "text": "#14261F",
+            "accent": "#7A5D22",
+            "button": "#14261F",
+            "button_label": "#F4F1E8"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#0F2A22",
+            "text": "#EFEBDD",
+            "accent": "#D4B26A",
+            "button": "#D4B26A",
+            "button_label": "#0F2A22"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E6E9DE",
+            "text": "#14261F",
+            "accent": "#5E4818",
+            "button": "#14261F",
+            "button_label": "#E6E9DE"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#16352B",
+            "text": "#EFEBDD",
+            "accent": "#D4B26A",
+            "button": "#EFEBDD",
+            "button_label": "#16352B"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#F2E9DA",
+            "text": "#2A2219",
+            "accent": "#7A5D22",
+            "button": "#2A2219",
+            "button_label": "#F2E9DA"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#111111",
+            "accent": "#5E4818",
+            "button": "#111111",
+            "button_label": "#FFFFFF"
+          }
+        }
+      },
+      "body_scheme": "scheme-1",
+      "drawer_scheme": "scheme-1",
+      "body_scale": 100,
+      "page_width": 1400,
+      "card_show_secondary": true,
+      "card_show_sizes": true,
+      "card_show_swatches": true,
+      "card_show_vendor": false,
+      "new_badge_days": 30,
+      "cart_type": "drawer",
+      "cart_note": true,
+      "currency_code_enabled": false,
+      "predictive_search": true,
+      "show_credit": true,
+      "palette": "custom",
+      "background_style": "solid",
+      "font_pairing": "custom",
+      "search_popular": "Rings, Necklaces, Earrings, Watches, Gold",
+      "type_heading_font": "gilda_display_n4",
+      "type_body_font": "karla_n4",
+      "heading_scale": 100,
+      "corner_radius": 4,
+      "button_style": "underline",
+      "card_ratio": "0.75",
+      "animations": "subtle",
+      "corner_style": "soft",
+      "card_style": "minimal",
+      "spacing": "regular",
+      "type_scale": "compact"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign pb_bk = 'pb.main_product.' | append: block.id | replace: '-', '_'
+  assign bt_heading = pb_bk | append: '_heading' | t
+  if bt_heading contains 'ranslation missing'
+    assign bt_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign bt_heading = block.settings.heading
+  endif
+  assign bt_engraving_label = pb_bk | append: '_engraving_label' | t
+  if bt_engraving_label contains 'ranslation missing'
+    assign bt_engraving_label = ''
+  endif
+  if block.settings.engraving_label != blank
+    assign bt_engraving_label = block.settings.engraving_label
+  endif
+  assign bt_engraving_placeholder = pb_bk | append: '_engraving_placeholder' | t
+  if bt_engraving_placeholder contains 'ranslation missing'
+    assign bt_engraving_placeholder = ''
+  endif
+  if block.settings.engraving_placeholder != blank
+    assign bt_engraving_placeholder = block.settings.engraving_placeholder
+  endif
+  assign bt_gift_wrap_label = pb_bk | append: '_gift_wrap_label' | t
+  if bt_gift_wrap_label contains 'ranslation missing'
+    assign bt_gift_wrap_label = ''
+  endif
+  if block.settings.gift_wrap_label != blank
+    assign bt_gift_wrap_label = block.settings.gift_wrap_label
+  endif
+  assign bt_gift_wrap_note = pb_bk | append: '_gift_wrap_note' | t
+  if bt_gift_wrap_note contains 'ranslation missing'
+    assign bt_gift_wrap_note = ''
+  endif
+  if block.settings.gift_wrap_note != blank
+    assign bt_gift_wrap_note = block.settings.gift_wrap_note
+  endif
+  assign bt_gift_message_label = pb_bk | append: '_gift_message_label' | t
+  if bt_gift_message_label contains 'ranslation missing'
+    assign bt_gift_message_label = ''
+  endif
+  if block.settings.gift_message_label != blank
+    assign bt_gift_message_label = block.settings.gift_message_label
+  endif
+-%}
+{%- comment -%}
+  Engraving and gift fields, sent as line item properties with the product form.
+  Params: block, product, form_id, section_id
+{%- endcomment -%}
+{%- liquid
+  assign engravable = block.settings.show_engraving
+  if engravable and block.settings.engraving_tag != blank
+    assign engravable = false
+    if product.tags contains block.settings.engraving_tag
+      assign engravable = true
+    endif
+  endif
+  if product.metafields.puabi.engravable != blank
+    assign engravable = product.metafields.puabi.engravable.value
+  endif
+  assign engraving_max = product.metafields.puabi.engraving_max.value | default: block.settings.engraving_max
+  assign field_base = 'Personal-' | append: section_id | append: '-' | append: block.id
+-%}
+{%- if engravable or block.settings.show_gift_wrap -%}
+  <div class="cl-personal" data-cl-personal {{ block.shopify_attributes }}>
+    {%- if bt_heading != blank -%}
+      <p class="cl-field__label cl-personal__heading">{{ bt_heading | escape }}</p>
+    {%- endif -%}
+    {%- if engravable -%}
+      <div class="cl-field cl-personal__engrave">
+        <label class="cl-small" for="{{ field_base }}-engraving">{{ bt_engraving_label | escape }}</label>
+        <input
+          class="cl-input"
+          type="text"
+          id="{{ field_base }}-engraving"
+          name="properties[{{ 'products.personal.engraving_property' | t }}]"
+          form="{{ form_id }}"
+          maxlength="{{ engraving_max }}"
+          autocomplete="off"
+          placeholder="{{ bt_engraving_placeholder | escape }}"
+          aria-describedby="{{ field_base }}-engraving-help"
+          data-cl-engrave
+        >
+        <p class="cl-personal__help cl-small cl-muted" id="{{ field_base }}-engraving-help">
+          {{ 'products.personal.characters' | t: count: engraving_max }}
+        </p>
+        {%- if block.settings.show_preview -%}
+          <p class="cl-personal__preview" aria-hidden="true"><span class="cl-personal__preview-label">{{ 'products.personal.preview' | t }}</span><span class="cl-personal__preview-text" data-cl-engrave-preview data-empty="{{ bt_engraving_placeholder | escape }}">{{ bt_engraving_placeholder | escape }}</span></p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if block.settings.show_gift_wrap -%}
+      <div class="cl-personal__gift">
+        <label class="cl-check" for="{{ field_base }}-wrap">
+          <input
+            type="checkbox"
+            id="{{ field_base }}-wrap"
+            name="properties[{{ 'products.personal.gift_wrap_property' | t }}]"
+            value="{{ 'products.personal.yes' | t }}"
+            form="{{ form_id }}"
+            data-cl-gift-toggle
+          >
+          <span>
+            {%- render 'icon', name: 'gift' -%}
+            {{ bt_gift_wrap_label | escape }}
+          </span>
+        </label>
+        {%- if bt_gift_wrap_note != blank -%}
+          <p class="cl-small cl-muted cl-personal__wrap-note">{{ bt_gift_wrap_note | escape }}</p>
+        {%- endif -%}
+        {%- if block.settings.show_gift_message -%}
+          <div class="cl-field cl-personal__message">
+            <label class="cl-small" for="{{ field_base }}-message">{{ bt_gift_message_label | escape }}</label>
+            <textarea
+              class="cl-input"
+              id="{{ field_base }}-message"
+              name="properties[{{ 'products.personal.gift_message_property' | t }}]"
+              form="{{ form_id }}"
+              rows="3"
+              maxlength="{{ block.settings.gift_message_max }}"
+              data-cl-gift-message
+            ></textarea>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

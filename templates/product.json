@@ -1,0 +1,122 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "eyebrow": "collection",
+            "size": "2",
+            "show_sku": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "rule": {
+          "type": "divider",
+          "settings": {
+            "style": "lozenge"
+          }
+        },
+        "picker": {
+          "type": "variant_picker",
+          "settings": {
+            "style": "chips",
+            "show_tiles": true,
+            "tile_options": "Metal, Stone, Gemstone, Finish"
+          }
+        },
+        "guide": {
+          "type": "size_guide",
+          "settings": {
+            "only_with_size": true
+          }
+        },
+        "personal": {
+          "type": "personalise",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_pickup": true
+          }
+        },
+        "assurance": {
+          "type": "assurance",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "materials": {
+          "type": "collapsible",
+          "settings": {
+            "source": "materials"
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "source": "shipping"
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "limit": 3
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "rule",
+        "picker",
+        "guide",
+        "personal",
+        "buy",
+        "assurance",
+        "description",
+        "materials",
+        "shipping",
+        "complementary"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "gallery_layout": "stage",
+        "thumbs": "side",
+        "zoom": "loupe",
+        "media_position": "start",
+        "media_width": "wide",
+        "colour_gallery": true,
+        "info_align": "center",
+        "info_frame": true,
+        "sticky_info": true,
+        "padding_top": "small",
+        "padding_bottom": "medium"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "limit": 4,
+        "columns": 4,
+        "layout": "grid",
+        "color_scheme": "scheme-3",
+        "padding_top": "large",
+        "padding_bottom": "large"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

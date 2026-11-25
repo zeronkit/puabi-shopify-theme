@@ -1,0 +1,52 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="cl-section cl-pad cl-page color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="cl-wrap cl-wrap--narrow">
+    <header class="cl-centre-head{% if section.settings.title_align == 'start' %} cl-centre-head--start{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}<p class="cl-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="cl-h1">{{ page.title | escape }}</h1>
+      <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+    </header>
+    <div class="cl-rte">{{ page.content }}</div>
+    {%- comment -%} A page with the handle contact gets a working form even on the default page template. {%- endcomment -%}
+    {%- if page.handle == 'contact' and template.suffix != 'contact' -%}
+      {%- form 'contact', class: 'cl-form cl-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="cl-notice cl-notice--success" role="status">{% render 'icon', name: 'check' %} {{ 'contact.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <div class="cl-notice cl-notice--error" role="alert" id="PageContact-errors">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="cl-contact__fields">
+          {% render 'contact-field', type: 'name', id: 'PageContact-name', form: form, form_id: 'PageContact', width: 'half' %}
+          {% render 'contact-field', type: 'email', id: 'PageContact-email', form: form, form_id: 'PageContact', width: 'half', required: true %}
+          {% render 'contact-field', type: 'message', id: 'PageContact-message', form: form, form_id: 'PageContact', width: 'full', required: true %}
+        </div>
+        <button type="submit" class="cl-button cl-button--primary">{{ 'contact.send' | t }}</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.page",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "t:labels.alignment",
+      "options": [
+        { "value": "center", "label": "t:options.center" },
+        { "value": "start", "label": "t:options.position_start" }
+      ],
+      "default": "center"
+    },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

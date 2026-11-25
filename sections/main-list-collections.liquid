@@ -1,0 +1,31 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="cl-section cl-collections-page color-{{ section.settings.color_scheme }}">
+  <div class="cl-wrap">
+    <header class="cl-centre-head">
+      <p class="cl-eyebrow">{{ 'collections.browse' | t }}</p>
+      <h1 class="cl-h1">{{ 'collections.all_title' | t }}</h1>
+      <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+    </header>
+    {%- paginate collections by 24 -%}
+      <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m2" role="list">
+        {%- for collection in collections -%}
+          {%- if collection.products_count > 0 -%}<li>{% render 'collection-card', collection: collection %}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collections_list",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["list-collections"] },
+  "settings": [
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

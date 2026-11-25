@@ -1,0 +1,84 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.main_blog.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+-%}
+{%- comment -%}
+  Journal: centred head with topic links, the newest story as a large feature on the first page, then a grid.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<section class="cl-section cl-pad cl-journal color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="cl-wrap">
+    <header class="cl-centre-head">
+      {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="cl-h1">{{ blog.title | escape }}</h1>
+      <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+      {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+        <nav aria-label="{{ 'blogs.tags' | t }}">
+          <ul class="cl-dots" role="list">
+            <li><a href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blogs.all' | t }}</a></li>
+            {%- for tag in blog.all_tags -%}
+              <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ tag | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </header>
+    {%- paginate blog.articles by section.settings.per_page -%}
+      {%- liquid
+        assign feature = false
+        if section.settings.feature_first and paginate.current_page == 1 and current_tags == blank and blog.articles.size > 1
+          assign feature = true
+        endif
+      -%}
+      {%- if feature -%}
+        {%- assign lead = blog.articles.first -%}
+        <article class="cl-feature">
+          {%- if lead.image -%}
+            <div class="cl-feature__media cl-bezel">
+              {% render 'image', image: lead.image, sizes: '(min-width: 990px) 55vw, 100vw', max: 1800, eager: true, alt: '' %}
+            </div>
+          {%- endif -%}
+          <div class="cl-feature__copy">
+            <p class="cl-eyebrow">{{ 'blogs.featured' | t }} &middot; {{ lead.published_at | time_tag: format: 'date' }}</p>
+            <h2 class="cl-h2 cl-feature__title"><a href="{{ lead.url }}">{{ lead.title | escape }}</a></h2>
+            <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+            <p class="cl-feature__excerpt">
+              {%- if lead.excerpt != blank -%}{{ lead.excerpt | strip_html | truncatewords: 40 }}{%- else -%}{{ lead.content | strip_html | truncatewords: 40 }}{%- endif -%}
+            </p>
+            <span class="cl-feature__more" aria-hidden="true">{{ 'blogs.read_more' | t }}</span>
+          </div>
+        </article>
+      {%- endif -%}
+      <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m1" role="list">
+        {%- for article in blog.articles -%}
+          {%- if feature and forloop.first -%}{%- continue -%}{%- endif -%}
+          <li>{% render 'article-card', article: article %}</li>
+        {%- else -%}
+          <li><p class="cl-muted">{{ 'blogs.empty' | t }}</p></li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.blog_posts",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["blog"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "checkbox", "id": "show_tags", "label": "t:labels.show_tags", "default": true },
+    { "type": "checkbox", "id": "feature_first", "label": "t:labels.feature_first", "default": true },
+    { "type": "range", "id": "per_page", "label": "t:labels.posts_per_page", "min": 3, "max": 24, "step": 1, "default": 10 },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

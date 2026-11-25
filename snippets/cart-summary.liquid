@@ -1,0 +1,56 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Order level discounts, subtotal and checkout buttons.
+  Params: form_id, show_note, note_label (optional), framed (boolean), assurances (array of short lines, optional)
+{%- endcomment -%}
+{%- if note_label == blank -%}{%- assign note_label = 'cart.note' | t -%}{%- endif -%}
+<div class="cl-summary{% if framed %} cl-bezel{% endif %}">
+  {%- if show_note -%}
+    <details class="cl-fold cl-summary__note"{% if cart.note != blank %} open{% endif %}>
+      <summary class="cl-fold__summary"><span>{{ note_label | escape }}</span>{% render 'icon', name: 'plus' %}</summary>
+      <label class="cl-visually-hidden" for="{{ form_id }}-note">{{ note_label | escape }}</label>
+      <textarea class="cl-input" id="{{ form_id }}-note" name="note" form="{{ form_id }}" rows="3" data-cl-note>{{ cart.note }}</textarea>
+    </details>
+  {%- endif -%}
+
+  {%- if cart.cart_level_discount_applications.size > 0 -%}
+    <ul class="cl-summary__discounts" role="list">
+      {%- for discount in cart.cart_level_discount_applications -%}
+        <li class="cl-discount">
+          <span>{{ discount.title | escape }}</span>
+          <span>-{{ discount.total_allocated_amount | money }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <p class="cl-summary__total">
+    <span>{{ 'cart.subtotal' | t }}</span>
+    <span>{{ cart.total_price | money_with_currency }}</span>
+  </p>
+  <p class="cl-small cl-muted">
+    {%- if cart.duties_included and cart.taxes_included -%}
+      {{ 'cart.duties_taxes_included' | t }}
+    {%- elsif cart.taxes_included -%}
+      {{ 'cart.taxes_included' | t }}
+    {%- else -%}
+      {{ 'cart.taxes_at_checkout' | t }}
+    {%- endif -%}
+  </p>
+
+  <button type="submit" name="checkout" form="{{ form_id }}" class="cl-button cl-button--primary cl-button--full">
+    {{ 'cart.checkout' | t }}
+  </button>
+
+  {%- if assurances.size > 0 -%}
+    <ul class="cl-assure" role="list">
+      {%- for line in assurances -%}
+        {%- if line != blank -%}<li>{{ line | escape }}</li>{%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if additional_checkout_buttons -%}
+    <div class="cl-summary__extra">{{ content_for_additional_checkout_buttons }}</div>
+  {%- endif -%}
+</div>

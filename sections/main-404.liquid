@@ -1,0 +1,94 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  404: a solitaire ring drawn in SVG whose stone glints, a search field, the store's busiest collections
+  and a row of new products. The glint only moves when motion is allowed.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign auto_list = ''
+  assign auto_count = 0
+  for c in collections limit: 30
+    if c.products_count > 0 and c.handle != 'all' and c.handle != 'frontpage' and auto_count < 6
+      assign auto_list = auto_list | append: c.handle | append: ','
+      assign auto_count = auto_count | plus: 1
+    endif
+  endfor
+  assign auto_handles = auto_list | split: ','
+  assign picks = section.settings.collection.products
+  if picks == blank or picks.size == 0
+    assign picks = collections.all.products | sort: 'published_at' | reverse
+  endif
+  assign heading = section.settings.heading
+  if heading == blank
+    assign heading = 'not_found.title' | t
+  endif
+-%}
+<section class="cl-section cl-pad color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="cl-wrap cl-404 cl-404--ring">
+    {%- if section.settings.show_art -%}
+      <div class="cl-404__ring" aria-hidden="true">
+        <svg viewBox="0 0 200 220" width="200" height="220" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M70 138h60v16H70zM55 154h90v16H55zM40 170h120v16H40z"/>
+          <path d="M40 194h120" opacity="0.45"/>
+          <path d="M72 30c0 52 56 52 56 0" stroke-dasharray="3 5"/>
+          <circle cx="100" cy="98" r="11" stroke-dasharray="3 5"/>
+          <path d="M100 69v18" stroke-dasharray="3 5"/>
+          <g class="cl-404__glint">
+            <path d="M152 52v16M144 60h16"/>
+          </g>
+          <g class="cl-404__glint cl-404__glint--late">
+            <path d="M46 84v12M40 90h12"/>
+          </g>
+        </svg>
+        <p class="pb-404__label">{{ 'pb.not_found.label' | t }}</p>
+      </div>
+    {%- endif -%}
+    <div class="cl-404__copy">
+      <p class="cl-404__code">404</p>
+      <h1 class="cl-h2">{{ heading | escape }}</h1>
+      <div class="cl-rule cl-404__rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+      <p class="cl-text--large cl-muted">{{ 'not_found.text' | t }}</p>
+      {% render 'search-form', id: 'NotFoundSearch', predictive: false %}
+      <a class="cl-button cl-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }} {% render 'icon', name: 'arrow' %}</a>
+    </div>
+
+    {%- if auto_handles.size > 0 -%}
+      <nav class="cl-search-block" aria-labelledby="NotFoundCollections-{{ section.id }}">
+        <h2 class="cl-eyebrow" id="NotFoundCollections-{{ section.id }}">{{ 'not_found.collections' | t }}</h2>
+        <ul class="cl-dots" role="list">
+          {%- for handle in auto_handles -%}
+            <li><a href="{{ collections[handle].url }}">{{ collections[handle].title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.show_products and picks.size > 0 -%}
+      <div class="cl-search-block">
+        <h2 class="cl-h3">{{ 'search.you_may_like' | t }}</h2>
+        <ul class="cl-grid cl-grid--4 cl-grid--m2" role="list">
+          {%- for product in picks limit: 4 -%}
+            <li>{% render 'product-card', product: product %}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.not_found",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["404"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "checkbox", "id": "show_art", "label": "t:labels.show_art", "default": true },
+    { "type": "checkbox", "id": "show_products", "label": "t:labels.show_products", "default": true },
+    { "type": "collection", "id": "collection", "label": "t:labels.collection", "info": "t:info.suggested_collection" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

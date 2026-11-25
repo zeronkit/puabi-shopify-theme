@@ -1,0 +1,213 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Vitrine gallery: one large stage with a thumbnail rail, colour filtering, close-up loupe and a lightbox.
+  When colour filtering is on, only the selected colour's media are shown:
+  1. media from the colour variant's featured image up to the next variant's featured image
+     (works in every language, because it uses the variants, not text),
+  2. otherwise media whose alt text names the colour after "in" ("Ring in rose gold", "Ring in gold, close-up"),
+  3. otherwise everything.
+  Params: product, variant, section_id,
+          layout ('stage' | 'stack'), colour_filter (boolean),
+          zoom ('loupe' | 'lightbox' | 'none'), thumbs ('side' | 'below' | 'none')
+{%- endcomment -%}
+{%- liquid
+  assign layout = layout | default: 'stage'
+  assign zoom = zoom | default: 'loupe'
+  assign thumbs = thumbs | default: 'side'
+  if layout != 'stage' or product.media.size < 2
+    assign thumbs = 'none'
+  endif
+  assign model_lines = product.metafields.puabi.model_info.value | newline_to_br | split: '<br />'
+  assign models = product.media | where: 'media_type', 'model'
+  assign locale_colour_names = 'products.option_names.colour' | t
+  assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ','
+  assign colour_index = -1
+  for option in product.options_with_values
+    assign option_name = option.name | downcase | strip
+    if option.values.first.swatch != blank or colour_names contains option_name
+      assign colour_index = forloop.index0
+      break
+    endif
+  endfor
+
+  assign selected = ''
+  assign markers = ''
+  if colour_filter and colour_index >= 0
+    assign selected = variant.options[colour_index] | downcase | strip
+    for v in product.variants limit: 250
+      if v.featured_media
+        assign marker_key = '|' | append: v.featured_media.position | append: ':'
+        unless markers contains marker_key
+          assign v_colour = v.options[colour_index] | downcase | strip
+          assign markers = markers | append: marker_key | append: v_colour
+        endunless
+      endif
+    endfor
+  endif
+  assign marker_list = markers | split: '|'
+
+  # Count matches to decide which rule applies.
+  assign alt_hits = 0
+  assign group_hits = 0
+  if selected != blank
+    for media in product.media
+      assign alt_colour = ''
+      assign alt_lower = media.alt | downcase | strip
+      if alt_lower contains ' in '
+        assign alt_colour = alt_lower | split: ' in ' | last | split: ',' | first | split: ' -' | first | split: ' –' | first | split: ' (' | first | strip
+      endif
+      if alt_colour == selected
+        assign alt_hits = alt_hits | plus: 1
+      endif
+      assign group = ''
+      assign best = 0
+      for marker in marker_list
+        assign marker_parts = marker | split: ':'
+        assign marker_position = marker_parts[0] | plus: 0
+        if marker_position > best and marker_position <= media.position
+          assign best = marker_position
+          assign group = marker_parts[1]
+        endif
+      endfor
+      if group == selected
+        assign group_hits = group_hits | plus: 1
+      endif
+    endfor
+  endif
+  assign rule = 'all'
+  if group_hits > 0
+    assign rule = 'group'
+  elsif alt_hits > 0
+    assign rule = 'alt'
+  endif
+  assign shown = 0
+  assign thumb_list = ''
+  if layout == 'stack'
+    assign sizes = '(min-width: 990px) 50vw, 100vw'
+  else
+    assign sizes = '(min-width: 990px) 46vw, 100vw'
+  endif
+-%}
+<div
+  class="cl-gallery cl-gallery--{{ layout }} cl-gallery--thumbs-{{ thumbs }}"
+  data-cl-gallery
+  data-colour-filter="{% if colour_filter and colour_index >= 0 %}true{% else %}false{% endif %}"
+  data-zoom="{{ zoom }}"
+>
+  {%- if product.media.size > 0 -%}
+    <div class="cl-gallery__stage">
+      <ol class="cl-gallery__sheet" role="list" aria-label="{{ 'products.media.gallery' | t }}" data-cl-stage tabindex="-1">
+        {%- for media in product.media -%}
+          {%- liquid
+            assign line = model_lines[forloop.index0] | strip
+            assign alt_colour = ''
+            assign alt_lower = media.alt | downcase | strip
+            if alt_lower contains ' in '
+              assign alt_colour = alt_lower | split: ' in ' | last | split: ',' | first | split: ' -' | first | split: ' –' | first | split: ' (' | first | strip
+            endif
+            assign group = ''
+            assign best = 0
+            for marker in marker_list
+              assign marker_parts = marker | split: ':'
+              assign marker_position = marker_parts[0] | plus: 0
+              if marker_position > best and marker_position <= media.position
+                assign best = marker_position
+                assign group = marker_parts[1]
+              endif
+            endfor
+            assign visible = true
+            if rule == 'alt' and alt_colour != selected
+              assign visible = false
+            elsif rule == 'group' and group != selected
+              assign visible = false
+            endif
+            assign eager = false
+            if visible
+              assign shown = shown | plus: 1
+              if shown == 1
+                assign eager = true
+              endif
+            endif
+          -%}
+          <li
+            class="cl-gallery__frame"
+            data-media-id="{{ media.id }}"
+            data-alt-colour="{{ alt_colour | escape }}"
+            data-group="{{ group | escape }}"
+            id="Media-{{ section_id }}-{{ media.id }}"
+            {% unless visible %}hidden{% endunless %}
+          >
+            <figure class="cl-gallery__figure">
+              <div class="cl-gallery__media cl-gallery__media--{{ media.media_type }}">
+                {%- if media.media_type == 'image' and zoom != 'none' -%}
+                  <button type="button" class="cl-gallery__zoom" data-cl-zoom aria-label="{{ 'products.media.zoom' | t }}">
+                    {% render 'media', media: media, title: product.title, sizes: sizes, eager: eager %}
+                  </button>
+                {%- else -%}
+                  {% render 'media', media: media, title: product.title, sizes: sizes, eager: eager %}
+                {%- endif -%}
+              </div>
+              {%- if line != blank -%}
+                <figcaption class="cl-gallery__caption">{{ line | escape }}</figcaption>
+              {%- endif -%}
+            </figure>
+          </li>
+          {%- if thumbs != 'none' -%}
+            {%- capture thumb -%}
+              <li data-thumb-for="{{ media.id }}"{% unless visible %} hidden{% endunless %}>
+                <button
+                  type="button"
+                  class="cl-gallery__thumb"
+                  data-cl-thumb="{{ media.id }}"
+                  aria-controls="Media-{{ section_id }}-{{ media.id }}"
+                  aria-label="{{ 'products.media.show_item' | t: number: forloop.index }}"
+                  {% if visible and shown == 1 %}aria-current="true"{% endif %}
+                >
+                  {%- if media.preview_image -%}
+                    {% render 'image', image: media.preview_image, sizes: '96px', max: 240, alt: '', class: 'cl-gallery__thumb-img' %}
+                  {%- endif -%}
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                    <span class="cl-gallery__thumb-badge">{% render 'icon', name: 'play' %}</span>
+                  {%- elsif media.media_type == 'model' -%}
+                    <span class="cl-gallery__thumb-badge">{% render 'icon', name: 'cube' %}</span>
+                  {%- endif -%}
+                </button>
+              </li>
+            {%- endcapture -%}
+            {%- assign thumb_list = thumb_list | append: thumb -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+
+      {%- if layout == 'stage' and product.media.size > 1 -%}
+        <button type="button" class="cl-gallery__arrow cl-gallery__arrow--prev" data-cl-stage-step="-1" aria-label="{{ 'products.media.previous' | t }}">{% render 'icon', name: 'back' %}</button>
+        <button type="button" class="cl-gallery__arrow cl-gallery__arrow--next" data-cl-stage-step="1" aria-label="{{ 'products.media.next' | t }}">{% render 'icon', name: 'chevron' %}</button>
+      {%- endif -%}
+      {%- if zoom == 'loupe' -%}
+        <p class="cl-gallery__hint" aria-hidden="true"><span class="cl-lozenge"></span><span class="cl-gallery__hint-hover">{{ 'products.media.zoom_hint' | t }}</span><span class="cl-gallery__hint-tap">{{ 'products.media.zoom_hint_tap' | t }}</span></p>
+      {%- endif -%}
+    </div>
+
+    {%- if thumbs != 'none' -%}
+      <ol class="cl-gallery__thumbs" role="list" aria-label="{{ 'products.media.thumbnails' | t }}">{{ thumb_list }}</ol>
+    {%- endif -%}
+
+    {%- if models.size > 0 -%}
+      <script type="application/json" data-cl-models>{{ models | json }}</script>
+    {%- endif -%}
+  {%- else -%}
+    <div class="cl-gallery__stage">
+      <div class="cl-gallery__frame"><div class="cl-gallery__media">{{ 'product-1' | placeholder_svg_tag: 'cl-placeholder' }}</div></div>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if zoom != 'none' -%}
+  <dialog class="cl-lightbox" id="Lightbox-{{ section_id }}" aria-label="{{ 'products.media.gallery' | t }}">
+    <div class="cl-lightbox__track" data-cl-lightbox-track tabindex="0"></div>
+    <p class="cl-lightbox__count" data-cl-lightbox-count aria-live="polite"></p>
+    <button type="button" class="cl-icon-button cl-lightbox__nav cl-lightbox__nav--prev" data-cl-lightbox-step="-1" aria-label="{{ 'products.media.previous' | t }}">{% render 'icon', name: 'back' %}</button>
+    <button type="button" class="cl-icon-button cl-lightbox__nav cl-lightbox__nav--next" data-cl-lightbox-step="1" aria-label="{{ 'products.media.next' | t }}">{% render 'icon', name: 'chevron' %}</button>
+    <button type="button" class="cl-icon-button cl-lightbox__close" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </dialog>
+{%- endif -%}

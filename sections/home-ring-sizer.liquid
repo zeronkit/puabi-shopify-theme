@@ -1,0 +1,187 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.home_ring_sizer.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'pb.home_ring_sizer.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'pb.home_ring_sizer.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+  assign t_button_label = 'pb.home_ring_sizer.button_label' | t
+  if section.settings.button_label != blank
+    assign t_button_label = section.settings.button_label
+  endif
+  assign t_link_label = 'pb.home_ring_sizer.link_label' | t
+  if section.settings.link_label != blank
+    assign t_link_label = section.settings.link_label
+  endif
+  assign t_drawer_title = 'pb.home_ring_sizer.drawer_title' | t
+  if section.settings.drawer_title != blank
+    assign t_drawer_title = section.settings.drawer_title
+  endif
+  assign t_steps = 'pb.home_ring_sizer.steps_html' | t
+  if section.settings.steps != blank
+    assign t_steps = section.settings.steps
+  endif
+  assign t_note = 'pb.home_ring_sizer.note_html' | t
+  if section.settings.note != blank
+    assign t_note = section.settings.note
+  endif
+-%}
+{%- comment -%}
+  Ring size guide: a band with a drawn sizing gauge and a button that opens a side drawer.
+  The drawer holds measuring steps, a millimetre converter and the size chart (one block per size).
+  With no size blocks, a standard chart (US 4 to 11) is shown so the drawer is never empty.
+  Each row is "US|UK|EU|diameter mm|circumference mm".
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'home.js' | asset_url }}" type="module"></script>
+{%- liquid
+  assign drawer_id = 'RingSizer-' | append: section.id
+  assign rows = ''
+  if section.blocks.size > 0
+    for block in section.blocks
+      assign row = block.settings.us | append: '|' | append: block.settings.uk | append: '|' | append: block.settings.eu | append: '|' | append: block.settings.diameter | append: '|' | append: block.settings.circumference
+      assign rows = rows | append: row | append: ';'
+    endfor
+  else
+    assign rows = '4|H 1/2|47|14.9|46.8;5|J 1/2|49|15.7|49.3;6|L 1/2|52|16.5|51.9;7|N 1/2|54|17.3|54.4;8|P 1/2|57|18.1|57.0;9|R 1/2|59|18.9|59.5;10|T 1/2|62|19.8|62.1;11|V 1/2|65|20.6|64.6'
+  endif
+  assign rows = rows | split: ';'
+-%}
+<section
+  class="cl-section cl-sizer color-{{ section.settings.color_scheme }}"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="cl-wrap cl-sizer__band">
+    <svg class="cl-sizer__gauge" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+      <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="120" cy="120" r="94" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/>
+      <circle cx="120" cy="120" r="76" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <circle cx="120" cy="120" r="58" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+      <circle cx="120" cy="120" r="40" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>
+      <path d="M8 120h224M120 8v224" stroke="currentColor" stroke-width=".5" opacity=".35"/>
+      <rect x="114" y="2" width="12" height="12" transform="rotate(45 120 8)" fill="var(--cl-accent)"/>
+    </svg>
+    <div class="cl-sizer__copy">
+      {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="cl-h2">{{ t_heading | escape }}</h2>
+      {%- if t_text != blank -%}<div class="cl-rte">{{ t_text }}</div>{%- endif -%}
+      <div class="cl-sizer__actions">
+        <button type="button" class="cl-button cl-button--primary" data-cl-open="{{ drawer_id }}" aria-haspopup="dialog">
+          {% render 'icon', name: 'ruler' %} {{ t_button_label | escape }}
+        </button>
+        {%- if t_link_label != blank and section.settings.link != blank -%}
+          <a class="cl-button cl-button--text" href="{{ section.settings.link }}">{{ t_link_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <dialog class="cl-drawer cl-sizer__drawer color-{{ settings.drawer_scheme }}" id="{{ drawer_id }}" aria-labelledby="{{ drawer_id }}-title">
+    <div class="cl-drawer__head">
+      <h2 class="cl-h4" id="{{ drawer_id }}-title">{{ t_drawer_title | escape }}</h2>
+      <button type="button" class="cl-icon-button" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="cl-drawer__body cl-sizer__body">
+      {%- if t_steps != blank -%}
+        <div class="cl-rte cl-sizer__steps">{{ t_steps }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.show_converter -%}
+        <cl-ring-sizer
+          class="cl-sizer__tool"
+          data-result="{{ 'sections.home.ring_result' | t: us: '[us]', uk: '[uk]', eu: '[eu]' | escape }}"
+          data-outside="{{ 'sections.home.ring_outside' | t | escape }}"
+          data-prompt="{{ 'sections.home.ring_prompt' | t | escape }}"
+        >
+          <div class="cl-field">
+            <label class="cl-field__label" for="{{ drawer_id }}-mode">{{ 'sections.home.ring_mode' | t }}</label>
+            <div class="cl-select">
+              <select id="{{ drawer_id }}-mode" data-cl-ring-mode>
+                <option value="circumference">{{ 'sections.home.ring_mode_circumference' | t }}</option>
+                <option value="diameter">{{ 'sections.home.ring_mode_diameter' | t }}</option>
+              </select>
+              {% render 'icon', name: 'down' %}
+            </div>
+          </div>
+          <div class="cl-field">
+            <label class="cl-field__label" for="{{ drawer_id }}-mm">{{ 'sections.home.ring_mm' | t }}</label>
+            <input class="cl-input" id="{{ drawer_id }}-mm" type="number" inputmode="decimal" min="10" max="80" step="0.1" data-cl-ring-input>
+          </div>
+          <p class="cl-sizer__result" role="status" data-cl-ring-result>{{ 'sections.home.ring_prompt' | t }}</p>
+        </cl-ring-sizer>
+      {%- endif -%}
+
+      <table class="cl-sizer__table">
+        <caption class="cl-visually-hidden">{{ t_drawer_title | escape }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">US</th>
+            <th scope="col">UK</th>
+            <th scope="col">EU</th>
+            <th scope="col">{{ 'sections.home.ring_diameter' | t }}</th>
+            <th scope="col">{{ 'sections.home.ring_circumference' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in rows -%}
+            {%- assign cells = row | split: '|' -%}
+            <tr data-cl-ring-row data-us="{{ cells[0] | escape }}" data-uk="{{ cells[1] | escape }}" data-eu="{{ cells[2] | escape }}" data-circ="{{ cells[4] | escape }}">
+              <th scope="row">{{ cells[0] | escape }}</th>
+              <td>{{ cells[1] | escape }}</td>
+              <td>{{ cells[2] | escape }}</td>
+              <td>{{ cells[3] | escape }}</td>
+              <td>{{ cells[4] | escape }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {%- if t_note != blank -%}<div class="cl-rte cl-small cl-muted">{{ t_note }}</div>{%- endif -%}
+    </div>
+  </dialog>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_ring_sizer",
+  "class": "cl-shopify-section",
+  "max_blocks": 24,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "text", "id": "link_label", "label": "t:labels.button_2_label" },
+    { "type": "url", "id": "link", "label": "t:labels.button_2_link" },
+    { "type": "header", "content": "t:labels.drawer" },
+    { "type": "text", "id": "drawer_title", "label": "t:labels.drawer_title" },
+    { "type": "richtext", "id": "steps", "label": "t:labels.steps" },
+    { "type": "checkbox", "id": "show_converter", "label": "t:labels.show_converter", "default": true },
+    { "type": "richtext", "id": "note", "label": "t:labels.note" },
+    { "type": "paragraph", "content": "t:info.ring_sizes" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-5" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "t:names.ring_size",
+      "settings": [
+        { "type": "text", "id": "us", "label": "t:labels.size_us", "default": "7" },
+        { "type": "text", "id": "uk", "label": "t:labels.size_uk", "default": "N 1/2" },
+        { "type": "text", "id": "eu", "label": "t:labels.size_eu", "default": "54" },
+        { "type": "text", "id": "diameter", "label": "t:labels.diameter_mm", "default": "17.3" },
+        { "type": "text", "id": "circumference", "label": "t:labels.circumference_mm", "default": "54.4" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:names.home_ring_sizer" }]
+}
+{% endschema %}

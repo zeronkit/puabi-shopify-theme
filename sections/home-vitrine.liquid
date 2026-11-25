@@ -1,0 +1,171 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.home_vitrine.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'pb.home_vitrine.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'pb.home_vitrine.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+  assign t_button_label = 'pb.home_vitrine.button_label' | t
+  if section.settings.button_label != blank
+    assign t_button_label = section.settings.button_label
+  endif
+  assign t_button_2_label = 'pb.home_vitrine.button_2_label' | t
+  if section.settings.button_2_label != blank
+    assign t_button_2_label = section.settings.button_2_label
+  endif
+  assign t_shelf_heading = 'pb.home_vitrine.shelf_heading' | t
+  if section.settings.shelf_heading != blank
+    assign t_shelf_heading = section.settings.shelf_heading
+  endif
+-%}
+{%- comment -%}
+  Vitrine hero: a centred display case. Copy sits between two framed photos (arch, oval or panel),
+  and a "shelf" of up to three real pieces rests on a gilt rule underneath.
+  Empty image pickers fall back to product photos from the shelf collection or the whole store.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign shelf_source = section.settings.shelf_collection
+  if shelf_source != blank and shelf_source.products_count > 0
+    assign shelf_products = shelf_source.products
+  else
+    assign shelf_products = collections.all.products | sort: 'published_at' | reverse
+  endif
+
+  # Collect fallback photos from products that have media.
+  assign fallback = ''
+  for candidate in shelf_products limit: 12
+    if candidate.featured_media
+      assign fallback = fallback | append: candidate.handle | append: ','
+    endif
+  endfor
+  assign fallback_handles = fallback | split: ','
+
+  assign image_start = section.settings.image_start
+  assign image_end = section.settings.image_end
+  if image_start == blank and fallback_handles[0] != blank
+    assign image_start = all_products[fallback_handles[0]].featured_media.preview_image
+  endif
+  if image_end == blank and fallback_handles[1] != blank
+    assign image_end = all_products[fallback_handles[1]].featured_media.preview_image
+  endif
+-%}
+<section
+  class="cl-vitrine cl-vitrine--{{ section.settings.frame_shape }} color-{{ section.settings.color_scheme }}"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+  aria-labelledby="VitrineTitle-{{ section.id }}"
+>
+  <div class="cl-wrap cl-vitrine__case">
+    <figure class="cl-vitrine__frame cl-vitrine__frame--start">
+      {%- if image_start != blank -%}
+        {% render 'image', image: image_start, sizes: '(min-width: 990px) 28vw, 50vw', eager: section.settings.eager, max: 1500 %}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'cl-placeholder' }}
+      {%- endif -%}
+    </figure>
+
+    <div class="cl-vitrine__copy">
+      {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="cl-display cl-vitrine__title" id="VitrineTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+      {%- if t_text != blank -%}<div class="cl-rte cl-vitrine__text">{{ t_text }}</div>{%- endif -%}
+      <div class="cl-vitrine__actions">
+        {%- if t_button_label != blank -%}
+          <a class="cl-button cl-button--primary" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ t_button_label | escape }}</a>
+        {%- endif -%}
+        {%- if t_button_2_label != blank -%}
+          <a class="cl-button cl-button--text" href="{{ section.settings.button_2_link | default: routes.collections_url }}">{{ t_button_2_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <figure class="cl-vitrine__frame cl-vitrine__frame--end">
+      {%- if image_end != blank -%}
+        {% render 'image', image: image_end, sizes: '(min-width: 990px) 22vw, 50vw', eager: section.settings.eager, max: 1200 %}
+      {%- else -%}
+        {{ 'product-2' | placeholder_svg_tag: 'cl-placeholder' }}
+      {%- endif -%}
+    </figure>
+  </div>
+
+  {%- if section.settings.show_shelf -%}
+    <div class="cl-wrap cl-vitrine__shelf">
+      <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+      {%- if t_shelf_heading != blank -%}
+        <h2 class="cl-vitrine__shelf-title">{{ t_shelf_heading | escape }}</h2>
+      {%- endif -%}
+      <ul class="cl-vitrine__pieces" role="list">
+        {%- if shelf_products.size > 0 -%}
+          {%- for piece in shelf_products limit: 3 -%}
+            <li class="cl-vitrine__piece">
+              <div class="cl-vitrine__thumb">
+                {%- if piece.featured_media -%}
+                  {% render 'image', image: piece.featured_media.preview_image, sizes: '96px', max: 240, alt: '' %}
+                {%- else -%}
+                  {{ 'product-3' | placeholder_svg_tag: 'cl-placeholder' }}
+                {%- endif -%}
+              </div>
+              <div>
+                <a class="cl-card__link cl-vitrine__piece-title" href="{{ piece.url }}">{{ piece.title | escape }}</a>
+                {% render 'price', product: piece %}
+              </div>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <li class="cl-vitrine__piece">
+              <div class="cl-vitrine__thumb">{{ 'product-4' | placeholder_svg_tag: 'cl-placeholder' }}</div>
+              <p class="cl-vitrine__piece-title">{{ 'products.placeholder_title' | t }}</p>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_vitrine",
+  "class": "cl-shopify-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "url", "id": "button_link", "label": "t:labels.link" },
+    { "type": "text", "id": "button_2_label", "label": "t:labels.button_2_label" },
+    { "type": "url", "id": "button_2_link", "label": "t:labels.button_2_link" },
+    { "type": "header", "content": "t:labels.image" },
+    { "type": "image_picker", "id": "image_start", "label": "t:labels.image_start", "info": "t:info.vitrine_images" },
+    { "type": "image_picker", "id": "image_end", "label": "t:labels.image_end" },
+    {
+      "type": "select",
+      "id": "frame_shape",
+      "label": "t:labels.frame_shape",
+      "options": [
+        { "value": "arch", "label": "t:options.frame_arch" },
+        { "value": "oval", "label": "t:options.frame_oval" },
+        { "value": "panel", "label": "t:options.frame_panel" }
+      ],
+      "default": "arch"
+    },
+    { "type": "checkbox", "id": "eager", "label": "t:labels.load_first", "default": true, "info": "t:info.load_first" },
+    { "type": "header", "content": "t:labels.shelf" },
+    { "type": "checkbox", "id": "show_shelf", "label": "t:labels.show_shelf", "default": true },
+    { "type": "text", "id": "shelf_heading", "label": "t:labels.shelf_heading" },
+    { "type": "collection", "id": "shelf_collection", "label": "t:labels.collection", "info": "t:info.shelf_collection" },
+    { "type": "header", "content": "t:labels.spacing_header" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "t:names.home_vitrine" }]
+}
+{% endschema %}

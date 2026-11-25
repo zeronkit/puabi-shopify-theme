@@ -1,0 +1,109 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_note_label = 'pb.main_cart.note_label' | t
+  if section.settings.note_label != blank
+    assign t_note_label = section.settings.note_label
+  endif
+  assign t_assurance_1 = 'pb.main_cart.assurance_1' | t
+  if section.settings.assurance_1 != blank
+    assign t_assurance_1 = section.settings.assurance_1
+  endif
+  assign t_assurance_2 = 'pb.main_cart.assurance_2' | t
+  if section.settings.assurance_2 != blank
+    assign t_assurance_2 = section.settings.assurance_2
+  endif
+  assign t_assurance_3 = 'pb.main_cart.assurance_3' | t
+  if section.settings.assurance_3 != blank
+    assign t_assurance_3 = section.settings.assurance_3
+  endif
+  assign t_suggestions_heading = 'pb.main_cart.suggestions_heading' | t
+  if section.settings.suggestions_heading != blank
+    assign t_suggestions_heading = section.settings.suggestions_heading
+  endif
+-%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign form_id = 'CartForm-' | append: section.id
+  assign assurances = ''
+  if section.settings.show_assurances
+    assign assurances = t_assurance_1 | append: '|' | append: t_assurance_2 | append: '|' | append: t_assurance_3 | split: '|'
+  endif
+  assign picks = section.settings.suggested_collection.products
+  if picks == blank or picks.size == 0
+    assign picks = collections.all.products | sort: 'published_at' | reverse
+  endif
+-%}
+<section class="cl-section cl-pad color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+  <cl-cart class="cl-wrap cl-cart" data-section-id="{{ section.id }}">
+    <div data-cl-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      <header class="cl-centre-head">
+        <p class="cl-eyebrow">{{ 'cart.eyebrow' | t }}</p>
+        <h1 class="cl-h1">{{ 'cart.title' | t }}</h1>
+        <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+        {%- if cart.item_count > 0 -%}
+          <p class="cl-cart__count">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+          <a class="cl-link-button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        {%- endif -%}
+      </header>
+      {%- if cart.item_count > 0 -%}
+        <div class="cl-cart__grid">
+          <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cl-cart__lines" novalidate>
+            {% render 'cart-lines', section_id: section.id %}
+            <noscript><button type="submit" class="cl-button cl-button--ghost" name="update">{{ 'cart.update' | t }}</button></noscript>
+          </form>
+          {% render 'cart-summary',
+            form_id: form_id,
+            show_note: settings.cart_note,
+            note_label: t_note_label,
+            framed: true,
+            assurances: assurances
+          %}
+        </div>
+      {%- else -%}
+        <div class="cl-cart-empty">
+          <p class="cl-h3">{{ 'cart.empty' | t }}</p>
+          <p class="cl-cart-empty__text">{{ 'cart.empty_text' | t }}</p>
+          <a class="cl-button cl-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+        {%- if section.settings.show_suggestions and picks.size > 0 -%}
+          <div class="cl-cart-picks">
+            <div class="cl-cart-picks__head">
+              <p class="cl-eyebrow">{{ 'cart.suggestions' | t }}</p>
+              {%- if t_suggestions_heading != blank -%}
+                <h2 class="cl-h2">{{ t_suggestions_heading | escape }}</h2>
+              {%- endif -%}
+            </div>
+            <ul class="cl-grid cl-grid--4 cl-grid--m2" role="list">
+              {%- for product in picks limit: 4 -%}
+                <li>{% render 'product-card', product: product %}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </cl-cart>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.cart",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "text", "id": "note_label", "label": "t:labels.note_label", "info": "t:info.note_label" },
+    { "type": "checkbox", "id": "show_assurances", "label": "t:labels.show_assurances", "default": true },
+    { "type": "text", "id": "assurance_1", "label": "t:labels.assurance_1" },
+    { "type": "text", "id": "assurance_2", "label": "t:labels.assurance_2" },
+    { "type": "text", "id": "assurance_3", "label": "t:labels.assurance_3" },
+    { "type": "header", "content": "t:labels.empty_cart" },
+    { "type": "checkbox", "id": "show_suggestions", "label": "t:labels.show_suggestions", "default": true },
+    { "type": "text", "id": "suggestions_heading", "label": "t:labels.heading" },
+    { "type": "collection", "id": "suggested_collection", "label": "t:labels.suggested_collection", "info": "t:info.suggested_collection" },
+    { "type": "header", "content": "t:labels.spacing" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

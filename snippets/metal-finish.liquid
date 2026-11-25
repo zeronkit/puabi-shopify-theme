@@ -1,0 +1,32 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Outputs a CSS background for a metal or stone name, or nothing when the name is unknown.
+  Whole names in the shopper's language are mapped to English first (see "metal_map" in the locale files).
+  Param: name
+{%- endcomment -%}
+{%- liquid
+  assign name = name | downcase | strip
+  assign metal_map = 'products.metal_map' | t | split: ','
+  for pair in metal_map
+    assign pair_parts = pair | split: ':'
+    assign pair_key = pair_parts[0] | strip | downcase
+    if pair_key != blank and name == pair_key
+      assign name = pair_parts[1] | strip
+      break
+    endif
+  endfor
+-%}
+{%- if name contains 'rose' -%}linear-gradient(135deg, #F6D3C4, #D9967E 45%, #F2C2AE 70%, #B9735D)
+{%- elsif name contains 'white gold' or name contains 'platinum' -%}linear-gradient(135deg, #F4F4F2, #C9CBCD 45%, #EDEDEB 70%, #A9ACAF)
+{%- elsif name contains 'gold' or name contains '18k' or name contains '14k' or name contains '9k' or name contains 'vermeil' or name contains 'brass' -%}linear-gradient(135deg, #F7E4A6, #CFA349 45%, #F1D58C 70%, #A97E2C)
+{%- elsif name contains 'silver' or name contains 'steel' or name contains 'titanium' or name contains 'rhodium' -%}linear-gradient(135deg, #F2F3F4, #B7BBC0 45%, #E4E6E8 70%, #8F9499)
+{%- elsif name contains 'black' or name contains 'onyx' or name contains 'gunmetal' -%}linear-gradient(135deg, #5A5A5E, #18181A 50%, #3C3C40)
+{%- elsif name contains 'diamond' or name contains 'moissanite' or name contains 'zirconia' or name contains 'crystal' -%}radial-gradient(circle at 35% 30%, #FFFFFF 0 18%, transparent 20%), linear-gradient(135deg, #F4F8FB, #CFDDE6 50%, #F9FBFC)
+{%- elsif name contains 'sapphire' -%}radial-gradient(circle at 35% 30%, #8FB1F0 0 14%, transparent 16%), linear-gradient(135deg, #2B4FA8, #0F2463)
+{%- elsif name contains 'ruby' or name contains 'garnet' -%}radial-gradient(circle at 35% 30%, #F08A9A 0 14%, transparent 16%), linear-gradient(135deg, #B3203A, #5E0B1C)
+{%- elsif name contains 'emerald' -%}radial-gradient(circle at 35% 30%, #8BE0B0 0 14%, transparent 16%), linear-gradient(135deg, #1F8A55, #0B4A2C)
+{%- elsif name contains 'amethyst' -%}radial-gradient(circle at 35% 30%, #D6B8F2 0 14%, transparent 16%), linear-gradient(135deg, #8A5BC2, #4B2577)
+{%- elsif name contains 'topaz' or name contains 'aquamarine' -%}radial-gradient(circle at 35% 30%, #D8F3FA 0 14%, transparent 16%), linear-gradient(135deg, #7CC6DE, #3A8FAE)
+{%- elsif name contains 'citrine' -%}radial-gradient(circle at 35% 30%, #FFF1B8 0 14%, transparent 16%), linear-gradient(135deg, #F0BF3C, #B9841A)
+{%- elsif name contains 'pearl' or name contains 'opal' -%}radial-gradient(circle at 35% 30%, #FFFFFF 0 22%, #F1ECE4 45%, #D9D1C6)
+{%- endif -%}

@@ -1,0 +1,515 @@
+{
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى"
+  },
+  "general": {
+    "announcements": "الإعلانات",
+    "back": "رجوع",
+    "close": "إغلاق",
+    "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "new_window": "يفتح في نافذة جديدة",
+    "pause_video": "إيقاف فيديو الخلفية مؤقتًا",
+    "per": "لكل",
+    "meta": {
+      "tags": "الوسم \"{{ tags }}\"",
+      "page": "الصفحة {{ page }}",
+      "home": "{{ shop }}: مجوهرات راقية مصنوعة يدويًا مستوحاة من كنوز الملكة بو آبي. خواتم وقلائد وأقراط وأساور من الذهب والفضة واللازورد، تصل في علبة هدايا.",
+      "collections": "تصفّح جميع مجموعات {{ shop }}: مجوهرات راقية مصنوعة يدويًا، تصل في علبة هدايا مع توصيل مجاني في أمريكا فوق {{ amount }}.",
+      "collection": "{{ title }} من {{ shop }}: مجوهرات راقية مصنوعة يدويًا، تصل في علبة هدايا مع توصيل مجاني في أمريكا فوق {{ amount }}.",
+      "blog": "{{ title }} من {{ shop }}: ملاحظات عن المجوهرات والأحجار والعناية والحرفة في ورشتنا.",
+      "search": "ابحث في {{ shop }} عن الخواتم والقلائد والأقراط والأساور، واقرأ المدونة.",
+      "cart": "اختياراتك في {{ shop }}، مع توصيل مجاني في أمريكا للطلبات فوق {{ amount }}."
+    },
+    "pagination": {
+      "label": "التنقل بين الصفحات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "الصفحة {{ number }}"
+    },
+    "pause_announcements": "إيقاف الإعلانات مؤقتًا",
+    "close_announcements": "إغلاق الإعلانات",
+    "slider": {
+      "previous": "التمرير للخلف: {{ label }}",
+      "next": "التمرير للأمام: {{ label }}"
+    }
+  },
+  "header": {
+    "shop": "تسوّق",
+    "primary_nav": "القائمة الرئيسية",
+    "quick_nav": "روابط سريعة",
+    "search": "بحث",
+    "collections": "المجموعات",
+    "view_all_plain": "عرض الكل",
+    "secondary_nav": "روابط إضافية"
+  },
+  "localization": {
+    "country_label": "الدولة/المنطقة",
+    "language_label": "اللغة"
+  },
+  "search": {
+    "title": "بحث",
+    "label": "ابحث في المتجر",
+    "placeholder": "ابحث عن قطعة أو لون أو أسلوب",
+    "submit": "بحث",
+    "suggestions": "اقتراحات البحث",
+    "results_for": "نتائج البحث عن \"{{ terms }}\"",
+    "view_all": "عرض كل النتائج لـ \"{{ terms }}\"",
+    "page": "صفحة",
+    "results_count": {
+      "zero": "لا توجد اقتراحات",
+      "one": "اقتراح واحد",
+      "two": "اقتراحان",
+      "few": "{{ count }} اقتراحات",
+      "many": "{{ count }} اقتراحًا",
+      "other": "{{ count }} اقتراح"
+    },
+    "page_heading": "عمّ تبحث؟",
+    "tabs_label": "أنواع النتائج",
+    "tab_all": "الكل",
+    "tab_products": "المنتجات",
+    "tab_articles": "المقالات",
+    "tab_pages": "الصفحات",
+    "matching_collections": "مجموعات مطابقة",
+    "no_results_title": "لا توجد نتائج لـ \"{{ terms }}\"",
+    "no_results_hint": "تحقّق من الإملاء، أو جرّب كلمة أقصر أو أعم، أو اختر أحد عمليات البحث أدناه.",
+    "you_may_like": "قد يعجبك أيضًا",
+    "popular": "عمليات بحث شائعة",
+    "recent": "عمليات البحث الأخيرة",
+    "recent_clear": "مسح",
+    "new_in": "وصل حديثًا"
+  },
+  "products": {
+    "add_to_cart": "أضف إلى السلة",
+    "sold_out": "نفدت الكمية",
+    "unavailable": "غير متوفر",
+    "unavailable_short": "غير متوفر",
+    "new": "جديد",
+    "view_details": "عرض التفاصيل كاملة",
+    "placeholder_title": "منتجك",
+    "placeholder_help": "اختر منتجًا في محرر القالب لعرضه هنا.",
+    "sizes_label": "المقاسات المتوفرة:",
+    "colours_count": {
+      "zero": "لا توجد ألوان",
+      "one": "لون واحد",
+      "two": "لونان",
+      "few": "{{ count }} ألوان",
+      "many": "{{ count }} لونًا",
+      "other": "{{ count }} لون"
+    },
+    "tax_included": "شامل الضريبة.",
+    "shipping_policy_html": "تُحسب تكلفة <a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "purchase_options": "خيارات الشراء",
+    "one_time": "شراء لمرة واحدة",
+    "quantity": "الكمية",
+    "quantity_down": "إنقاص الكمية",
+    "quantity_up": "زيادة الكمية",
+    "price": {
+      "regular": "السعر العادي",
+      "sale": "سعر التخفيض",
+      "unit": "سعر الوحدة",
+      "from": "ابتداءً من {{ price }}"
+    },
+    "media": {
+      "gallery": "صور المنتج",
+      "play_video": "تشغيل الفيديو",
+      "load_model": "تحميل النموذج ثلاثي الأبعاد",
+      "view_in_space": "اعرضه في مساحتك",
+      "zoom": "فتح الصورة بحجم أكبر",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "zoom_hint": "مرّر المؤشر للتكبير",
+      "thumbnails": "صور مصغّرة",
+      "show_item": "عرض الصورة {{ number }}",
+      "zoom_hint_tap": "اضغط للتكبير"
+    },
+    "pickup": {
+      "available_at_html": "الاستلام متاح في <strong>{{ location }}</strong>",
+      "unavailable_at_html": "الاستلام غير متاح حاليًا في <strong>{{ location }}</strong>",
+      "view_stores": "تحقّق من المتاجر الأخرى",
+      "ready": "جاهز للاستلام:",
+      "not_ready": "غير متاح للاستلام حاليًا"
+    },
+    "tabs": {
+      "materials": "الخامات",
+      "care": "العناية",
+      "shipping_policy": "سياسة الشحن",
+      "refund_policy": "سياسة الإرجاع والاسترداد",
+      "materials_default_html": "<p>كل قطعة مصنوعة من المعادن والأحجار المذكورة في تفاصيلها. تحافظ القطع المطلية على لونها مدة أطول عندما تبقى جافة.</p><h4>العناية</h4><p>ارتدِ المجوهرات في آخر خطوة واخلعها أولًا. أبعدها عن العطور والكريمات والماء، واحفظ كل قطعة وحدها.</p>",
+      "shipping_default_html": "<p>يُشحن الطلب خلال 2 إلى 4 أيام عمل مع التتبع والتأمين، في علبة هدايا.</p><p>التوصيل العادي داخل الولايات المتحدة مجاني للطلبات بقيمة {{ amount }} أو أكثر. تظهر أسعار الطلبات والعناوين الأخرى عند الدفع.</p><p>الإرجاع مجاني خلال 30 يومًا من الاستلام للقطع غير الملبوسة في علبتها الأصلية. لا يمكن إرجاع القطع المنقوشة أو المصنوعة حسب الطلب.</p>",
+      "fit_default_html": "<p>الخواتم تتبع المقاسات القياسية. إذا كنت بين مقاسين فاختر الأكبر. افتح دليل المقاسات لرؤية الجدول كاملًا.</p>"
+    },
+    "show_colour": "عرض اللون {{ colour }}",
+    "colour_map": "أسود:black,أبيض:white,رمادي:grey,أخضر:green,أرجواني:purple,بنفسجي:purple,أحمر:red,أزرق:blue,كحلي:navy,بيج:beige,بني:brown,وردي:pink,ذهبي:gold,فضي:silver,كريمي:cream,زيتوني:olive,خاكي:khaki,أصفر:yellow,برتقالي:orange,سماوي:sky blue,عاجي:ivory,جملي:camel,رملي:sand,noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
+    "option_names": {
+      "colour": "اللون,لون,الألوان,Color,Colour",
+      "size": "المقاس,مقاس,الحجم,Size",
+      "metal": "المعدن,معدن,الخامة,Metal,Material,Finish",
+      "stone": "الحجر,حجر,الحجر الكريم,Stone,Gemstone"
+    },
+    "sku": "رمز المنتج",
+    "metal_map": "ذهب:gold,ذهبي:gold,ذهب أصفر:gold,ذهب وردي:rose gold,ذهب أبيض:white gold,فضة:silver,فضي:silver,بلاتين:platinum,ألماس:diamond,الماس:diamond,ياقوت أزرق:sapphire,ياقوت أحمر:ruby,ياقوت:ruby,زمرد:emerald,لؤلؤ:pearl,جمشت:amethyst,عقيق:onyx,توباز:topaz",
+    "personal": {
+      "engraving_property": "النقش",
+      "gift_wrap_property": "تغليف هدية",
+      "gift_message_property": "بطاقة الهدية",
+      "yes": "نعم",
+      "characters": {
+        "zero": "حتى {{ count }} حرف.",
+        "one": "حتى حرف واحد.",
+        "two": "حتى حرفين.",
+        "few": "حتى {{ count }} أحرف.",
+        "many": "حتى {{ count }} حرفًا.",
+        "other": "حتى {{ count }} حرف."
+      },
+      "preview": "معاينة"
+    },
+    "assurance": {
+      "metal": "المعدن",
+      "stone": "الحجر",
+      "carat": "القيراط",
+      "certificate_number": "رقم الشهادة"
+    },
+    "stock": {
+      "in": "متوفر وجاهز للشحن",
+      "low": "بقي {{ count }} فقط في المخزون",
+      "out": "نفدت الكمية حاليًا"
+    },
+    "delivery_line": "توصيل مجاني داخل الولايات المتحدة للطلبات فوق {{ amount }}، وإرجاع مجاني خلال 30 يومًا."
+  },
+  "collections": {
+    "eyebrow": "مجموعة",
+    "all_title": "المجموعات",
+    "filter": "تصفية",
+    "sort_by": "ترتيب حسب",
+    "from": "من",
+    "to": "إلى",
+    "clear_all": "مسح الكل",
+    "remove_filter": "إزالة عامل التصفية",
+    "show_results": "عرض النتائج",
+    "shop_by_colour": "تسوّق حسب اللون",
+    "empty": "لا توجد منتجات تطابق عوامل التصفية هذه.",
+    "view_all": "عرض الكل",
+    "placeholder_title": "مجموعتك",
+    "product_count": {
+      "zero": "لا توجد منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{{ count }} منتجات",
+      "many": "{{ count }} منتجًا",
+      "other": "{{ count }} منتج"
+    },
+    "showing": "عرض {{ shown }} من {{ total }}",
+    "load_more": "تحميل المزيد",
+    "show": "العرض",
+    "per_page": "{{ number }} في الصفحة",
+    "browse": "تصفح حسب النوع"
+  },
+  "cart": {
+    "title": "السلة",
+    "title_with_count": {
+      "zero": "السلة، فارغة",
+      "one": "السلة، منتج واحد",
+      "two": "السلة، منتجان",
+      "few": "السلة، {{ count }} منتجات",
+      "many": "السلة، {{ count }} منتجًا",
+      "other": "السلة، {{ count }} منتج"
+    },
+    "added": "تمت الإضافة إلى سلتك",
+    "empty": "سلتك فارغة",
+    "continue": "متابعة التسوق",
+    "remove": "إزالة",
+    "quantity_for": "كمية {{ title }}",
+    "note": "ملاحظة الطلب",
+    "subtotal": "المجموع الفرعي",
+    "duties_taxes_included": "شامل الرسوم الجمركية والضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_included": "شامل الضرائب. تُحسب تكلفة الشحن عند الدفع.",
+    "taxes_at_checkout": "تُحسب الضرائب وتكلفة الشحن عند الدفع.",
+    "checkout": "الدفع",
+    "update": "تحديث السلة",
+    "view": "عرض السلة",
+    "eyebrow": "اختياراتك",
+    "item_count": {
+      "zero": "{{ count }} قطعة",
+      "one": "قطعة واحدة",
+      "two": "قطعتان",
+      "few": "{{ count }} قطع",
+      "many": "{{ count }} قطعة",
+      "other": "{{ count }} قطعة"
+    },
+    "empty_text": "لم تلفت نظرك أي قطعة بعد. هذه القطع بداية جميلة.",
+    "suggestions": "قطع قد تعجبك",
+    "free_shipping": {
+      "remaining_html": "أضف <strong>{{ amount }}</strong> للحصول على توصيل مجاني",
+      "done": "طلبك مؤهل للتوصيل المجاني",
+      "label": "التقدم نحو التوصيل المجاني"
+    }
+  },
+  "sections": {
+    "home": {
+      "ring_prompt": "أدخل القياس لمعرفة أقرب مقاس.",
+      "ring_result": "أقرب مقاس: أمريكي {{ us }}، بريطاني {{ uk }}، أوروبي {{ eu }}",
+      "ring_outside": "هذا القياس خارج جدولنا. تواصل معنا وسنساعدك في معرفة مقاسك.",
+      "ring_mode": "ماذا قست؟",
+      "ring_mode_circumference": "حول إصبعي (المحيط)",
+      "ring_mode_diameter": "داخل خاتم أملكه (القطر)",
+      "ring_mm": "القياس بالمليمتر",
+      "ring_diameter": "القطر (مم)",
+      "ring_circumference": "المحيط (مم)",
+      "gifts_empty": "لا توجد قطع ضمن هذا السعر حالياً.",
+      "gifts_browse": "تصفح كل القطع",
+      "gifts_view_range": "كل الهدايا {{ range }}"
+    }
+  },
+  "newsletter": {
+    "label": "البريد الإلكتروني",
+    "button": "اشترك",
+    "success": "شكرًا لاشتراكك."
+  },
+  "contact": {
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "message": "الرسالة",
+    "send": "إرسال",
+    "success": "شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت ممكن.",
+    "title": "نموذج التواصل",
+    "order": "رقم الطلب",
+    "topic": "الموضوع",
+    "consent": "الموافقة",
+    "consent_yes": "نعم",
+    "consent_default": "أوافق على استخدام بياناتي للرد على هذه الرسالة.",
+    "error_heading": "يرجى مراجعة النموذج:",
+    "required_note": "الحقول المميزة بعلامة * مطلوبة.",
+    "info_label": "طرق أخرى للتواصل معنا",
+    "hours": "ساعات العمل",
+    "address": "العنوان"
+  },
+  "blogs": {
+    "all": "الكل",
+    "tags": "المواضيع",
+    "empty": "لا توجد مقالات بعد.",
+    "comments": {
+      "title": {
+        "zero": "لا توجد تعليقات",
+        "one": "تعليق واحد",
+        "two": "تعليقان",
+        "few": "{{ count }} تعليقات",
+        "many": "{{ count }} تعليقًا",
+        "other": "{{ count }} تعليق"
+      },
+      "leave": "اترك تعليقًا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "posted": "تم نشر تعليقك.",
+      "moderated": "شكرًا. سيظهر تعليقك بعد الموافقة عليه.",
+      "moderation_note": "تتم مراجعة التعليقات قبل نشرها."
+    },
+    "featured": "قصة مميزة",
+    "read_more": "اقرأ القصة",
+    "back": "العودة إلى {{ blog }}"
+  },
+  "footer": {
+    "credit": "قالب من ZeronKit",
+    "payment_methods": "طرق الدفع",
+    "policies": "السياسات"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "facebook": "Facebook",
+    "pinterest": "Pinterest",
+    "youtube": "YouTube",
+    "snapchat": "Snapchat",
+    "twitter": "X"
+  },
+  "not_found": {
+    "title": "هذه الصفحة غير موجودة",
+    "text": "ربما يكون الرابط قديمًا أو نُقلت الصفحة. جرّب البحث بدلًا من ذلك.",
+    "collections": "مجموعات شائعة"
+  },
+  "password": {
+    "opening_soon": "نفتح قريبًا",
+    "newsletter": "اترك بريدك الإلكتروني لنخبرك عند الافتتاح.",
+    "enter": "الدخول بكلمة المرور",
+    "label": "كلمة المرور",
+    "submit": "دخول",
+    "owner_html": "هل أنت صاحب المتجر؟ <a href=\"{{ link }}\">سجّل الدخول هنا</a>",
+    "powered_by_html": "سيعمل هذا المتجر بواسطة {{ shopify }}"
+  },
+  "gift_card": {
+    "title": "بطاقة هدايا بقيمة {{ value }} من {{ shop }}",
+    "heading": "بطاقة الهدايا الخاصة بك",
+    "initial_value": "القيمة الأصلية {{ value }}",
+    "expired": "منتهية الصلاحية أو معطّلة",
+    "expires_on": "تنتهي في {{ date }}",
+    "code_label": "رمز بطاقة الهدايا",
+    "copy": "نسخ الرمز",
+    "copied": "تم نسخ الرمز",
+    "qr_label": "رمز QR لبطاقة الهدايا هذه",
+    "apple_wallet": "أضف إلى Apple Wallet",
+    "shop": "ابدأ التسوق",
+    "print": "طباعة"
+  },
+  "pb": {
+    "announcement": {
+      "message_1_text_html": "توصيل مجاني في أمريكا فوق 70 دولارًا",
+      "message_2_text_html": "تعديل مجاني لمقاس الخاتم خلال 30 يومًا",
+      "message_3_text_html": "تصل كل قطعة في علبة هدايا"
+    },
+    "collection_list": {
+      "heading": "تسوّق حسب الفئة"
+    },
+    "contact_form": {
+      "eyebrow": "خدمة العملاء",
+      "heading": "راسل المشغل",
+      "intro_html": "<p>هل لديك سؤال عن طلب أو مقاس خاتم أو نقش أو عناية بقطعة؟ أرسل لنا رسالة وسنرد عليك بالبريد الإلكتروني خلال يومَي عمل.</p>",
+      "button_label": "إرسال الرسالة",
+      "success_message": "شكرًا لرسالتك. سنرد عليك خلال يومَي عمل.",
+      "appointment_heading": "مواعيد المشاهدة الخاصة",
+      "appointment_text_html": "<p>اطلب مشاهدة أي قطعة عبر مكالمة فيديو، أو حدّثنا عن خاتم حسب الطلب أو إصلاح أو نقش.</p>",
+      "info_hours_html": "<p>من الاثنين إلى الجمعة، من 9:00 إلى 17:00 (بتوقيت نيويورك)</p>",
+      "name_label": "الاسم",
+      "email_label": "البريد الإلكتروني",
+      "topic_label": "الموضوع",
+      "topic_options": "طلب، مقاس الخاتم، نقش أو تصميم خاص، إصلاح وعناية، إرجاع، أخرى",
+      "topic_placeholder": "اختر الموضوع",
+      "order_label": "رقم الطلب",
+      "order_placeholder": "#1001",
+      "message_label": "الرسالة",
+      "info_menu_heading": "صفحات مفيدة"
+    },
+    "featured_collection": {
+      "eyebrow": "أُضيفت حديثًا",
+      "heading": "جديد الخزانة"
+    },
+    "featured_product": {
+      "eyebrow": "قطعة الموسم"
+    },
+    "footer": {
+      "brand_text_html": "<p>مجوهرات راقية من الذهب والفضة والأحجار، مستوحاة من كنوز الملكة بوابي في أور، ومصنوعة لتُلبس كل يوم.</p>",
+      "menu_1_heading": "المجموعة",
+      "menu_2_heading": "المساعدة",
+      "newsletter_1_heading": "رسالة بوابي",
+      "newsletter_1_text_html": "<p>قطع جديدة وإعادة توفير ونصائح للعناية، مرة في الشهر تقريبًا.</p>"
+    },
+    "header": {
+      "search_placeholder": "ابحث في الخزانة",
+      "bag": "الحقيبة",
+      "tagline": "كنوز أور، تُصنع اليوم",
+      "navigator_label": "المتجر"
+    },
+    "home_gift_finder": {
+      "eyebrow": "دليل الهدايا",
+      "heading": "هدية تناسب كل ميزانية",
+      "text_html": "<p>يصل كل طلب في علبة هدايا بلون اللازورد، جاهزًا للإهداء.</p>",
+      "t1_label": "أقل من 100",
+      "t2_label": "من 100 إلى 250",
+      "t3_label": "250 فأكثر"
+    },
+    "home_hallmarks": {
+      "eyebrow": "وعدنا",
+      "heading": "مختومة ومفحوصة ومصنوعة لتدوم",
+      "h1_title": "ذهب مختوم",
+      "h1_text": "تحمل كل قطعة ذهبية ختم عيارها.",
+      "h2_title": "فضة إسترلينية خالصة",
+      "h2_text": "لا نستخدم معادن رخيصة مطلية.",
+      "h3_title": "خالية من النيكل",
+      "h3_text": "لطيفة على البشرة الحساسة.",
+      "h4_title": "تعديل مجاني للمقاس",
+      "h4_text": "تعديل واحد لمقاس الخاتم خلال 30 يومًا."
+    },
+    "home_medallions": {
+      "eyebrow": "المجموعة",
+      "heading": "منظومة كعباءة من الخرز",
+      "m1_label": "الخواتم",
+      "m2_label": "القلائد",
+      "m3_label": "الأقراط",
+      "m4_label": "الأساور",
+      "m5_label": "اللازورد والأحجار الكريمة"
+    },
+    "home_metals": {
+      "eyebrow": "اختر المعدن",
+      "heading": "الذهب والفضة والذهب الوردي",
+      "text_html": "<p>نذكر نوع المعدن وعياره في صفحة كل قطعة.</p>",
+      "gold_name": "الذهب الأصفر",
+      "gold_note": "من عيار 9 إلى 18، دافئ وكلاسيكي",
+      "rose_name": "الذهب الوردي",
+      "rose_note": "عيار 14، بريق وردي ناعم",
+      "white_name": "الذهب الأبيض",
+      "white_note": "عيار 14، لامع وهادئ",
+      "silver_name": "الفضة الإسترلينية",
+      "silver_note": "عيار 925، خفيفة للاستعمال اليومي"
+    },
+    "home_ring_sizer": {
+      "eyebrow": "مقاسات الخواتم",
+      "heading": "اعرف مقاس خاتمك في المنزل",
+      "text_html": "<p>قِس خاتمًا تملكه، أو لُفّ شريطًا من الورق حول إصبعك. يحوّل دليلنا المليمترات إلى المقاسات الأمريكية والبريطانية والأوروبية.</p>",
+      "button_label": "افتح دليل المقاسات",
+      "link_label": "تسوّق الخواتم",
+      "drawer_title": "دليل مقاسات الخواتم",
+      "steps_html": "<ol><li>لُفّ شريطًا من الورق حول قاعدة إصبعك.</li><li>ضع علامة عند نقطة الالتقاء وقِس الطول بالمليمتر.</li><li>أدخل الرقم أدناه أو ابحث عنه في الجدول.</li></ol>",
+      "note_html": "<p>بين مقاسين؟ اختر الأكبر، فالأصابع تنتفخ قليلًا في الطقس الحار.</p>"
+    },
+    "home_vitrine": {
+      "eyebrow": "كنوز أور، تُصنع اليوم",
+      "heading": "لازورد وذهب وقطع تبقى",
+      "text_html": "<p>خواتم وقلائد وأقراط وأساور مستوحاة من عباءات الخرز وأوراق الذهب للملكة بوابي، تُصنع بكميات صغيرة وتُشطَّب يدويًا.</p>",
+      "button_label": "ادخل إلى المجموعة",
+      "button_2_label": "تصفّح حسب الفئة",
+      "shelf_heading": "معروضة هذا الأسبوع"
+    },
+    "main_blog": {
+      "eyebrow": "ملاحظات من المشغل"
+    },
+    "main_cart": {
+      "note_label": "رسالة الهدية أو ملاحظة النقش",
+      "assurance_1": "تصل كل قطعة في علبة هدايا",
+      "assurance_2": "تعديل مجاني لمقاس الخاتم خلال 30 يومًا",
+      "assurance_3": "دفع آمن",
+      "suggestions_heading": "ابدأ بقطعة كلاسيكية"
+    },
+    "main_product": {
+      "guide_label": "دليل مقاسات الخواتم",
+      "guide_note": "تعديل مجاني للمقاس خلال 30 يومًا.",
+      "guide_heading": "اعرف مقاس خاتمك",
+      "guide_intro_html": "<p>قِس القطر الداخلي لخاتم يناسبك جيدًا، ثم ابحث عنه في الجدول. بين مقاسين؟ اختر الأكبر.</p>",
+      "guide_chart_caption": "مقاسات الخواتم",
+      "guide_tips_html": "<p>لا يوجد خاتم لقياسه؟ لُفّ شريطًا رفيعًا من الورق حول قاعدة إصبعك، وضع علامة عند نقطة الالتقاء، ثم اقسم الطول على 3.14 لتحصل على القطر.</p><p>تكون الأصابع أكبر قليلًا في المساء وفي الطقس الحار، لذا قِس في نهاية اليوم.</p>",
+      "personal_heading": "اجعلها شخصية",
+      "personal_engraving_label": "النقش (اختياري)",
+      "personal_engraving_placeholder": "للأبد",
+      "personal_gift_wrap_label": "غلّف هذه القطعة كهدية",
+      "personal_gift_wrap_note": "تُغلَّف بورق ناعم داخل علبتنا بلون اللازورد.",
+      "personal_gift_message_label": "بطاقة الإهداء",
+      "assurance_heading": "الشهادة والعناية",
+      "assurance_text_html": "تُفحَص كل قطعة يدويًا وتُرسَل مع شهادتها.",
+      "assurance_certificate_label": "عرض الشهادة",
+      "assurance_care_heading": "العناية بقطعتك",
+      "assurance_care_html": "<p>ضع مجوهراتك آخر شيء وانزعها أول شيء، وأبعدها عن العطور والكريمات والكلور وماء البحر.</p><p>احفظ كل قطعة وحدها في الكيس الذي وصلت فيه، ولمّعها برفق بقطعة قماش ناعمة وجافة.</p>",
+      "materials_heading": "المواد",
+      "shipping_heading": "التوصيل والإرجاع",
+      "complementary_heading": "يتناسق مع"
+    },
+    "newsletter": {
+      "eyebrow": "رسالة بوابي",
+      "heading": "كن أول من يرى القطع الجديدة",
+      "text_html": "<p>مجموعات جديدة وإعادة توفير ونصائح للعناية، مرة في الشهر تقريبًا. يمكنك إلغاء الاشتراك في أي وقت.</p>"
+    },
+    "product_recommendations": {
+      "eyebrow": "من الواجهة نفسها",
+      "heading": "قد يعجبك أيضًا"
+    },
+    "home_story": {
+      "eyebrow": "من طاولة المشغل",
+      "heading": "تُرصَّع يدويًا، حجرًا بعد حجر",
+      "text_html": "<p>تبدأ كل قطعة نموذجًا من الشمع على طاولة المشغل. نرصّع كل حجر يدويًا، ونلمّع كل حافة، ونختبر المشبك قبل أن توضع القطعة في علبتها بلون اللازورد.</p><p>دُفنت الملكة بوابي نحو عام 2500 قبل الميلاد في المقبرة الملكية في أور، مرتدية عباءة من خرز اللازورد والعقيق والذهب وتاجًا من أوراق الذهب. ومن كنوزها نستلهم ألواننا وأشكالنا.</p>",
+      "caption": "رقم 01، قلادة على طاولة المشغل قبل التلميع الأخير",
+      "button_label": "اقرأ قصتنا"
+    },
+    "not_found": {
+      "label": "القطعة 404: غير معروضة"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- assign form_id = 'CartForm-drawer' -%}
+<dialog class="cl-drawer cl-drawer--cart color-{{ settings.drawer_scheme }}" id="CartDrawer" aria-labelledby="CartDrawerTitle">
+  <cl-cart class="cl-drawer__cart" data-section-id="cart-drawer">
+    <div class="cl-drawer__head">
+      <h2 class="cl-h4" id="CartDrawerTitle">{{ 'cart.title' | t }}</h2>
+      <button type="button" class="cl-icon-button" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="cl-drawer__content" data-cl-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
+      {%- if cart.item_count > 0 -%}
+        <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cl-drawer__body" novalidate>
+          {% render 'cart-lines', section_id: 'drawer' %}
+        </form>
+        <div class="cl-drawer__foot">
+          {% render 'cart-summary', form_id: form_id, show_note: false %}
+          <a class="cl-link-button" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+        </div>
+      {%- else -%}
+        <div class="cl-drawer__body cl-empty">
+          <span class="cl-lozenge" aria-hidden="true"></span>
+          <p class="cl-h4">{{ 'cart.empty' | t }}</p>
+          <a class="cl-button cl-button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+          {% render 'cart-picks', limit: 3 %}
+        </div>
+      {%- endif -%}
+    </div>
+  </cl-cart>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:names.cart_drawer",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,94 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+<article class="cl-section cl-pad cl-article{% if section.settings.drop_cap %} cl-article--dropcap{% endif %} color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="cl-wrap cl-wrap--narrow">
+    <header class="cl-centre-head">
+      <p class="cl-eyebrow">
+        {{ article.published_at | time_tag: format: 'date' }}
+        {%- if section.settings.show_author %} &middot; {{ article.author | escape }}{% endif -%}
+      </p>
+      <h1 class="cl-h1">{{ article.title | escape }}</h1>
+      <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+    </header>
+    {%- if article.image -%}
+      <div class="cl-article__image cl-bezel">
+        {% render 'image', image: article.image, sizes: '(min-width: 990px) 860px, 100vw', eager: true %}
+      </div>
+    {%- endif -%}
+    <div class="cl-rte cl-article__content">{{ article.content }}</div>
+
+    <footer class="cl-article__foot">
+      {%- if article.tags.size > 0 -%}
+        <ul class="cl-dots" role="list" aria-label="{{ 'blogs.tags' | t }}">
+          {%- for tag in article.tags -%}
+            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <a class="cl-link-button" href="{{ blog.url }}">{% render 'icon', name: 'back' %} {{ 'blogs.back' | t: blog: blog.title }}</a>
+    </footer>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="cl-comments" aria-labelledby="Comments-{{ section.id }}">
+        <h2 class="cl-h3" id="Comments-{{ section.id }}">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 20 -%}
+          <ul class="cl-comments__list" role="list">
+            {%- for comment in article.comments -%}
+              <li class="cl-comment">
+                <div class="cl-rte">{{ comment.content }}</div>
+                <p class="cl-small cl-muted">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'cl-form' -%}
+          <h3 class="cl-h4">{{ 'blogs.comments.leave' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="cl-notice cl-notice--success" role="status">
+              {%- if blog.moderated? -%}{{ 'blogs.comments.moderated' | t }}{%- else -%}{{ 'blogs.comments.posted' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="cl-notice cl-notice--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="cl-form__row">
+            <div class="cl-field">
+              <label class="cl-field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+              <input class="cl-input" type="text" id="CommentAuthor" name="comment[author]" value="{{ form.author }}" autocomplete="name" required>
+            </div>
+            <div class="cl-field">
+              <label class="cl-field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+              <input class="cl-input" type="email" id="CommentEmail" name="comment[email]" value="{{ form.email }}" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="cl-field">
+            <label class="cl-field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+            <textarea class="cl-input" id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          {%- if blog.moderated? -%}<p class="cl-small cl-muted">{{ 'blogs.comments.moderation_note' | t }}</p>{%- endif -%}
+          <button type="submit" class="cl-button cl-button--primary">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+  <script type="application/ld+json">
+    {{ article | structured_data }}
+  </script>
+</article>
+
+{% schema %}
+{
+  "name": "t:names.blog_post",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["article"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_author", "label": "t:labels.show_author", "default": true },
+    { "type": "checkbox", "id": "drop_cap", "label": "t:labels.drop_cap", "default": true },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

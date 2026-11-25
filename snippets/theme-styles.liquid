@@ -1,0 +1,124 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Fonts, global tokens and one class per colour scheme.
+  Theme settings > Style offers ready-made choices (palette, background style, font pairing, corners,
+  spacing, type scale) that map onto these variables. "Custom" keeps the raw pickers in charge.
+{%- endcomment -%}
+{%- liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign body_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+  assign pairing = settings.font_pairing | default: 'custom'
+
+  assign sans = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  case pairing
+    when 'couture'
+      assign stack_heading = 'Didot, "Bodoni 72", "Bodoni MT", "Hoefler Text", "Times New Roman", serif'
+      assign stack_body = sans
+    when 'heirloom'
+      assign stack_heading = 'Garamond, "EB Garamond", "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif'
+      assign stack_body = 'Georgia, "Times New Roman", serif'
+    when 'gallery'
+      assign stack_heading = '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif'
+      assign stack_body = sans
+    when 'minimal'
+      assign stack_heading = sans
+      assign stack_body = sans
+    when 'arabic'
+      assign stack_heading = '"Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif'
+      assign stack_body = '"Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif'
+  endcase
+
+  case settings.corner_style
+    when 'sharp'
+      assign radius = 0
+    when 'soft'
+      assign radius = 4
+    when 'round'
+      assign radius = 14
+    else
+      assign radius = settings.corner_radius
+  endcase
+
+  case settings.type_scale
+    when 'compact'
+      assign type_factor = 0.88
+    when 'bold'
+      assign type_factor = 1.16
+    else
+      assign type_factor = 1
+  endcase
+-%}
+{%- if pairing == 'custom' -%}
+  {{ heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+  {{ body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{%- endif -%}
+{% style %}
+  {%- if pairing == 'custom' %}
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_bold | font_face: font_display: 'swap' }}
+    {{ body_italic | font_face: font_display: 'swap' }}
+  {%- endif %}
+
+  :root {
+    --cl-font-script: "Noto Kufi Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma;
+    {%- if pairing == 'custom' %}
+      --cl-font-heading: {{ heading_font.family }}, var(--cl-font-script), {{ heading_font.fallback_families }};
+      --cl-font-heading-weight: {{ heading_font.weight }};
+      --cl-font-heading-style: {{ heading_font.style }};
+      --cl-font-body: {{ body_font.family }}, var(--cl-font-script), {{ body_font.fallback_families }};
+      --cl-font-body-weight: {{ body_font.weight }};
+      --cl-font-body-weight-bold: {{ body_bold.weight | default: 700 }};
+    {%- else %}
+      --cl-font-heading: {{ stack_heading }};
+      --cl-font-heading-weight: 700;
+      --cl-font-heading-style: normal;
+      --cl-font-body: {{ stack_body }};
+      --cl-font-body-weight: 400;
+      --cl-font-body-weight-bold: 700;
+    {%- endif %}
+    --cl-heading-scale: {{ settings.heading_scale | divided_by: 100.0 | times: type_factor }};
+    --cl-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+    --cl-page-width: {{ settings.page_width }}px;
+    --cl-radius: {{ radius }}px;
+    --cl-button-radius: {% if settings.button_style == 'pill' %}999px{% else %}{{ radius }}px{% endif %};
+    --cl-card-ratio: {{ settings.card_ratio }};
+  }
+
+  {% for scheme in settings.color_schemes -%}
+    {% render 'scheme-vars', id: scheme.id, bg: scheme.settings.background, gradient: scheme.settings.background_gradient, text: scheme.settings.text, accent: scheme.settings.accent, button: scheme.settings.button, label: scheme.settings.button_label %}
+  {% endfor %}
+
+  {%- comment -%} A ready-made palette replaces the main scheme (1) and the soft scheme (3). {%- endcomment -%}
+  {%- liquid
+    case settings.palette
+      when 'ivory'
+        assign p = '#FAF7F1,#1F1B16,#8C6A26,#1F1B16,#FAF7F1,#F1EBDF' | split: ','
+      when 'onyx'
+        assign p = '#0F0E0D,#EEE8DC,#CFAE6A,#CFAE6A,#0F0E0D,#1A1917' | split: ','
+      when 'champagne'
+        assign p = '#F3EBDD,#2A2219,#7E5C22,#2A2219,#F3EBDD,#E9DDC9' | split: ','
+      when 'rose_gold'
+        assign p = '#F7ECE8,#2E1F1D,#94503F,#2E1F1D,#F7ECE8,#EFDCD5' | split: ','
+      when 'emerald'
+        assign p = '#0F2A22,#EFEBDD,#D4B26A,#D4B26A,#0F2A22,#16352B' | split: ','
+      when 'sapphire'
+        assign p = '#F2F4F8,#141C33,#2B4A8F,#141C33,#F2F4F8,#E2E7F0' | split: ','
+      when 'pearl'
+        assign p = '#F7F7F5,#1C1D1F,#5D6168,#1C1D1F,#F7F7F5,#ECECE8' | split: ','
+      when 'garnet'
+        assign p = '#F6EFEC,#2A1316,#7E2433,#2A1316,#F6EFEC,#EDDDD8' | split: ','
+      else
+        assign p = nil
+    endcase
+    if settings.background_style == 'dark'
+      assign p = '#121110,#ECE6DA,#C9A962,#C9A962,#121110,#1C1B19' | split: ','
+    endif
+  -%}
+  {%- if p -%}
+    {% render 'scheme-vars', id: 'scheme-1', bg: p[0], text: p[1], accent: p[2], button: p[3], label: p[4] %}
+    {% render 'scheme-vars', id: 'scheme-3', bg: p[5], text: p[1], accent: p[2], button: p[3], label: p[4] %}
+  {%- endif -%}
+{% endstyle %}

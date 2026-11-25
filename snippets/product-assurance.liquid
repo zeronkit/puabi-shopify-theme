@@ -1,0 +1,106 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign pb_bk = 'pb.main_product.' | append: block.id | replace: '-', '_'
+  assign bt_heading = pb_bk | append: '_heading' | t
+  if bt_heading contains 'ranslation missing'
+    assign bt_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign bt_heading = block.settings.heading
+  endif
+  assign bt_text = pb_bk | append: '_text_html' | t
+  if bt_text contains 'ranslation missing'
+    assign bt_text = ''
+  endif
+  if block.settings.text != blank
+    assign bt_text = block.settings.text
+  endif
+  assign bt_certificate_label = pb_bk | append: '_certificate_label' | t
+  if bt_certificate_label contains 'ranslation missing'
+    assign bt_certificate_label = ''
+  endif
+  if block.settings.certificate_label != blank
+    assign bt_certificate_label = block.settings.certificate_label
+  endif
+  assign bt_care_heading = pb_bk | append: '_care_heading' | t
+  if bt_care_heading contains 'ranslation missing'
+    assign bt_care_heading = ''
+  endif
+  if block.settings.care_heading != blank
+    assign bt_care_heading = block.settings.care_heading
+  endif
+  assign bt_care = pb_bk | append: '_care_html' | t
+  if bt_care contains 'ranslation missing'
+    assign bt_care = ''
+  endif
+  if block.settings.care != blank
+    assign bt_care = block.settings.care
+  endif
+-%}
+{%- comment -%}
+  Certificate and care panel (block "assurance" of main-product).
+  Params: block, product
+{%- endcomment -%}
+{%- liquid
+  assign locale_metal_names = 'products.option_names.metal' | t
+  assign locale_stone_names = 'products.option_names.stone' | t
+  assign metal_names = block.settings.metal_options | append: ',' | append: locale_metal_names | downcase | replace: ', ', ',' | split: ','
+  assign stone_names = block.settings.stone_options | append: ',' | append: locale_stone_names | downcase | replace: ', ', ',' | split: ','
+  assign metal = product.metafields.puabi.metal.value
+  assign stone = product.metafields.puabi.stone.value
+  # No metafield: use the selected variant's metal or stone option.
+  for option in product.options_with_values
+    assign option_name = option.name | downcase | strip
+    if metal == blank and metal_names contains option_name
+      assign metal = option.selected_value
+    elsif stone == blank and stone_names contains option_name
+      assign stone = option.selected_value
+    endif
+  endfor
+  assign carat = product.metafields.puabi.carat.value
+  assign cert_number = product.metafields.puabi.certificate_number.value
+  assign cert = product.metafields.puabi.certificate.value
+  assign cert_url = ''
+  if cert.url != blank
+    assign cert_url = cert.url
+  elsif cert != blank
+    assign cert_url = cert
+  else
+    assign cert_url = block.settings.certificate_link
+  endif
+  assign care = product.metafields.puabi.care
+-%}
+<div class="cl-assure" data-cl-swap="assure-{{ block.id }}" {{ block.shopify_attributes }}>
+  <div class="cl-assure__head">
+    <span class="cl-assure__seal" aria-hidden="true"><span class="cl-lozenge"></span></span>
+    <div>
+      <h2 class="cl-assure__title cl-h4">{{ bt_heading | escape }}</h2>
+      {%- if bt_text != blank -%}<p class="cl-small cl-muted">{{ bt_text }}</p>{%- endif -%}
+    </div>
+  </div>
+  {%- if block.settings.show_specs -%}
+    {%- if metal != blank or stone != blank or carat != blank or cert_number != blank -%}
+      <dl class="cl-assure__specs">
+        {%- if metal != blank -%}<div><dt>{{ 'products.assurance.metal' | t }}</dt><dd>{{ metal | escape }}</dd></div>{%- endif -%}
+        {%- if stone != blank -%}<div><dt>{{ 'products.assurance.stone' | t }}</dt><dd>{{ stone | escape }}</dd></div>{%- endif -%}
+        {%- if carat != blank -%}<div><dt>{{ 'products.assurance.carat' | t }}</dt><dd>{{ carat | escape }}</dd></div>{%- endif -%}
+        {%- if cert_number != blank -%}<div><dt>{{ 'products.assurance.certificate_number' | t }}</dt><dd>{{ cert_number | escape }}</dd></div>{%- endif -%}
+      </dl>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if cert_url != blank -%}
+    <a class="cl-link-button cl-assure__cert" href="{{ cert_url }}" target="_blank" rel="noopener">
+      {% render 'icon', name: 'link' %}<span>{{ bt_certificate_label | escape }}</span><span class="cl-visually-hidden"> ({{ 'general.new_window' | t }})</span>
+    </a>
+  {%- endif -%}
+  {%- if block.settings.show_care -%}
+    {%- if care != blank or bt_care != blank -%}
+      <details class="cl-assure__care">
+        <summary>{{ bt_care_heading | escape }}{% render 'icon', name: 'plus' %}</summary>
+        <div class="cl-rte cl-small">
+          {%- if care != blank -%}{{ care | metafield_tag }}{%- else -%}{{ bt_care }}{%- endif -%}
+        </div>
+      </details>
+    {%- endif -%}
+  {%- endif -%}
+</div>

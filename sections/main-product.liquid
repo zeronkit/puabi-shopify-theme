@@ -1,0 +1,736 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Product page in the vitrine style: a large stage with a thumbnail rail on one side and a calm,
+  centred information case on the other. Jewellery blocks: size guide drawer, metal and stone tiles,
+  engraving and gift options (line item properties) and a certificate and care panel.
+  Metafields (namespace "puabi"): size_guide (page), size_chart (multi-line text), engravable (boolean),
+  engraving_max (integer), metal, stone, carat, certificate_number (text), certificate (file or URL),
+  care, materials (rich text), model_info (multi-line text, one caption per image).
+{%- endcomment -%}
+{{ 'product.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign materials_heading = 'products.tabs.materials' | t
+  assign care_heading = 'products.tabs.care' | t
+  # Description sections that have their own tab are moved out of the main description.
+  assign moved = ''
+  for tab in section.blocks
+    if tab.type == 'collapsible'
+      assign tab_source = tab.settings.source | default: 'auto'
+      if tab_source == 'auto'
+        assign tab_heading = tab.settings.heading | downcase
+        assign tab_source = 'custom'
+        if tab_heading contains 'ship' or tab_heading contains 'return' or tab_heading contains 'deliver'
+          assign tab_source = 'shipping'
+        elsif tab_heading contains 'material' or tab_heading contains 'care' or tab_heading contains 'metal'
+          assign tab_source = 'materials'
+        elsif tab_heading contains 'fit' or tab_heading contains 'size'
+          assign tab_source = 'fit'
+        endif
+      endif
+      if tab_source == 'materials'
+        assign moved = moved | append: 'materials,care,'
+      elsif tab_source != 'custom'
+        assign moved = moved | append: tab_source | append: ','
+      endif
+    endif
+  endfor
+-%}
+<section
+  class="cl-pdp color-{{ section.settings.color_scheme }} cl-pad-top--{{ section.settings.padding_top }} cl-pad-bottom--{{ section.settings.padding_bottom }}"
+  aria-label="{{ product.title | escape }}"
+>
+  <cl-product
+    class="cl-wrap cl-pdp__grid{% if section.settings.sticky_media %} cl-pdp__grid--sticky-media{% endif %} cl-pdp__grid--{{ section.settings.gallery_layout }} cl-pdp__grid--media-{{ section.settings.media_position }} cl-pdp__grid--{{ section.settings.media_width }}"
+    data-section-id="{{ section.id }}"
+    data-url="{{ product.url }}"
+  >
+    <div class="cl-pdp__media">
+      {% render 'product-gallery',
+        product: product,
+        variant: variant,
+        section_id: section.id,
+        layout: section.settings.gallery_layout,
+        colour_filter: section.settings.colour_gallery,
+        zoom: section.settings.zoom,
+        thumbs: section.settings.thumbs
+      %}
+    </div>
+
+    <div class="cl-pdp__info cl-pdp__info--{{ section.settings.info_align }}{% if section.settings.sticky_info %} cl-pdp__info--sticky{% endif %}{% if section.settings.info_frame %} cl-pdp__info--case{% endif %}">
+      {%- for block in section.blocks -%}
+{%- liquid
+  assign pb_bk = 'pb.main_product.' | append: block.id | replace: '-', '_'
+  assign bt_label = pb_bk | append: '_label' | t
+  if bt_label contains 'ranslation missing'
+    assign bt_label = ''
+  endif
+  if block.settings.label != blank
+    assign bt_label = block.settings.label
+  endif
+  assign bt_note = pb_bk | append: '_note' | t
+  if bt_note contains 'ranslation missing'
+    assign bt_note = ''
+  endif
+  if block.settings.note != blank
+    assign bt_note = block.settings.note
+  endif
+  assign bt_heading = pb_bk | append: '_heading' | t
+  if bt_heading contains 'ranslation missing'
+    assign bt_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign bt_heading = block.settings.heading
+  endif
+  assign bt_intro = pb_bk | append: '_intro_html' | t
+  if bt_intro contains 'ranslation missing'
+    assign bt_intro = ''
+  endif
+  if block.settings.intro != blank
+    assign bt_intro = block.settings.intro
+  endif
+  assign bt_chart_caption = pb_bk | append: '_chart_caption' | t
+  if bt_chart_caption contains 'ranslation missing'
+    assign bt_chart_caption = ''
+  endif
+  if block.settings.chart_caption != blank
+    assign bt_chart_caption = block.settings.chart_caption
+  endif
+  assign bt_tips = pb_bk | append: '_tips_html' | t
+  if bt_tips contains 'ranslation missing'
+    assign bt_tips = ''
+  endif
+  if block.settings.tips != blank
+    assign bt_tips = block.settings.tips
+  endif
+  assign bt_engraving_label = pb_bk | append: '_engraving_label' | t
+  if bt_engraving_label contains 'ranslation missing'
+    assign bt_engraving_label = ''
+  endif
+  if block.settings.engraving_label != blank
+    assign bt_engraving_label = block.settings.engraving_label
+  endif
+  assign bt_engraving_placeholder = pb_bk | append: '_engraving_placeholder' | t
+  if bt_engraving_placeholder contains 'ranslation missing'
+    assign bt_engraving_placeholder = ''
+  endif
+  if block.settings.engraving_placeholder != blank
+    assign bt_engraving_placeholder = block.settings.engraving_placeholder
+  endif
+  assign bt_gift_wrap_label = pb_bk | append: '_gift_wrap_label' | t
+  if bt_gift_wrap_label contains 'ranslation missing'
+    assign bt_gift_wrap_label = ''
+  endif
+  if block.settings.gift_wrap_label != blank
+    assign bt_gift_wrap_label = block.settings.gift_wrap_label
+  endif
+  assign bt_gift_wrap_note = pb_bk | append: '_gift_wrap_note' | t
+  if bt_gift_wrap_note contains 'ranslation missing'
+    assign bt_gift_wrap_note = ''
+  endif
+  if block.settings.gift_wrap_note != blank
+    assign bt_gift_wrap_note = block.settings.gift_wrap_note
+  endif
+  assign bt_gift_message_label = pb_bk | append: '_gift_message_label' | t
+  if bt_gift_message_label contains 'ranslation missing'
+    assign bt_gift_message_label = ''
+  endif
+  if block.settings.gift_message_label != blank
+    assign bt_gift_message_label = block.settings.gift_message_label
+  endif
+  assign bt_text = pb_bk | append: '_text_html' | t
+  if bt_text contains 'ranslation missing'
+    assign bt_text = ''
+  endif
+  if block.settings.text != blank
+    assign bt_text = block.settings.text
+  endif
+  assign bt_certificate_label = pb_bk | append: '_certificate_label' | t
+  if bt_certificate_label contains 'ranslation missing'
+    assign bt_certificate_label = ''
+  endif
+  if block.settings.certificate_label != blank
+    assign bt_certificate_label = block.settings.certificate_label
+  endif
+  assign bt_care_heading = pb_bk | append: '_care_heading' | t
+  if bt_care_heading contains 'ranslation missing'
+    assign bt_care_heading = ''
+  endif
+  if block.settings.care_heading != blank
+    assign bt_care_heading = block.settings.care_heading
+  endif
+  assign bt_care = pb_bk | append: '_care_html' | t
+  if bt_care contains 'ranslation missing'
+    assign bt_care = ''
+  endif
+  if block.settings.care != blank
+    assign bt_care = block.settings.care
+  endif
+  assign bt_content = pb_bk | append: '_content_html' | t
+  if bt_content contains 'ranslation missing'
+    assign bt_content = ''
+  endif
+  if block.settings.content != blank
+    assign bt_content = block.settings.content
+  endif
+-%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+
+          {%- when 'text' -%}
+            <div class="cl-pdp__text cl-text--{{ block.settings.style }}" {{ block.shopify_attributes }}>{{ bt_text }}</div>
+
+          {%- when 'title' -%}
+            {%- liquid
+              assign eyebrow = ''
+              case block.settings.eyebrow
+                when 'vendor'
+                  assign eyebrow = product.vendor
+                when 'type'
+                  assign eyebrow = product.type
+                when 'collection'
+                  assign eyebrow = collection.title | default: product.collections.first.title
+              endcase
+            -%}
+            <div class="cl-pdp__head" {{ block.shopify_attributes }}>
+              {%- if eyebrow != blank -%}
+                <p class="cl-eyebrow">{{ eyebrow | escape }}</p>
+              {%- endif -%}
+              <h1 class="cl-pdp__title cl-h{{ block.settings.size }}">{{ product.title | escape }}</h1>
+              {%- if block.settings.show_sku -%}
+                <p class="cl-pdp__sku cl-small cl-muted" data-cl-swap="sku-{{ block.id }}"{% if variant.sku == blank %} hidden{% endif %}>
+                  {{ 'products.sku' | t }} {{ variant.sku | escape }}
+                </p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'price' -%}
+            <div class="cl-pdp__price" data-cl-swap="price-{{ block.id }}" {{ block.shopify_attributes }}>
+              {% render 'price', product: product, variant: variant, class: 'cl-price--large' %}
+              {%- comment -%} One short delivery line here; the full delivery and returns text lives in its fold. {%- endcomment -%}
+              {%- liquid
+                assign free_from = settings.free_shipping_threshold | default: 0 | times: 100
+                assign free_from_money = free_from | money_without_trailing_zeros
+              -%}
+              {%- if cart.taxes_included or free_from > 0 or shop.shipping_policy.body != blank -%}
+                <p class="cl-small cl-muted cl-pdp__delivery">
+                  {%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{% endif %}
+                  {%- if free_from > 0 %} {{ 'products.delivery_line' | t: amount: free_from_money }}
+                  {%- elsif shop.shipping_policy.body != blank %} {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}{% endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'divider' -%}
+            {%- if block.settings.style == 'lozenge' -%}
+              <div class="cl-rule cl-pdp__rule" aria-hidden="true" {{ block.shopify_attributes }}><span class="cl-lozenge"></span></div>
+            {%- else -%}
+              <hr class="cl-pdp__line" {{ block.shopify_attributes }}>
+            {%- endif -%}
+
+          {%- when 'variant_picker' -%}
+            {%- liquid
+              assign tile_names = ''
+              if block.settings.show_tiles
+                assign tile_names = block.settings.tile_options | default: 'Metal'
+              endif
+            -%}
+            <div class="cl-pdp__picker" data-cl-swap="picker-{{ block.id }}" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}" {{ block.shopify_attributes }}>
+              {% render 'variant-picker', product: product, section_id: section.id, style: block.settings.style, tiles: tile_names %}
+            </div>
+
+          {%- when 'size_guide' -%}
+            {% render 'product-size-guide', block: block, product: product, section_id: section.id %}
+
+          {%- when 'personalise' -%}
+            {% render 'product-personal', block: block, product: product, section_id: section.id, form_id: form_id %}
+
+          {%- when 'buy_buttons' -%}
+            <div class="cl-pdp__buy" data-cl-swap="buy-{{ block.id }}" {{ block.shopify_attributes }}>
+              {% render 'buy-form',
+                product: product,
+                variant: variant,
+                section_id: section.id,
+                show_checkout: block.settings.show_dynamic_checkout,
+                show_pickup: block.settings.show_pickup,
+                show_quantity: block.settings.show_quantity
+              %}
+            </div>
+
+          {%- when 'assurance' -%}
+            {% render 'product-assurance', block: block, product: product, section_id: section.id %}
+
+          {%- when 'description' -%}
+            {%- capture main_description -%}{% render 'description-part', description: product.description, want: 'main', moved: moved %}{%- endcapture -%}
+            {%- if main_description != blank -%}
+              <div class="cl-rte cl-pdp__description" {{ block.shopify_attributes }}>{{ main_description }}</div>
+            {%- endif -%}
+
+          {%- when 'collapsible' -%}
+            {%- liquid
+              assign tab_source = block.settings.source | default: 'auto'
+              if tab_source == 'auto'
+                assign tab_heading = bt_heading | downcase
+                assign tab_source = 'custom'
+                if tab_heading contains 'ship' or tab_heading contains 'return' or tab_heading contains 'deliver'
+                  assign tab_source = 'shipping'
+                elsif tab_heading contains 'material' or tab_heading contains 'care' or tab_heading contains 'metal'
+                  assign tab_source = 'materials'
+                elsif tab_heading contains 'fit' or tab_heading contains 'size'
+                  assign tab_source = 'fit'
+                endif
+              endif
+              # Preference: product metafields, then the matching description section, then the block text, then a translated default.
+              capture tab_body
+                case tab_source
+                  when 'materials'
+                    assign materials_field = product.metafields.puabi.materials | default: product.metafields.custom.material
+                    assign care_field = product.metafields.puabi.care
+                    if materials_field != blank or care_field != blank
+                      if materials_field != blank
+                        echo materials_field | metafield_tag
+                      endif
+                      if care_field != blank
+                        echo '<h4>' | append: care_heading | append: '</h4>'
+                        echo care_field | metafield_tag
+                      endif
+                    else
+                      capture from_materials
+                        render 'description-part', description: product.description, want: 'materials'
+                      endcapture
+                      capture from_care
+                        render 'description-part', description: product.description, want: 'care'
+                      endcapture
+                      if from_materials != blank or from_care != blank
+                        if from_materials != blank
+                          echo '<h4>' | append: materials_heading | append: '</h4>' | append: from_materials
+                        endif
+                        if from_care != blank
+                          echo '<h4>' | append: care_heading | append: '</h4>' | append: from_care
+                        endif
+                      elsif bt_content != blank
+                        echo bt_content
+                      else
+                        echo 'products.tabs.materials_default_html' | t
+                      endif
+                    endif
+                  when 'shipping'
+                    capture from_shipping
+                      render 'description-part', description: product.description, want: 'shipping'
+                    endcapture
+                    if bt_content != blank
+                      echo bt_content
+                    elsif from_shipping != blank
+                      echo from_shipping
+                    else
+                      assign free_from = settings.free_shipping_threshold | default: 0 | times: 100
+                      assign free_from_money = free_from | money_without_trailing_zeros
+                      echo 'products.tabs.shipping_default_html' | t: amount: free_from_money
+                    endif
+                  when 'fit'
+                    capture from_fit
+                      render 'description-part', description: product.description, want: 'fit'
+                    endcapture
+                    if product.metafields.puabi.fit_notes != blank
+                      echo product.metafields.puabi.fit_notes | metafield_tag
+                    elsif from_fit != blank
+                      echo from_fit
+                    elsif bt_content != blank
+                      echo bt_content
+                    else
+                      echo 'products.tabs.fit_default_html' | t
+                    endif
+                  else
+                    echo bt_content
+                endcase
+                echo block.settings.page.content
+              endcapture
+              assign show_policy_links = false
+              if tab_source == 'shipping'
+                if shop.shipping_policy.body != blank or shop.refund_policy.body != blank
+                  assign show_policy_links = true
+                endif
+              endif
+            -%}
+            {%- if tab_body != blank or show_policy_links -%}
+              <details class="cl-fold cl-pdp__fold" {{ block.shopify_attributes }}>
+                <summary class="cl-fold__summary">
+                  <span>{{ bt_heading | escape }}</span>
+                  {% render 'icon', name: 'plus' %}
+                </summary>
+                <div class="cl-fold__body cl-rte">
+                  {{ tab_body }}
+                  {%- if show_policy_links -%}
+                    <ul class="cl-fold__links" role="list">
+                      {%- if shop.shipping_policy.body != blank -%}<li><a href="{{ shop.shipping_policy.url }}">{{ 'products.tabs.shipping_policy' | t }}</a></li>{%- endif -%}
+                      {%- if shop.refund_policy.body != blank -%}<li><a href="{{ shop.refund_policy.url }}">{{ 'products.tabs.refund_policy' | t }}</a></li>{%- endif -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+              </details>
+            {%- endif -%}
+
+          {%- when 'complementary' -%}
+            <cl-recommendations
+              class="cl-complementary"
+              data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.limit }}&intent=complementary"
+              data-block="{{ block.id }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if recommendations.performed and recommendations.products_count > 0 -%}
+                <h2 class="cl-field__label">{{ bt_heading | escape }}</h2>
+                <ul class="cl-mini-list" role="list">
+                  {%- for rec in recommendations.products -%}
+                    <li class="cl-mini">
+                      <a class="cl-mini__link" href="{{ rec.url }}">
+                        {%- if rec.featured_media -%}
+                          {% render 'image', image: rec.featured_media.preview_image, sizes: '96px', max: 200, class: 'cl-mini__img', alt: '' %}
+                        {%- endif -%}
+                        <span class="cl-mini__title">{{ rec.title | escape }}</span>
+                      </a>
+                      {% render 'price', product: rec %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </cl-recommendations>
+
+          {%- when 'custom_liquid' -%}
+            <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </cl-product>
+
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.product_information",
+  "tag": "div",
+  "class": "cl-shopify-section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "header", "content": "t:labels.media" },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "t:labels.gallery_layout",
+      "options": [
+        { "value": "stage", "label": "t:options.gallery_stage" },
+        { "value": "stack", "label": "t:options.single_column" }
+      ],
+      "default": "stage"
+    },
+    {
+      "type": "select",
+      "id": "thumbs",
+      "label": "t:labels.thumbnails",
+      "info": "t:info.thumbnails",
+      "options": [
+        { "value": "side", "label": "t:options.thumbs_side" },
+        { "value": "below", "label": "t:options.thumbs_below" },
+        { "value": "none", "label": "t:options.thumbs_none" }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "select",
+      "id": "zoom",
+      "label": "t:labels.image_zoom",
+      "options": [
+        { "value": "loupe", "label": "t:options.zoom_loupe" },
+        { "value": "lightbox", "label": "t:options.zoom_lightbox" },
+        { "value": "none", "label": "t:options.zoom_none" }
+      ],
+      "default": "loupe"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "t:labels.media_position",
+      "options": [
+        { "value": "start", "label": "t:options.position_start" },
+        { "value": "end", "label": "t:options.position_end" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "media_width",
+      "label": "t:labels.media_width",
+      "options": [
+        { "value": "balanced", "label": "t:options.media_balanced" },
+        { "value": "wide", "label": "t:options.media_wide" }
+      ],
+      "default": "wide"
+    },
+    { "type": "checkbox", "id": "sticky_media", "label": "t:labels.sticky_media", "info": "t:info.sticky_media", "default": true },
+    { "type": "checkbox", "id": "colour_gallery", "label": "t:labels.colour_gallery", "default": true, "info": "t:info.colour_gallery" },
+    { "type": "paragraph", "content": "t:info.model_info_metafield" },
+    { "type": "header", "content": "t:labels.product_details" },
+    {
+      "type": "select",
+      "id": "info_align",
+      "label": "t:labels.alignment",
+      "options": [
+        { "value": "start", "label": "t:options.position_start" },
+        { "value": "center", "label": "t:options.center" }
+      ],
+      "default": "center"
+    },
+    { "type": "checkbox", "id": "info_frame", "label": "t:labels.info_frame", "info": "t:info.info_frame", "default": true },
+    { "type": "checkbox", "id": "sticky_info", "label": "t:labels.sticky_info", "default": true },
+    { "type": "header", "content": "t:labels.spacing" },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "options": [
+        { "value": "none", "label": "t:options.pad_none" },
+        { "value": "small", "label": "t:options.small" },
+        { "value": "medium", "label": "t:options.medium" },
+        { "value": "large", "label": "t:options.large" }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "options": [
+        { "value": "none", "label": "t:options.pad_none" },
+        { "value": "small", "label": "t:options.small" },
+        { "value": "medium", "label": "t:options.medium" },
+        { "value": "large", "label": "t:options.large" }
+      ],
+      "default": "medium"
+    }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "text",
+      "name": "t:names.text",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "t:labels.text" },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:labels.style",
+          "options": [
+            { "value": "body", "label": "t:options.body" },
+            { "value": "small", "label": "t:options.small" },
+            { "value": "eyebrow", "label": "t:options.eyebrow" }
+          ],
+          "default": "small"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "t:names.title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "eyebrow",
+          "label": "t:labels.eyebrow",
+          "options": [
+            { "value": "none", "label": "t:options.none" },
+            { "value": "collection", "label": "t:options.collection" },
+            { "value": "vendor", "label": "t:options.vendor" },
+            { "value": "type", "label": "t:options.product_type" }
+          ],
+          "default": "collection"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "t:labels.size",
+          "options": [
+            { "value": "1", "label": "t:options.large" },
+            { "value": "2", "label": "t:options.medium" },
+            { "value": "3", "label": "t:options.small" }
+          ],
+          "default": "2"
+        },
+        { "type": "checkbox", "id": "show_sku", "label": "t:labels.show_sku", "default": false }
+      ]
+    },
+    { "type": "price", "name": "t:names.price", "limit": 1 },
+    {
+      "type": "divider",
+      "name": "t:names.divider",
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:labels.style",
+          "options": [
+            { "value": "lozenge", "label": "t:options.rule_lozenge" },
+            { "value": "line", "label": "t:options.rule_line" }
+          ],
+          "default": "lozenge"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "t:names.variant_picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:labels.style",
+          "options": [
+            { "value": "chips", "label": "t:options.chips" },
+            { "value": "dropdown", "label": "t:options.dropdown" }
+          ],
+          "default": "chips"
+        },
+        { "type": "paragraph", "content": "t:info.swatches" },
+        { "type": "header", "content": "t:labels.metal_stone_tiles" },
+        { "type": "checkbox", "id": "show_tiles", "label": "t:labels.show_tiles", "default": true },
+        { "type": "text", "id": "tile_options", "label": "t:labels.tile_options", "info": "t:info.tile_options", "default": "Metal, Stone, Gemstone, Finish" }
+      ]
+    },
+    {
+      "type": "size_guide",
+      "name": "t:names.size_guide",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.link_label" },
+        { "type": "text", "id": "note", "label": "t:labels.note" },
+        { "type": "checkbox", "id": "only_with_size", "label": "t:labels.only_with_size", "default": true },
+        { "type": "text", "id": "size_options", "label": "t:labels.size_option_names", "default": "Size, Ring size" },
+        { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.drawer_scheme", "default": "scheme-1" },
+        { "type": "header", "content": "t:labels.guide_content" },
+        { "type": "paragraph", "content": "t:info.size_guide_sources" },
+        { "type": "page", "id": "page", "label": "t:labels.size_guide_page" },
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        {
+          "type": "richtext",
+          "id": "intro",
+          "label": "t:labels.intro"
+        },
+        { "type": "checkbox", "id": "show_ring", "label": "t:labels.show_ring_diagram", "default": true },
+        { "type": "text", "id": "chart_caption", "label": "t:labels.chart_caption" },
+        { "type": "text", "id": "chart_head", "label": "t:labels.chart_head", "info": "t:info.chart_head", "default": "US, UK, EU, Diameter (mm)" },
+        {
+          "type": "textarea",
+          "id": "chart",
+          "label": "t:labels.chart_rows",
+          "info": "t:info.chart_rows",
+          "default": "4 | H | 47 | 14.9\n5 | J 1/2 | 49 | 15.7\n6 | L 1/2 | 52 | 16.5\n7 | O | 54 | 17.3\n8 | Q | 57 | 18.1\n9 | R 1/2 | 60 | 18.9\n10 | T 1/2 | 62 | 19.8\n11 | V 1/2 | 65 | 20.6\n12 | Y | 67 | 21.4"
+        },
+        {
+          "type": "richtext",
+          "id": "tips",
+          "label": "t:labels.tips"
+        }
+      ]
+    },
+    {
+      "type": "personalise",
+      "name": "t:names.personalise",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        { "type": "paragraph", "content": "t:info.personalise" },
+        { "type": "header", "content": "t:labels.engraving" },
+        { "type": "checkbox", "id": "show_engraving", "label": "t:labels.show_engraving", "default": true },
+        { "type": "text", "id": "engraving_tag", "label": "t:labels.engraving_tag", "info": "t:info.engraving_tag" },
+        { "type": "text", "id": "engraving_label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "engraving_placeholder", "label": "t:labels.placeholder" },
+        { "type": "range", "id": "engraving_max", "label": "t:labels.max_characters", "min": 4, "max": 40, "step": 1, "default": 18 },
+        { "type": "checkbox", "id": "show_preview", "label": "t:labels.show_preview", "default": true },
+        { "type": "header", "content": "t:labels.gift_options" },
+        { "type": "checkbox", "id": "show_gift_wrap", "label": "t:labels.show_gift_wrap", "default": true },
+        { "type": "text", "id": "gift_wrap_label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "gift_wrap_note", "label": "t:labels.note" },
+        { "type": "checkbox", "id": "show_gift_message", "label": "t:labels.show_gift_message", "default": true },
+        { "type": "text", "id": "gift_message_label", "label": "t:labels.message_label" },
+        { "type": "range", "id": "gift_message_max", "label": "t:labels.max_characters", "min": 40, "max": 300, "step": 10, "default": 160 }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:names.buy_buttons",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_quantity", "label": "t:labels.show_quantity", "default": true },
+        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "t:labels.show_dynamic_checkout", "default": true, "info": "t:info.dynamic_checkout" },
+        { "type": "checkbox", "id": "show_pickup", "label": "t:labels.show_pickup", "default": true }
+      ]
+    },
+    {
+      "type": "assurance",
+      "name": "t:names.assurance",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:info.assurance" },
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        { "type": "inline_richtext", "id": "text", "label": "t:labels.text" },
+        { "type": "checkbox", "id": "show_specs", "label": "t:labels.show_specs", "default": true },
+        { "type": "text", "id": "metal_options", "label": "t:labels.metal_options", "default": "Metal, Material, Finish" },
+        { "type": "text", "id": "stone_options", "label": "t:labels.stone_options", "default": "Stone, Gemstone" },
+        { "type": "text", "id": "certificate_label", "label": "t:labels.certificate_label" },
+        { "type": "url", "id": "certificate_link", "label": "t:labels.certificate_link", "info": "t:info.certificate_link" },
+        { "type": "checkbox", "id": "show_care", "label": "t:labels.show_care", "default": true },
+        { "type": "text", "id": "care_heading", "label": "t:labels.care_heading" },
+        {
+          "type": "richtext",
+          "id": "care",
+          "label": "t:labels.care_text"
+        }
+      ]
+    },
+    { "type": "description", "name": "t:names.description", "limit": 1 },
+    {
+      "type": "collapsible",
+      "name": "t:names.collapsible",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "t:labels.tab_source",
+          "info": "t:info.tab_source",
+          "options": [
+            { "value": "auto", "label": "t:options.auto_from_heading" },
+            { "value": "materials", "label": "t:options.tab_materials" },
+            { "value": "shipping", "label": "t:options.tab_shipping" },
+            { "value": "fit", "label": "t:options.tab_fit" },
+            { "value": "custom", "label": "t:options.tab_custom" }
+          ],
+          "default": "auto"
+        },
+        { "type": "richtext", "id": "content", "label": "t:labels.content", "info": "t:info.tab_content" },
+        { "type": "page", "id": "page", "label": "t:labels.page_content" }
+      ]
+    },
+    {
+      "type": "complementary",
+      "name": "t:names.complementary",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:info.complementary" },
+        { "type": "text", "id": "heading", "label": "t:labels.heading" },
+        { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 1, "max": 6, "step": 1, "default": 3 }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:names.custom_liquid",
+      "settings": [{ "type": "liquid", "id": "custom_liquid", "label": "t:labels.custom_liquid" }]
+    }
+  ]
+}
+{% endschema %}

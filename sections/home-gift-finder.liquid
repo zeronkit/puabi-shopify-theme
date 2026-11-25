@@ -1,0 +1,164 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.home_gift_finder.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'pb.home_gift_finder.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'pb.home_gift_finder.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+-%}
+{%- comment -%}
+  Gift finder: price tiers as tabs. Each tier shows real products from its collection (or the whole store)
+  whose price falls inside the range, plus a link to the collection with the same price filter.
+  Prices are entered in whole units of the store currency. A maximum of 0 means "no upper limit".
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'home.js' | asset_url }}" type="module"></script>
+<section
+  class="cl-section cl-gifts color-{{ section.settings.color_scheme }}"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+>
+  <cl-tabs class="cl-wrap cl-gifts__inner">
+    <div class="cl-gifts__intro">
+      {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="cl-h2">{{ t_heading | escape }}</h2>
+      {%- if t_text != blank -%}<div class="cl-rte cl-muted">{{ t_text }}</div>{%- endif -%}
+      <div class="cl-gifts__tabs" role="tablist" aria-label="{{ t_heading | escape }}">
+        {%- for block in section.blocks -%}
+{%- liquid
+  assign pb_bk = 'pb.home_gift_finder.' | append: block.id | replace: '-', '_'
+  assign bt_label = pb_bk | append: '_label' | t
+  if bt_label contains 'ranslation missing'
+    assign bt_label = ''
+  endif
+  if block.settings.label != blank
+    assign bt_label = block.settings.label
+  endif
+-%}
+          <button
+            type="button"
+            role="tab"
+            class="cl-gifts__tab"
+            id="GiftTab-{{ block.id }}"
+            aria-controls="GiftPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            {% unless forloop.first %}tabindex="-1"{% endunless %}
+            {{ block.shopify_attributes }}
+          >
+            {{ bt_label | escape }}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="cl-gifts__panels">
+      {%- for block in section.blocks -%}
+{%- liquid
+  assign pb_bk = 'pb.home_gift_finder.' | append: block.id | replace: '-', '_'
+  assign bt_label = pb_bk | append: '_label' | t
+  if bt_label contains 'ranslation missing'
+    assign bt_label = ''
+  endif
+  if block.settings.label != blank
+    assign bt_label = block.settings.label
+  endif
+-%}
+        {%- liquid
+          assign source = block.settings.collection
+          if source == blank or source.products_count == 0
+            assign source = collections.all
+          endif
+          assign min_cents = block.settings.min_price | times: 100
+          assign max_cents = block.settings.max_price | times: 100
+          assign shown = 0
+          assign filter_url = source.url | append: '?filter.v.price.gte=' | append: block.settings.min_price
+          if block.settings.max_price > 0
+            assign filter_url = filter_url | append: '&filter.v.price.lte=' | append: block.settings.max_price
+          endif
+        -%}
+        <div
+          class="cl-gifts__panel{% if forloop.first %} is-active{% endif %}"
+          id="GiftPanel-{{ block.id }}"
+          role="tabpanel"
+          aria-labelledby="GiftTab-{{ block.id }}"
+          tabindex="0"
+        >
+          <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m2" role="list">
+            {%- for product in source.products limit: 50 -%}
+              {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+              {%- if product.price >= min_cents -%}
+                {%- if max_cents == 0 or product.price <= max_cents -%}
+                  <li>{% render 'product-card', product: product %}</li>
+                  {%- assign shown = shown | plus: 1 -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if shown == 0 -%}
+            <p class="cl-muted cl-gifts__empty">{{ 'sections.home.gifts_empty' | t }}</p>
+            <a class="cl-button cl-button--ghost" href="{{ routes.all_products_collection_url }}">{{ 'sections.home.gifts_browse' | t }}</a>
+          {%- else -%}
+            <a class="cl-button cl-button--text" href="{{ filter_url }}">{{ 'sections.home.gifts_view_range' | t: range: bt_label }} {% render 'icon', name: 'arrow' %}</a>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m2" role="list">
+          {%- for product in collections.all.products limit: section.settings.limit -%}
+            <li>{% render 'product-card', product: product %}</li>
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              <li>{% render 'product-card', product: blank, placeholder_index: i %}</li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </cl-tabs>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_gift_finder",
+  "class": "cl-shopify-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "range", "id": "limit", "label": "t:labels.products_to_show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 4, "step": 1, "default": 2 },
+    { "type": "paragraph", "content": "t:info.gift_prices" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "t:names.gift_tier",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.label" },
+        { "type": "number", "id": "min_price", "label": "t:labels.min_price", "default": 0 },
+        { "type": "number", "id": "max_price", "label": "t:labels.max_price", "default": 100 },
+        { "type": "collection", "id": "collection", "label": "t:labels.collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_gift_finder",
+      "blocks": [
+        { "type": "tier", "settings": { "label": "Under 100", "min_price": 0, "max_price": 100 } },
+        { "type": "tier", "settings": { "label": "100 to 250", "min_price": 100, "max_price": 250 } },
+        { "type": "tier", "settings": { "label": "250 and above", "min_price": 250, "max_price": 0 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

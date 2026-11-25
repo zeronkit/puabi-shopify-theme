@@ -1,0 +1,80 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.home_story.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'pb.home_story.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_text = 'pb.home_story.text_html' | t
+  if section.settings.text != blank
+    assign t_text = section.settings.text
+  endif
+  assign t_caption = 'pb.home_story.caption' | t
+  if section.settings.caption != blank
+    assign t_caption = section.settings.caption
+  endif
+  assign t_button_label = 'pb.home_story.button_label' | t
+  if section.settings.button_label != blank
+    assign t_button_label = section.settings.button_label
+  endif
+  assign story_image = section.settings.image
+  if story_image == blank
+    for candidate in collections.all.products limit: 8
+      if candidate.media.size > 1
+        assign story_image = candidate.media[1].preview_image
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- comment -%}
+  Story: a photograph in a stepped frame with a numbered caption, beside a wall text panel
+  (eyebrow, heading, text and a link), like the label next to a piece in a museum.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section class="pb-story color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="StoryTitle-{{ section.id }}">
+  <div class="cl-wrap pb-story__grid">
+    <figure class="pb-story__figure">
+      <div class="pb-story__media pb-step">
+        {%- if story_image != blank -%}
+          {% render 'image', image: story_image, sizes: '(min-width: 750px) 50vw, 100vw', max: 1600 %}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'cl-placeholder' }}
+        {%- endif -%}
+      </div>
+      {%- if t_caption != blank -%}<figcaption class="pb-story__caption">{{ t_caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+    <div class="pb-story__panel">
+      {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="cl-h2" id="StoryTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+      {%- if t_text != blank -%}<div class="cl-rte">{{ t_text }}</div>{%- endif -%}
+      {%- if t_button_label != blank -%}
+        <a class="cl-button cl-button--ghost" href="{{ section.settings.link | default: pages.about.url | default: routes.collections_url }}">{{ t_button_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_story",
+  "tag": "div",
+  "class": "cl-shopify-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:labels.image" },
+    { "type": "text", "id": "caption", "label": "t:labels.caption" },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "url", "id": "link", "label": "t:labels.link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "t:names.home_story" }]
+}
+{% endschema %}

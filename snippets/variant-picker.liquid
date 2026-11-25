@@ -1,0 +1,112 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Option pickers. The selected option value ids are sent back to Shopify and the
+  section is re-rendered server side, so availability is always exact.
+  Options named in "tiles" (metal, stone) are shown as image tiles: the variant image for that value,
+  then the native swatch image, then a metal or stone finish drawn in CSS.
+  Params: product, section_id, style ('chips' | 'dropdown'), tiles (comma separated option names, optional)
+{%- endcomment -%}
+{%- liquid
+  assign locale_colour_names = 'products.option_names.colour' | t
+  assign colour_names = settings.colour_option_names | append: ',' | append: locale_colour_names | downcase | replace: ', ', ',' | split: ','
+  assign tile_names = ''
+  if tiles != blank
+    assign locale_metal_names = 'products.option_names.metal' | t
+    assign locale_stone_names = 'products.option_names.stone' | t
+    assign tile_names = tiles | append: ',' | append: locale_metal_names | append: ',' | append: locale_stone_names | downcase | replace: ', ', ',' | split: ','
+  endif
+-%}
+{%- unless product.has_only_default_variant -%}
+  <div class="cl-picker" data-cl-picker>
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign has_swatch = false
+        assign has_tiles = false
+        assign is_colour = false
+        assign option_name = option.name | downcase | strip
+        # Same rule as the gallery's colour filter, so filtering keeps working when a colour option is shown as tiles.
+        if option.values.first.swatch != blank or colour_names contains option_name
+          assign is_colour = true
+          assign has_swatch = true
+        endif
+        if tile_names contains option_name
+          assign has_tiles = true
+          assign has_swatch = false
+        endif
+        assign field_id = section_id | append: '-option-' | append: option.position
+      -%}
+      {%- if style == 'dropdown' and has_swatch == false and has_tiles == false -%}
+        <div class="cl-field">
+          <label class="cl-field__label" for="{{ field_id }}">{{ option.name | escape }}</label>
+          <div class="cl-select">
+            <select id="{{ field_id }}" data-cl-option>
+              {%- for value in option.values -%}
+                <option
+                  value="{{ value | escape }}"
+                  data-option-value-id="{{ value.id }}"
+                  data-product-url="{{ value.product_url }}"
+                  {% if value.selected %}selected{% endif %}
+                >
+                  {{ value | escape }}{% unless value.available %} ({{ 'products.unavailable_short' | t }}){% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+            {% render 'icon', name: 'down' %}
+          </div>
+        </div>
+      {%- else -%}
+        <fieldset class="cl-options{% if has_swatch %} cl-options--swatch{% endif %}{% if has_tiles %} cl-options--tiles{% endif %}"{% if is_colour %} data-cl-colour-option{% endif %}>
+          <legend class="cl-field__label">
+            {{ option.name | escape }}<span class="cl-options__current">{{ option.selected_value | escape }}</span>
+          </legend>
+          <div class="cl-options__list">
+            {%- for value in option.values -%}
+              {%- assign input_id = field_id | append: '-' | append: forloop.index -%}
+              <input
+                class="cl-options__input"
+                type="radio"
+                id="{{ input_id }}"
+                name="{{ field_id }}"
+                value="{{ value | escape }}"
+                data-cl-option
+                data-option-value-id="{{ value.id }}"
+                data-product-url="{{ value.product_url }}"
+                {% if value.selected %}checked{% endif %}
+              >
+              <label class="cl-chip{% if has_tiles %} cl-tile{% endif %}{% unless value.available %} cl-chip--out{% endunless %}" for="{{ input_id }}">
+                {%- if has_tiles -%}
+                  {%- liquid
+                    assign tile_image = value.variant.featured_image | default: value.swatch.image
+                    assign finish = ''
+                    unless tile_image
+                      capture finish
+                        render 'metal-finish', name: value
+                      endcapture
+                      assign finish = finish | strip
+                    endunless
+                  -%}
+                  <span class="cl-tile__face"{% if finish != blank %} style="background: {{ finish }};"{% endif %}>
+                    {%- if tile_image -%}
+                      {{ tile_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 80, height: 80, class: 'cl-tile__img' }}
+                    {%- elsif finish == blank -%}
+                      {% render 'swatch', value: value, size: 'large' %}
+                    {%- endif -%}
+                  </span>
+                  <span class="cl-tile__name">{{ value | escape }}</span>
+                {%- elsif has_swatch -%}
+                  {% render 'swatch', value: value, size: 'large' %}
+                  <span class="cl-visually-hidden">{{ value | escape }}</span>
+                {%- else -%}
+                  {{ value | escape }}
+                {%- endif -%}
+                {%- unless value.available -%}
+                  <span class="cl-visually-hidden">{{ 'products.unavailable_short' | t }}</span>
+                {%- endunless -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endunless -%}

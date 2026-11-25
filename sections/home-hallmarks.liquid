@@ -1,0 +1,94 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.home_hallmarks.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'pb.home_hallmarks.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+-%}
+{%- comment -%}
+  Hallmarks: store promises shown as assay stamps. Each block has a short stamp code
+  (for example 750 or 925) set in an oval cartouche, a title and one line of text.
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<section
+  class="cl-section cl-hallmarks color-{{ section.settings.color_scheme }}"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="cl-wrap">
+    {%- if t_heading != blank -%}
+      <div class="cl-home-head cl-home-head--center">
+        {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cl-h3">{{ t_heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+    <ul class="cl-hallmarks__list" role="list">
+      {%- for block in section.blocks -%}
+{%- liquid
+  assign pb_bk = 'pb.home_hallmarks.' | append: block.id | replace: '-', '_'
+  assign bt_title = pb_bk | append: '_title' | t
+  if bt_title contains 'ranslation missing'
+    assign bt_title = ''
+  endif
+  if block.settings.title != blank
+    assign bt_title = block.settings.title
+  endif
+  assign bt_text = pb_bk | append: '_text' | t
+  if bt_text contains 'ranslation missing'
+    assign bt_text = ''
+  endif
+  if block.settings.text != blank
+    assign bt_text = block.settings.text
+  endif
+-%}
+        <li class="cl-hallmark" {{ block.shopify_attributes }}>
+          {%- if block.settings.stamp != blank -%}
+            <span class="cl-hallmark__stamp" aria-hidden="true">{{ block.settings.stamp | escape }}</span>
+          {%- endif -%}
+          <h3 class="cl-hallmark__title">{{ bt_title | escape }}</h3>
+          {%- if bt_text != blank -%}<p class="cl-hallmark__text">{{ bt_text | escape }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.home_hallmarks",
+  "class": "cl-shopify-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "t:names.hallmark",
+      "settings": [
+        { "type": "text", "id": "stamp", "label": "t:labels.stamp", "info": "t:info.stamp", "default": "750" },
+        { "type": "text", "id": "title", "label": "t:labels.heading" },
+        { "type": "text", "id": "text", "label": "t:labels.text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.home_hallmarks",
+      "blocks": [
+        { "type": "mark", "settings": { "stamp": "750", "title": "Hallmarked gold", "text": "Every gold piece carries its fineness stamp." } },
+        { "type": "mark", "settings": { "stamp": "925", "title": "Solid sterling silver", "text": "Never plated base metal." } },
+        { "type": "mark", "settings": { "stamp": "Ni 0", "title": "Nickel free", "text": "Gentle on sensitive skin." } },
+        { "type": "mark", "settings": { "stamp": "30", "title": "Free resizing", "text": "One ring resize within 30 days." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

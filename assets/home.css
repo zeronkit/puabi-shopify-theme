@@ -1,0 +1,221 @@
+/* Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. */
+/*
+  Home page in the treasury of Ur: a lapis inscription panel beside stepped display frames, a bead cape
+  of categories on one gold thread, museum labels, an assay tray of metals, wall text for the story
+  and a lapis letter panel. Plain backgrounds, logical properties only, phone first.
+*/
+
+/* Sections with their own padding settings */
+.cl-vitrine, .cl-medallions, .cl-metals, .cl-sizer, .cl-gifts, .cl-hallmarks, .pb-story {
+  padding-block: var(--pt, 64px) var(--pb, 64px);
+}
+@media (max-width: 749px) {
+  .cl-vitrine, .cl-medallions, .cl-metals, .cl-sizer, .cl-gifts, .cl-hallmarks, .pb-story {
+    padding-block: calc(var(--pt, 64px) * 0.65) calc(var(--pb, 64px) * 0.65);
+  }
+}
+
+/* Shared section head: leaf eyebrow, title, a short gold rule */
+.cl-home-head { display: grid; gap: 0.6rem; margin-block-end: clamp(1.75rem, 4vw, 3rem); position: relative; }
+.cl-home-head--center, .cl-medallions .cl-home-head { justify-items: center; text-align: center; }
+.cl-home-head--center .cl-rte { max-inline-size: 36rem; }
+.cl-home-head > h2::after { content: ""; display: block; inline-size: 3.5rem; margin: 0.9rem auto 0; border-block-start: 2px solid var(--cl-accent); }
+.cl-home-head:not(.cl-home-head--center):not(.cl-medallions .cl-home-head) > h2::after { margin-inline: 0; }
+.cl-medallions .cl-slider__controls { justify-self: center; }
+@media (min-width: 990px) {
+  .cl-medallions .cl-slider__controls { position: absolute; inset-inline-end: 0; inset-block-end: 0; }
+}
+
+/* ---------- Treasury hero ---------- */
+/* The words sit on a lapis panel like an inscription; the pieces stand in stepped frames beside it. */
+.cl-vitrine__case {
+  display: grid; gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "copy copy" "start end";
+  align-items: start;
+}
+.cl-vitrine__copy {
+  grid-area: copy; position: relative; display: grid; justify-items: start; text-align: start; gap: 1rem; align-content: center;
+  padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3.25rem) calc(clamp(1.75rem, 5vw, 3.5rem) + 12px);
+  background: var(--pb-lapis); color: #F4EEDF;
+}
+.cl-vitrine__copy::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 12px; background: radial-gradient(circle, #D8B65E 0 3px, transparent 3.6px) 0 50% / 22px 12px repeat-x, radial-gradient(circle, #F4EEDF 0 4px, transparent 4.6px) 11px 50% / 22px 12px repeat-x, linear-gradient(#D8B65E, #D8B65E) 0 50% / 100% 1px no-repeat; }
+.cl-vitrine__copy .cl-eyebrow { color: #D8B65E; }
+.cl-vitrine__copy .cl-eyebrow::before { background: #D8B65E; }
+.cl-vitrine__title { max-inline-size: 13ch; color: #F4EEDF; font-size: calc(clamp(2.3rem, 5.6vw, 4.6rem) * var(--cl-heading-scale)); line-height: 1.04; }
+.cl-vitrine__text { max-inline-size: 30rem; color: #E6DEC9; }
+.cl-vitrine__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-block-start: 0.5rem; }
+.cl-vitrine__copy .cl-button--primary { --b-bg: #D8B65E; --b-fg: #14214F; --b-inlay: rgba(20, 33, 79, 0.55); }
+.cl-vitrine__copy .cl-button--primary:hover { --b-inlay: #14214F; background: #E4C87A; }
+.cl-vitrine__copy .cl-button--text { --b-fg: #F4EEDF; }
+.cl-vitrine__copy .cl-button--text:hover { text-decoration-color: #D8B65E; }
+.cl-vitrine__frame {
+  position: relative; margin: 0; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg));
+  aspect-ratio: 4 / 5; isolation: isolate;
+}
+.cl-vitrine__frame--start { grid-area: start; }
+.cl-vitrine__frame--end { grid-area: end; aspect-ratio: 3 / 4; margin-block-start: 2.5rem; }
+.cl-vitrine__frame img, .cl-vitrine__frame svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cl-vitrine__frame::after { content: ""; position: absolute; inset: 0.7rem; z-index: 1; pointer-events: none; border: 1px solid var(--pb-gold); }
+/* Frame shapes: stepped ziggurat corners, a round cabochon or a plain panel */
+.cl-vitrine--arch .cl-vitrine__frame { --pb-step: 1.1rem; clip-path: polygon(var(--pb-step) 0, calc(100% - var(--pb-step)) 0, calc(100% - var(--pb-step)) var(--pb-step), 100% var(--pb-step), 100% calc(100% - var(--pb-step)), calc(100% - var(--pb-step)) calc(100% - var(--pb-step)), calc(100% - var(--pb-step)) 100%, var(--pb-step) 100%, var(--pb-step) calc(100% - var(--pb-step)), 0 calc(100% - var(--pb-step)), 0 var(--pb-step), var(--pb-step) var(--pb-step)); }
+.cl-vitrine--arch .cl-vitrine__frame::after { inset: calc(var(--pb-step) + 0.35rem); }
+.cl-vitrine--oval .cl-vitrine__frame { border-radius: 50%; }
+.cl-vitrine--panel .cl-vitrine__frame { border-radius: 0; }
+@media (min-width: 990px) {
+  .cl-vitrine__case { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 0.62fr); grid-template-areas: "copy start end"; gap: clamp(1.25rem, 2.5vw, 2.25rem); align-items: stretch; }
+  .cl-vitrine__frame--start { align-self: center; }
+  .cl-vitrine__frame--end { align-self: end; margin-block: 0 2.5rem; }
+}
+
+/* The shelf: three pieces on museum labels, numbered */
+.cl-vitrine__shelf { display: grid; gap: 1.1rem; margin-block-start: clamp(2rem, 5vw, 3.25rem); }
+.cl-vitrine__shelf .cl-rule { display: none; }
+.cl-vitrine__shelf-title { font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; font-weight: var(--cl-font-body-weight-bold); color: var(--cl-accent); }
+.cl-vitrine__pieces { display: grid; gap: 0.75rem; counter-reset: pb-piece; }
+.cl-vitrine__piece { counter-increment: pb-piece; position: relative; display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 1rem; padding: 0.75rem 0.9rem; background: var(--cl-bg); border: 1px solid var(--cl-line); border-block-start: 2px solid var(--cl-accent); transition: border-color var(--cl-fast), background var(--cl-fast); }
+.cl-vitrine__piece::before { content: counter(pb-piece, decimal-leading-zero); position: absolute; inset-block-start: 0.7rem; inset-inline-end: 0.9rem; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--cl-accent); font-variant-numeric: tabular-nums; }
+.cl-vitrine__piece:hover, .cl-vitrine__piece:focus-within { border-color: var(--cl-text); border-block-start-color: var(--cl-accent); }
+.cl-vitrine__piece:has(.cl-card__link:focus-visible) { outline: 2px solid var(--cl-text); outline-offset: 3px; }
+.cl-vitrine__thumb { position: relative; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); }
+.cl-vitrine__thumb img, .cl-vitrine__thumb svg { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cl-vitrine__piece-title { display: block; font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: 1.05rem; line-height: 1.3; margin-block-end: 0.2rem; padding-inline-end: 1.75rem; }
+.cl-vitrine__piece .cl-price { font-size: 0.875rem; font-weight: var(--cl-font-body-weight-bold); }
+@media (min-width: 750px) { .cl-vitrine__pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Bead cape of categories ---------- */
+/* Round beads on one gold thread, gold and lapis rings in turn. */
+.cl-medallions__row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 40%);
+  gap: clamp(1rem, 3vw, 2.25rem); overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; padding-block: 0.75rem;
+}
+.cl-medallions__row::-webkit-scrollbar { display: none; }
+@media (min-width: 750px) { .cl-medallions__row { grid-auto-columns: minmax(9rem, calc((100% - 4 * 2.25rem) / 5)); } }
+.cl-medallion { position: relative; display: grid; justify-items: center; text-align: center; gap: 0.35rem; scroll-snap-align: start; container-type: inline-size; }
+.cl-medallion::before { content: ""; position: absolute; z-index: 0; inset-block-start: calc(50cqi - 1px); inset-inline: calc(clamp(1rem, 3vw, 2.25rem) / -2); border-block-start: 2px solid var(--cl-accent); }
+.cl-medallion__cameo {
+  position: relative; z-index: 1; inline-size: 100%; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg));
+  border-radius: 50%; margin-block-end: 0.75rem; isolation: isolate;
+  box-shadow: 0 0 0 4px var(--pb-gold), 0 0 0 9px var(--cl-bg);
+  transition: box-shadow var(--cl-slow) var(--cl-ease);
+}
+.cl-medallion:nth-child(even) .cl-medallion__cameo { box-shadow: 0 0 0 4px var(--pb-lapis), 0 0 0 9px var(--cl-bg); }
+.cl-medallions--arch .cl-medallion__cameo { --pb-step: 0.9rem; border-radius: 0; clip-path: polygon(var(--pb-step) 0, calc(100% - var(--pb-step)) 0, calc(100% - var(--pb-step)) var(--pb-step), 100% var(--pb-step), 100% 100%, 0 100%, 0 var(--pb-step), var(--pb-step) var(--pb-step)); }
+.cl-medallions--square .cl-medallion__cameo { border-radius: 0; }
+.cl-medallion__cameo img, .cl-medallion__cameo svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cl-medallion:hover .cl-medallion__cameo, .cl-medallion:focus-within .cl-medallion__cameo { box-shadow: 0 0 0 6px var(--pb-gold), 0 0 0 11px var(--cl-bg); }
+.cl-medallion:nth-child(even):hover .cl-medallion__cameo, .cl-medallion:nth-child(even):focus-within .cl-medallion__cameo { box-shadow: 0 0 0 6px var(--pb-lapis), 0 0 0 11px var(--cl-bg); }
+.cl-medallion__title { font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: 1.2rem; letter-spacing: 0.02em; }
+.cl-medallion:has(.cl-card__link:focus-visible) .cl-medallion__title { outline: 2px solid var(--cl-text); outline-offset: 3px; }
+.cl-medallion__count { font-size: 0.6875rem; letter-spacing: var(--cl-track); text-transform: uppercase; color: var(--cl-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .cl-medallion__cameo img { transition: transform 900ms var(--cl-ease); }
+  .cl-medallion:hover .cl-medallion__cameo img { transform: scale(1.05); }
+}
+
+/* ---------- Featured collection: centred head ---------- */
+.cl-fc--center .cl-section__head { flex-direction: column; align-items: center; text-align: center; }
+.cl-fc--center .cl-section__head > div:first-child { display: grid; justify-items: center; gap: 0.5rem; }
+.cl-fc--center .cl-section__head > div:first-child::after { content: ""; inline-size: 3.5rem; border-block-start: 2px solid var(--cl-accent); margin-block-start: 0.5rem; }
+.cl-fc--center .cl-section__actions { display: flex; align-items: center; gap: 1rem; }
+
+/* ---------- Assay tray of metals ---------- */
+.cl-metals__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+@media (min-width: 750px) { .cl-metals__list { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0; } }
+.cl-metal { position: relative; display: grid; justify-items: center; text-align: center; gap: 0.4rem; padding: 1.25rem 1rem 1.5rem; }
+@media (min-width: 750px) { .cl-metal + .cl-metal { border-inline-start: 1px solid var(--cl-line); } }
+.cl-metal__disc {
+  position: relative; display: block; inline-size: min(8rem, 70%); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  margin-block-end: 0.9rem;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0 8%, transparent 30%),
+    conic-gradient(from 210deg, var(--tone-a), var(--tone-b), var(--tone-a), var(--tone-b), var(--tone-a));
+  box-shadow: inset 0 0 0 0.55rem rgba(255, 255, 255, 0.18), inset 0 -0.6rem 1.2rem rgba(0, 0, 0, 0.18), 0 0 0 0.35rem var(--cl-bg), 0 0 0 calc(0.35rem + 1px) var(--cl-accent);
+}
+.cl-metal__disc img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cl-metal__name { font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: 1.25rem; letter-spacing: 0.02em; }
+.cl-metal__note { font-size: 0.875rem; color: var(--cl-muted); }
+.cl-metal:has(.cl-card__link:focus-visible) .cl-metal__name { outline: 2px solid var(--cl-text); outline-offset: 3px; }
+.cl-metal:hover .cl-metal__name a { text-decoration: underline; text-decoration-color: var(--cl-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .cl-metal__disc { transition: transform var(--cl-slow) var(--cl-ease); }
+  .cl-metal:hover .cl-metal__disc { transform: rotate(-12deg) scale(1.04); }
+}
+html[data-motion="off"] .cl-metal:hover .cl-metal__disc, html[data-motion="off"] .cl-medallion:hover .cl-medallion__cameo img { transform: none; }
+
+/* ---------- Ring sizer band and drawer ---------- */
+.cl-sizer__band { display: grid; gap: 2rem; align-items: center; justify-items: center; text-align: center; }
+.cl-sizer__gauge { inline-size: min(15rem, 70%); block-size: auto; color: var(--cl-accent); }
+.cl-sizer__copy { display: grid; gap: 1rem; justify-items: center; max-inline-size: 34rem; }
+.cl-sizer__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; }
+@media (min-width: 750px) {
+  .cl-sizer__band { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); justify-items: start; text-align: start; gap: clamp(2rem, 6vw, 5rem); }
+  .cl-sizer__gauge { justify-self: center; inline-size: min(18rem, 100%); }
+  .cl-sizer__copy, .cl-sizer__actions { justify-items: start; justify-content: flex-start; }
+}
+.cl-sizer__drawer { inline-size: min(100%, 34rem); }
+.cl-sizer__body { display: grid; gap: 1.5rem; align-content: start; padding-block: 1.5rem 2rem; }
+.cl-sizer__steps ol { display: grid; gap: 0.4rem; }
+.cl-sizer__tool { display: grid; gap: 1rem; padding: 1.25rem; background: color-mix(in srgb, var(--cl-text) 4%, var(--cl-bg)); border: 1px solid var(--cl-line); border-block-start: 2px solid var(--cl-accent); }
+.cl-sizer__result { font-family: var(--cl-font-heading); font-size: 1.2rem; line-height: 1.35; }
+.cl-sizer__table { inline-size: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.cl-sizer__table th, .cl-sizer__table td { padding: 0.6rem 0.4rem; text-align: center; border-block-end: 1px solid var(--cl-line); }
+.cl-sizer__table thead th { font-size: 0.6875rem; letter-spacing: var(--cl-track); text-transform: uppercase; color: var(--cl-accent); font-weight: var(--cl-font-body-weight-bold); }
+.cl-sizer__table tbody th { font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: 1.05rem; }
+.cl-sizer__table tr[aria-current="true"] { background: var(--cl-tint); box-shadow: inset 3px 0 0 var(--cl-accent); }
+[dir="rtl"] .cl-sizer__table tr[aria-current="true"] { box-shadow: inset -3px 0 0 var(--cl-accent); }
+
+/* ---------- Gift finder ---------- */
+.cl-gifts__inner { display: grid; gap: 2rem; }
+.cl-gifts__intro { display: grid; gap: 1rem; align-content: start; }
+.cl-gifts__tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.5rem; }
+.cl-gifts__tab {
+  min-block-size: 2.75rem; padding-inline: 1.1rem; border: 1px solid var(--cl-line); border-radius: 0;
+  font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; color: var(--cl-text); background: var(--cl-bg);
+  transition: border-color var(--cl-fast), background var(--cl-fast), color var(--cl-fast);
+}
+.cl-gifts__tab:hover { border-color: var(--cl-text); }
+.cl-gifts__tab[aria-selected="true"] { background: var(--pb-lapis); border-color: var(--pb-lapis); color: #FFFFFF; box-shadow: inset 0 0 0 3px var(--pb-lapis), inset 0 0 0 4px var(--pb-gold); }
+.cl-gifts__panel { display: grid; gap: 1.5rem; justify-items: start; }
+.cl-gifts__panel > .cl-grid { inline-size: 100%; }
+.cl-gifts__panel:focus-visible { outline-offset: 6px; }
+.js .cl-gifts__panel:not(.is-active) { display: none; }
+@media (min-width: 990px) {
+  .cl-gifts__inner { grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr); gap: clamp(2.5rem, 5vw, 5rem); }
+  .cl-gifts__intro { position: sticky; inset-block-start: calc(var(--cl-header-h) + 1.5rem); padding-inline-end: 2rem; border-inline-end: 1px solid var(--cl-accent); }
+  .cl-gifts__tabs { flex-direction: column; align-items: stretch; }
+  .cl-gifts__tab { text-align: start; }
+}
+
+/* ---------- Story: wall text beside a stepped photograph ---------- */
+.pb-story__grid { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+@media (min-width: 750px) { .pb-story__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pb-story__figure { margin: 0; display: grid; gap: 0.6rem; }
+.pb-story__media { --pb-step: 1.1rem; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); }
+.pb-story__media img, .pb-story__media svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.pb-story__caption { font-size: 0.8125rem; color: var(--cl-muted); padding-inline-start: 0.75rem; border-inline-start: 2px solid var(--cl-accent); }
+.pb-story__panel { display: grid; gap: 1rem; justify-items: start; padding: clamp(1.5rem, 4vw, 3rem); background: color-mix(in srgb, var(--cl-text) 4%, var(--cl-bg)); border-block-start: 2px solid var(--cl-accent); }
+.pb-story__panel .cl-rte { max-inline-size: 34rem; }
+
+/* ---------- Hallmarks ---------- */
+.cl-hallmarks__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
+@media (min-width: 750px) { .cl-hallmarks__list { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; } }
+.cl-hallmark { display: grid; justify-items: center; text-align: center; gap: 0.35rem; padding-inline: 0.75rem; }
+.cl-hallmark__stamp {
+  display: inline-grid; place-items: center; min-inline-size: 4.75rem; block-size: 3rem; padding-inline: 0.9rem; margin-block-end: 0.6rem;
+  border-radius: 50%; color: var(--cl-accent);
+  font-family: var(--cl-font-heading); font-size: 1.15rem; letter-spacing: 0.08em; white-space: nowrap;
+  border: 1px solid var(--cl-accent); outline: 1px solid color-mix(in srgb, var(--cl-accent) 55%, transparent); outline-offset: 3px;
+}
+.cl-hallmark__title { font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; font-weight: var(--cl-font-body-weight-bold); }
+.cl-hallmark__text { font-size: 0.875rem; color: var(--cl-muted); max-inline-size: 18rem; }
+
+/* ---------- Newsletter: the letter panel ---------- */
+.cl-newsletter-section--framed .cl-newsletter-section__inner {
+  position: relative; padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
+  border: 1px solid var(--cl-accent); outline: 1px solid var(--cl-line); outline-offset: 5px;
+  inline-size: calc(100% - 2 * var(--cl-gutter) - 12px);
+}
+.cl-newsletter-section--framed .cl-newsletter-section__inner > * { position: relative; }
+@media (min-width: 750px) { .cl-newsletter-section--framed .cl-wrap--narrow { max-inline-size: 46rem; } }

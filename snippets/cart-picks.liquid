@@ -1,0 +1,34 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Small list of pieces shown in an empty cart drawer: image, title and price as one link.
+  Params: products (optional, falls back to the newest products), limit
+{%- endcomment -%}
+{%- liquid
+  assign picks = products
+  if picks == blank or picks.size == 0
+    assign picks = collections.all.products | sort: 'published_at' | reverse
+  endif
+  assign limit = limit | default: 3
+-%}
+{%- if picks.size > 0 -%}
+  <div class="cl-minis">
+    <p class="cl-eyebrow cl-minis__head">{{ 'cart.suggestions' | t }}</p>
+    <ul class="cl-minis" role="list">
+      {%- for product in picks limit: limit -%}
+        <li>
+          <a class="cl-mini-pick" href="{{ product.url }}">
+            {%- if product.featured_media -%}
+              {% render 'image', image: product.featured_media.preview_image, sizes: '64px', max: 160, alt: '' %}
+            {%- else -%}
+              <span aria-hidden="true"></span>
+            {%- endif -%}
+            <span>
+              <span class="cl-mini-pick__title">{{ product.title | escape }}</span>
+              {% render 'price', product: product %}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

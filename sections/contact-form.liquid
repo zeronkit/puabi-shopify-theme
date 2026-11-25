@@ -1,0 +1,325 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign t_eyebrow = 'pb.contact_form.eyebrow' | t
+  if section.settings.eyebrow != blank
+    assign t_eyebrow = section.settings.eyebrow
+  endif
+  assign t_heading = 'pb.contact_form.heading' | t
+  if section.settings.heading != blank
+    assign t_heading = section.settings.heading
+  endif
+  assign t_intro = 'pb.contact_form.intro_html' | t
+  if section.settings.intro != blank
+    assign t_intro = section.settings.intro
+  endif
+  assign t_button_label = 'pb.contact_form.button_label' | t
+  if section.settings.button_label != blank
+    assign t_button_label = section.settings.button_label
+  endif
+  assign t_success_message = 'pb.contact_form.success_message' | t
+  if section.settings.success_message != blank
+    assign t_success_message = section.settings.success_message
+  endif
+  assign t_appointment_heading = 'pb.contact_form.appointment_heading' | t
+  if section.settings.appointment_heading != blank
+    assign t_appointment_heading = section.settings.appointment_heading
+  endif
+  assign t_appointment_text = 'pb.contact_form.appointment_text_html' | t
+  if section.settings.appointment_text != blank
+    assign t_appointment_text = section.settings.appointment_text
+  endif
+  assign t_info_hours = 'pb.contact_form.info_hours_html' | t
+  if section.settings.info_hours != blank
+    assign t_info_hours = section.settings.info_hours
+  endif
+-%}
+{%- comment -%}
+  Contact form. Uses Shopify's own contact form, so messages go to the store's sender email.
+  Field blocks can be added, removed and reordered. An email field is always present, because
+  Shopify needs it to send the message.
+{%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.enabled -%}
+  {%- liquid
+    assign has_email_block = false
+    for block in section.blocks
+      if block.type == 'email'
+        assign has_email_block = true
+      endif
+    endfor
+    assign form_id = 'ContactForm-' | append: section.id
+    assign success_text = t_success_message
+    if success_text == blank
+      assign success_text = 'contact.success' | t
+    endif
+    assign button_text = t_button_label
+    if button_text == blank
+      assign button_text = 'contact.send' | t
+    endif
+  -%}
+  <section class="cl-section cl-pad cl-contact color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="ContactTitle-{{ section.id }}">
+    {%- if t_heading != blank -%}
+      <header class="cl-wrap cl-centre-head">
+        {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cl-h2" id="ContactTitle-{{ section.id }}">{{ t_heading | escape }}</h2>
+        <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+        {%- if t_intro != blank -%}
+          <div class="cl-rte cl-muted">{{ t_intro }}</div>
+        {%- endif -%}
+      </header>
+    {%- else -%}
+      <h2 class="cl-visually-hidden" id="ContactTitle-{{ section.id }}">{{ 'contact.title' | t }}</h2>
+    {%- endif -%}
+    <div class="cl-wrap cl-contact__grid cl-contact__grid--{{ section.settings.layout }}">
+      <div class="cl-contact__main">
+        {%- if t_heading == blank and t_intro != blank -%}
+          <div class="cl-rte cl-muted">{{ t_intro }}</div>
+        {%- endif -%}
+
+        {%- form 'contact', id: form_id, class: 'cl-form cl-contact__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="cl-notice cl-notice--success" role="status">
+              {% render 'icon', name: 'check' %}
+              {{ success_text | escape }}
+            </p>
+          {%- elsif form.errors -%}
+            <div class="cl-notice cl-notice--error" role="alert" id="{{ form_id }}-errors">
+              <div>
+                <p class="cl-strong">{{ 'contact.error_heading' | t }}</p>
+                {{ form.errors | default_errors }}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="cl-contact__fields">
+            {%- unless has_email_block -%}
+              {%- assign email_id = form_id | append: '-email' -%}
+              {% render 'contact-field', type: 'email', id: email_id, form: form, form_id: form_id, width: 'full', required: true %}
+            {%- endunless -%}
+            {%- for block in section.blocks -%}
+{%- liquid
+  assign pb_bk = 'pb.contact_form.' | append: block.id | replace: '-', '_'
+  assign bt_label = pb_bk | append: '_label' | t
+  if bt_label contains 'ranslation missing'
+    assign bt_label = ''
+  endif
+  if block.settings.label != blank
+    assign bt_label = block.settings.label
+  endif
+  assign bt_placeholder = pb_bk | append: '_placeholder' | t
+  if bt_placeholder contains 'ranslation missing'
+    assign bt_placeholder = ''
+  endif
+  if block.settings.placeholder != blank
+    assign bt_placeholder = block.settings.placeholder
+  endif
+  assign bt_options = pb_bk | append: '_options' | t
+  if bt_options contains 'ranslation missing'
+    assign bt_options = ''
+  endif
+  if block.settings.options != blank
+    assign bt_options = block.settings.options
+  endif
+-%}
+              {%- liquid
+                assign field_id = form_id | append: '-' | append: block.id
+                assign required = block.settings.required
+                if block.type == 'email'
+                  assign required = true
+                endif
+              -%}
+              {% render 'contact-field',
+                type: block.type,
+                id: field_id,
+                form: form,
+                form_id: form_id,
+                label: bt_label,
+                placeholder: bt_placeholder,
+                width: block.settings.width,
+                required: required,
+                options: bt_options,
+                consent_text: block.settings.text,
+                attributes: block.shopify_attributes
+              %}
+            {%- endfor -%}
+          </div>
+          <p class="cl-small cl-muted">{{ 'contact.required_note' | t }}</p>
+          <button type="submit" class="cl-button cl-button--primary">
+            {{- button_text | escape -}}
+          </button>
+        {%- endform -%}
+      </div>
+
+      {%- if section.settings.layout == 'form_info' -%}
+        <aside class="cl-contact__info cl-bezel" aria-label="{{ 'contact.info_label' | t }}">
+          {%- if section.settings.info_image -%}
+            <div class="cl-contact__visual">
+              {% render 'image', image: section.settings.info_image, sizes: '(min-width: 990px) 30vw, 100vw', max: 1200 %}
+            </div>
+          {%- endif -%}
+          {%- if t_appointment_heading != blank or t_appointment_text != blank -%}
+            <div class="cl-contact__appointment">
+              {%- if t_appointment_heading != blank -%}
+                <h3 class="cl-h4">{{ t_appointment_heading | escape }}</h3>
+              {%- endif -%}
+              {%- if t_appointment_text != blank -%}
+                <div class="cl-rte cl-muted">{{ t_appointment_text }}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_email != blank -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'contact.email' | t }}</p>
+              <p><a href="mailto:{{ section.settings.info_email | escape }}">{{ section.settings.info_email | escape }}</a></p>
+            </div>
+          {%- endif -%}
+          {%- if t_info_hours != blank -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'contact.hours' | t }}</p>
+              <div class="cl-rte">{{ t_info_hours }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_address != blank -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'contact.address' | t }}</p>
+              <div class="cl-rte">{{ section.settings.info_address }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_menu.links.size > 0 -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'pb.contact_form.info_menu_heading' | t }}</p>
+              <ul class="cl-contact__links" role="list">
+                {%- for link in section.settings.info_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.contact_form",
+  "class": "cl-shopify-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "t:labels.show_contact_form", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "text", "id": "heading", "label": "t:labels.heading" },
+    { "type": "richtext", "id": "intro", "label": "t:labels.intro" },
+    { "type": "text", "id": "button_label", "label": "t:labels.button_label" },
+    { "type": "text", "id": "success_message", "label": "t:labels.success_message" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:labels.layout",
+      "options": [
+        { "value": "form", "label": "t:options.form_only" },
+        { "value": "form_info", "label": "t:options.form_with_info" }
+      ],
+      "default": "form_info"
+    },
+    { "type": "header", "content": "t:labels.info_column" },
+    { "type": "image_picker", "id": "info_image", "label": "t:labels.image" },
+    { "type": "text", "id": "appointment_heading", "label": "t:labels.appointment_heading" },
+    { "type": "richtext", "id": "appointment_text", "label": "t:labels.appointment_text" },
+    { "type": "text", "id": "info_email", "label": "t:labels.info_email" },
+    { "type": "richtext", "id": "info_hours", "label": "t:labels.info_hours" },
+    { "type": "richtext", "id": "info_address", "label": "t:labels.info_address" },
+    { "type": "link_list", "id": "info_menu", "label": "t:labels.info_menu", "info": "t:info.info_menu" },
+    { "type": "header", "content": "t:labels.spacing" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "paragraph", "content": "t:info.contact_form" }
+  ],
+  "blocks": [
+    {
+      "type": "name",
+      "name": "t:names.field_name",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "half" }
+      ]
+    },
+    {
+      "type": "email",
+      "name": "t:names.field_email",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:info.email_required" },
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "half" }
+      ]
+    },
+    {
+      "type": "phone",
+      "name": "t:names.field_phone",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "half" }
+      ]
+    },
+    {
+      "type": "order",
+      "name": "t:names.field_order",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "half" }
+      ]
+    },
+    {
+      "type": "topic",
+      "name": "t:names.field_topic",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "options", "label": "t:labels.topic_options", "info": "t:info.topic_options" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": false },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "half" }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "t:names.field_message",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:labels.field_label" },
+        { "type": "text", "id": "placeholder", "label": "t:labels.placeholder" },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": true },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "full" }
+      ]
+    },
+    {
+      "type": "consent",
+      "name": "t:names.field_consent",
+      "limit": 1,
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "t:labels.consent_text", "default": "I agree that my details are used to answer this message." },
+        { "type": "checkbox", "id": "required", "label": "t:labels.required", "default": true },
+        { "type": "select", "id": "width", "label": "t:labels.width", "options": [{ "value": "half", "label": "t:options.half" }, { "value": "full", "label": "t:options.full" }], "default": "full" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.contact_form",
+      "blocks": [{ "type": "name" }, { "type": "email" }, { "type": "message" }]
+    }
+  ]
+}
+{% endschema %}

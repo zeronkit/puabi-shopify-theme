@@ -1,0 +1,232 @@
+{
+  "sections": {
+    "vitrine": {
+      "type": "home-vitrine",
+      "settings": {
+        "frame_shape": "arch",
+        "eager": true,
+        "show_shelf": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    },
+    "medallions": {
+      "type": "home-medallions",
+      "blocks": {
+        "m1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "m2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "m3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "m4": {
+          "type": "collection",
+          "settings": {}
+        },
+        "m5": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "settings": {
+        "shape": "round",
+        "show_count": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 32,
+        "padding_bottom": 64
+      }
+    },
+    "new_in": {
+      "type": "featured-collection",
+      "settings": {
+        "limit": 8,
+        "columns": 4,
+        "layout": "rail",
+        "show_arrows": true,
+        "show_view_all": true,
+        "head_style": "center",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "metals": {
+      "type": "home-metals",
+      "blocks": {
+        "gold": {
+          "type": "metal",
+          "settings": {
+            "tone_light": "#F3DC9C",
+            "tone_dark": "#B38728"
+          }
+        },
+        "rose": {
+          "type": "metal",
+          "settings": {
+            "tone_light": "#F6CDB8",
+            "tone_dark": "#B46F55"
+          }
+        },
+        "white": {
+          "type": "metal",
+          "settings": {
+            "tone_light": "#F4F3EF",
+            "tone_dark": "#ADABA3"
+          }
+        },
+        "silver": {
+          "type": "metal",
+          "settings": {
+            "tone_light": "#ECEEF0",
+            "tone_dark": "#8E949B"
+          }
+        }
+      },
+      "block_order": [
+        "gold",
+        "rose",
+        "white",
+        "silver"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "spotlight": {
+      "type": "featured-product",
+      "settings": {
+        "media_limit": 4,
+        "show_dynamic_checkout": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "ring_sizer": {
+      "type": "home-ring-sizer",
+      "settings": {
+        "show_converter": true,
+        "color_scheme": "scheme-5",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "gifts": {
+      "type": "home-gift-finder",
+      "blocks": {
+        "t1": {
+          "type": "tier",
+          "settings": {
+            "min_price": 0,
+            "max_price": 100
+          }
+        },
+        "t2": {
+          "type": "tier",
+          "settings": {
+            "min_price": 100,
+            "max_price": 250
+          }
+        },
+        "t3": {
+          "type": "tier",
+          "settings": {
+            "min_price": 250,
+            "max_price": 0
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "limit": 4,
+        "columns": 2,
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "story": {
+      "type": "home-story",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "hallmarks": {
+      "type": "home-hallmarks",
+      "blocks": {
+        "h1": {
+          "type": "mark",
+          "settings": {
+            "stamp": "750"
+          }
+        },
+        "h2": {
+          "type": "mark",
+          "settings": {
+            "stamp": "925"
+          }
+        },
+        "h3": {
+          "type": "mark",
+          "settings": {
+            "stamp": "Ni 0"
+          }
+        },
+        "h4": {
+          "type": "mark",
+          "settings": {
+            "stamp": "30"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "layout": "framed",
+        "color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "vitrine",
+    "medallions",
+    "new_in",
+    "metals",
+    "spotlight",
+    "ring_sizer",
+    "gifts",
+    "story",
+    "hallmarks",
+    "newsletter"
+  ]
+}

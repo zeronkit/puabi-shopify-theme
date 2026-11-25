@@ -1,0 +1,129 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- liquid
+  assign pb_bk = 'pb.main_product.' | append: block.id | replace: '-', '_'
+  assign bt_label = pb_bk | append: '_label' | t
+  if bt_label contains 'ranslation missing'
+    assign bt_label = ''
+  endif
+  if block.settings.label != blank
+    assign bt_label = block.settings.label
+  endif
+  assign bt_note = pb_bk | append: '_note' | t
+  if bt_note contains 'ranslation missing'
+    assign bt_note = ''
+  endif
+  if block.settings.note != blank
+    assign bt_note = block.settings.note
+  endif
+  assign bt_heading = pb_bk | append: '_heading' | t
+  if bt_heading contains 'ranslation missing'
+    assign bt_heading = ''
+  endif
+  if block.settings.heading != blank
+    assign bt_heading = block.settings.heading
+  endif
+  assign bt_intro = pb_bk | append: '_intro_html' | t
+  if bt_intro contains 'ranslation missing'
+    assign bt_intro = ''
+  endif
+  if block.settings.intro != blank
+    assign bt_intro = block.settings.intro
+  endif
+  assign bt_chart_caption = pb_bk | append: '_chart_caption' | t
+  if bt_chart_caption contains 'ranslation missing'
+    assign bt_chart_caption = ''
+  endif
+  if block.settings.chart_caption != blank
+    assign bt_chart_caption = block.settings.chart_caption
+  endif
+  assign bt_tips = pb_bk | append: '_tips_html' | t
+  if bt_tips contains 'ranslation missing'
+    assign bt_tips = ''
+  endif
+  if block.settings.tips != blank
+    assign bt_tips = block.settings.tips
+  endif
+-%}
+{%- comment -%}
+  Ring size guide link and drawer (block "size_guide" of main-product).
+  Params: block, product, section_id
+{%- endcomment -%}
+{%- liquid
+  assign locale_size_names = 'products.option_names.size' | t
+  assign size_names = block.settings.size_options | append: ',' | append: locale_size_names | downcase | replace: ', ', ',' | split: ','
+  assign has_size = false
+  for option in product.options
+    assign option_name = option | downcase | strip
+    if size_names contains option_name
+      assign has_size = true
+      break
+    endif
+  endfor
+  assign guide_page = product.metafields.puabi.size_guide.value | default: block.settings.page
+  if guide_page == blank and pages['ring-size-guide'].title != blank
+    assign guide_page = pages['ring-size-guide']
+  endif
+  assign chart = product.metafields.puabi.size_chart.value | default: block.settings.chart
+  assign chart_rows = chart | strip | newline_to_br | split: '<br />'
+  assign chart_head = block.settings.chart_head | split: ','
+  assign show_guide = true
+  if block.settings.only_with_size and has_size == false
+    assign show_guide = false
+  endif
+  if request.design_mode
+    assign show_guide = true
+  endif
+  assign guide_id = 'SizeGuide-' | append: section_id | append: '-' | append: block.id
+-%}
+{%- if show_guide -%}
+  <div class="cl-guide" {{ block.shopify_attributes }}>
+    <button type="button" class="cl-link-button cl-guide__open" data-cl-open="{{ guide_id }}" aria-haspopup="dialog">
+      {% render 'icon', name: 'ruler' %}<span>{{ bt_label | escape }}</span>
+    </button>
+    {%- if bt_note != blank -%}
+      <p class="cl-guide__note cl-small cl-muted">{{ bt_note | escape }}</p>
+    {%- endif -%}
+    <dialog class="cl-drawer cl-guide__drawer color-{{ block.settings.color_scheme }}" id="{{ guide_id }}" aria-labelledby="{{ guide_id }}-title">
+      <div class="cl-drawer__head">
+        <h2 class="cl-h4" id="{{ guide_id }}-title">{{ guide_page.title | default: bt_heading | escape }}</h2>
+        <button type="button" class="cl-icon-button" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <div class="cl-drawer__body cl-guide__body">
+        {%- if guide_page != blank -%}
+          <div class="cl-rte">{{ guide_page.content }}</div>
+        {%- else -%}
+          {%- if bt_intro != blank -%}<div class="cl-rte">{{ bt_intro }}</div>{%- endif -%}
+          {%- if block.settings.show_ring -%}
+            <div class="cl-guide__ring" aria-hidden="true">
+              <span class="cl-guide__band"></span>
+              <span class="cl-guide__span"></span>
+            </div>
+          {%- endif -%}
+          {%- if chart_rows.size > 0 and chart != blank -%}
+            <div class="cl-guide__table-wrap" tabindex="0" role="region" aria-labelledby="{{ guide_id }}-caption">
+              <table class="cl-guide__table">
+                <caption class="cl-field__label" id="{{ guide_id }}-caption">{{ bt_chart_caption | escape }}</caption>
+                {%- if chart_head.size > 0 -%}
+                  <thead><tr>{% for cell in chart_head %}<th scope="col">{{ cell | strip | escape }}</th>{% endfor %}</tr></thead>
+                {%- endif -%}
+                <tbody>
+                  {%- for row in chart_rows -%}
+                    {%- assign cells = row | strip | replace: '|', ',' | split: ',' -%}
+                    {%- if cells.size > 0 -%}
+                      <tr>
+                        {%- for cell in cells -%}
+                          {%- if forloop.first -%}<th scope="row">{{ cell | strip | escape }}</th>{%- else -%}<td>{{ cell | strip | escape }}</td>{%- endif -%}
+                        {%- endfor -%}
+                      </tr>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+          {%- endif -%}
+          {%- if bt_tips != blank -%}<div class="cl-rte cl-guide__tips">{{ bt_tips }}</div>{%- endif -%}
+        {%- endif -%}
+      </div>
+    </dialog>
+  </div>
+{%- endif -%}

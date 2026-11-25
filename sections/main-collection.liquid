@@ -1,0 +1,159 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{{ 'pages.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # A shopper's "Show" choice is kept in a hidden cart attribute, because Liquid cannot read URL parameters.
+  assign per_page = section.settings.per_page
+  assign chosen = cart.attributes['_cl_per_page'] | plus: 0
+  if section.settings.show_per_page and chosen >= 8 and chosen <= 48
+    assign per_page = chosen
+  endif
+
+  # Vitrine banner: collection image first, then the first product photo, so the banner is never empty.
+  assign banner_style = section.settings.banner_style
+  assign banner_image = collection.image
+  if banner_image == blank
+    assign banner_image = collection.products.first.featured_media.preview_image
+  endif
+  if banner_style == 'vitrine' and banner_image == blank
+    assign banner_style = 'plaque'
+  endif
+-%}
+<section class="cl-section cl-collection color-{{ section.settings.color_scheme }}">
+  <div class="cl-wrap">
+    <header class="cl-plaque cl-plaque--{{ banner_style }}">
+      {%- if banner_style == 'vitrine' -%}
+        <div class="cl-plaque__media">
+          {% render 'image', image: banner_image, sizes: '100vw', eager: true, alt: '' %}
+        </div>
+      {%- endif -%}
+      <div class="cl-plaque__card">
+        <p class="cl-eyebrow">{{ 'collections.eyebrow' | t }}</p>
+        <h1 class="cl-h1">{{ collection.title | escape }}</h1>
+        <div class="cl-rule cl-plaque__rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="cl-rte cl-plaque__desc">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </header>
+
+    {%- if section.settings.show_browse -%}
+      {%- liquid
+        assign browse_menu = section.settings.browse_menu
+        assign browse_count = 0
+      -%}
+      <nav class="cl-collection__browse" aria-label="{{ 'collections.browse' | t }}">
+        <ul class="cl-dots" role="list">
+          {%- if browse_menu.links.size > 0 -%}
+            {%- for link in browse_menu.links -%}
+              <li><a href="{{ link.url }}"{% if link.active or link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for c in collections limit: 30 -%}
+              {%- if c.products_count > 0 and c.handle != 'frontpage' and browse_count < 7 -%}
+                {%- assign browse_count = browse_count | plus: 1 -%}
+                <li><a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- paginate collection.products by per_page -%}
+      <cl-facets class="cl-facets" data-section-id="{{ section.id }}">
+        {%- assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by -%}
+        {% render 'facets',
+          filters: collection.filters,
+          sort_options: collection.sort_options,
+          sort_by: collection.sort_by,
+          default_sort: collection.default_sort_by,
+          count: collection.products_count,
+          section_id: section.id,
+          clear_url: clear_url,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting,
+          show_colour_bar: section.settings.show_colour_bar,
+          scheme: section.settings.color_scheme,
+          show_per_page: section.settings.show_per_page,
+          per_page: per_page
+        %}
+
+        <div class="cl-facets__results" data-cl-results>
+          {%- if collection.products.size > 0 -%}
+            <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m{{ section.settings.columns_mobile }}" role="list">
+              {%- for product in collection.products -%}
+                {%- liquid
+                  assign eager = false
+                  if forloop.index <= 2
+                    assign eager = true
+                  endif
+                -%}
+                <li>{% render 'product-card', product: product, eager: eager %}</li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <div class="cl-empty">
+              <span class="cl-lozenge" aria-hidden="true"></span>
+              <p class="cl-h4">{{ 'collections.empty' | t }}</p>
+              <a class="cl-link-button" href="{{ clear_url }}" data-cl-facet-link>{{ 'collections.clear_all' | t }}</a>
+            </div>
+          {%- endif -%}
+          {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+          {% render 'pagination', paginate: paginate, style: section.settings.pagination_style, shown: shown %}
+        </div>
+      </cl-facets>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:names.collection_grid",
+  "class": "cl-shopify-section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    {
+      "type": "select",
+      "id": "banner_style",
+      "label": "t:labels.banner_style",
+      "options": [
+        { "value": "plaque", "label": "t:options.banner_plaque" },
+        { "value": "vitrine", "label": "t:options.banner_vitrine" }
+      ],
+      "default": "vitrine",
+      "info": "t:info.banner_style"
+    },
+    { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
+    { "type": "checkbox", "id": "show_browse", "label": "t:labels.show_browse", "default": true },
+    { "type": "link_list", "id": "browse_menu", "label": "t:labels.browse_menu", "info": "t:info.browse_menu" },
+    { "type": "range", "id": "per_page", "label": "t:labels.products_per_page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        { "value": "numbered", "label": "t:options.pagination_numbered" },
+        { "value": "load_more", "label": "t:options.pagination_load_more" },
+        { "value": "infinite", "label": "t:options.pagination_infinite" }
+      ],
+      "default": "load_more"
+    },
+    { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
+    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:labels.enable_filtering", "default": true, "info": "t:info.filters" },
+    { "type": "checkbox", "id": "show_colour_bar", "label": "t:labels.show_colour_bar", "default": true, "info": "t:info.colour_bar" },
+    { "type": "checkbox", "id": "enable_sorting", "label": "t:labels.enable_sorting", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

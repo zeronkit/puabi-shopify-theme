@@ -1,0 +1,278 @@
+/* Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. */
+/*
+  Other pages in the treasury of Ur, each with its own layout idea:
+  collection as a gallery room (lapis room label beside a stepped photo, ruled toolbar),
+  collections list as a hall of plinths, search as an archive desk, cart as an inventory record
+  with a lapis deposit slip, contact as the curator's desk, page as wall text, journal as
+  excavation notes, article as a catalogue essay, 404 as an empty plinth.
+  Logical properties only, so RTL works without extra rules.
+*/
+
+/* ---------- Shared bits ---------- */
+.cl-centre-head { display: grid; justify-items: center; gap: 0.9rem; text-align: center; margin-block-end: clamp(2rem, 5vw, 3.5rem); }
+.cl-centre-head > * { max-inline-size: 44rem; }
+.cl-centre-head .cl-rule, .cl-plaque__rule, .cl-404__rule { inline-size: 3.5rem; display: block; border-block-start: 2px solid var(--cl-accent); }
+.cl-rule .cl-lozenge { display: none; }
+.cl-rule::before, .cl-rule::after { display: none; }
+/* Bezel: a gold hairline set inside a frame */
+.cl-bezel { position: relative; }
+.cl-bezel::after { content: ""; position: absolute; inset: 0.7rem; z-index: 1; pointer-events: none; border: 1px solid var(--pb-gold); }
+.cl-bezel--hover::after { opacity: 0; transition: opacity var(--cl-fast); }
+.cl-bezel--hover:hover::after, :hover > .cl-bezel--hover::after { opacity: 1; }
+.cl-bezel > :not(img, picture, svg) { position: relative; z-index: 2; }
+
+/* Text links in one row with leaf separators */
+.cl-dots { display: flex; justify-content: safe center; align-items: center; gap: 1.2rem; overflow-x: auto; scrollbar-width: none; padding-block: 0.25rem; }
+.cl-dots::-webkit-scrollbar { display: none; }
+.cl-dots li { display: flex; align-items: center; gap: 1.2rem; flex: none; }
+.cl-dots li + li::before { content: ""; inline-size: 0.4rem; block-size: 0.4rem; background: var(--cl-accent); border-radius: 0 100%; transform: rotate(calc(-45deg * var(--cl-dir))); }
+.cl-dots a {
+  display: inline-block; padding-block: 0.6rem; font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase;
+  text-decoration: none; color: var(--cl-text);
+  background: linear-gradient(var(--cl-accent), var(--cl-accent)) 50% 100% / 0 2px no-repeat;
+  transition: background-size var(--cl-fast) var(--cl-ease);
+}
+.cl-dots a:hover, .cl-dots a[aria-current] { background-size: 100% 2px; }
+.cl-pill { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; padding-inline: 0.9rem; }
+.cl-pill:hover { border-color: var(--cl-text); }
+
+/* ---------- Collection: the gallery room ---------- */
+/* A lapis room label (name, rule, note) beside the collection photo in a stepped frame. */
+.cl-plaque { display: grid; margin-block-end: clamp(1.5rem, 4vw, 2.5rem); }
+.cl-plaque__card { display: grid; justify-items: start; align-content: center; gap: 0.85rem; text-align: start; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); background: var(--pb-lapis); color: #F4EEDF; position: relative; }
+.cl-plaque__card > * { max-inline-size: 40rem; }
+.cl-plaque__card .cl-eyebrow { color: #D8B65E; }
+.cl-plaque__card .cl-eyebrow::before { background: #D8B65E; }
+.cl-plaque__card .cl-h1 { color: #FFFFFF; }
+.cl-plaque__card .cl-plaque__rule { border-color: #D8B65E; }
+.cl-plaque__desc { color: #E6DEC9; }
+.cl-plaque__desc a { color: #FFFFFF; }
+.cl-plaque__card::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 12px; background: radial-gradient(circle, #D8B65E 0 3px, transparent 3.6px) 0 50% / 22px 12px repeat-x, radial-gradient(circle, #F4EEDF 0 4px, transparent 4.6px) 11px 50% / 22px 12px repeat-x, linear-gradient(#D8B65E, #D8B65E) 0 50% / 100% 1px no-repeat; }
+.cl-plaque__card { padding-block-end: calc(clamp(1.5rem, 4vw, 3rem) + 12px); }
+.cl-plaque__media { --pb-step: 1rem; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); }
+.cl-plaque__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+@media (min-width: 750px) {
+  .cl-plaque--vitrine { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: stretch; }
+  .cl-plaque--vitrine .cl-plaque__media { order: 2; aspect-ratio: auto; min-block-size: 18rem; clip-path: polygon(0 0, calc(100% - var(--pb-step)) 0, calc(100% - var(--pb-step)) var(--pb-step), 100% var(--pb-step), 100% calc(100% - var(--pb-step)), calc(100% - var(--pb-step)) calc(100% - var(--pb-step)), calc(100% - var(--pb-step)) 100%, 0 100%); }
+  [dir="rtl"] .cl-plaque--vitrine .cl-plaque__media { clip-path: polygon(100% 0, var(--pb-step) 0, var(--pb-step) var(--pb-step), 0 var(--pb-step), 0 calc(100% - var(--pb-step)), var(--pb-step) calc(100% - var(--pb-step)), var(--pb-step) 100%, 100% 100%); }
+}
+.cl-collection__browse { margin-block-end: clamp(1.25rem, 3vw, 2rem); padding-block: 0.25rem; border-block-end: 1px solid var(--cl-line); }
+
+/* ---------- Toolbar, filters, colour bar ---------- */
+/* A museum rail: gold rule above, hairline below, boxed sort field */
+.cl-facets .cl-toolbar { position: relative; align-items: center; gap: 0.75rem 1.25rem; padding-block: 0.75rem; border-block-start: 2px solid var(--cl-accent); border-block-end: 1px solid var(--cl-line); }
+.cl-facets .cl-toolbar__filter { min-block-size: 2.75rem; padding-inline: 1rem; font-size: 0.6875rem; }
+.cl-facets .cl-toolbar__count { font-size: 0.8125rem; letter-spacing: 0.08em; text-align: center; color: var(--cl-text); }
+.cl-facets .cl-toolbar__sort { min-inline-size: 0; }
+.cl-facets .cl-toolbar .cl-select select { min-block-size: 2.75rem; font-size: 0.75rem; letter-spacing: 0.06em; padding-inline-start: 0.75rem; }
+@media (max-width: 749px) {
+  .cl-facets .cl-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; }
+  .cl-facets .cl-toolbar > * { min-inline-size: 0; }
+  .cl-facets .cl-toolbar__filter { inline-size: 100%; padding-inline: 0.75rem; white-space: normal; }
+  .cl-facets .cl-toolbar__sort, .cl-facets .cl-toolbar .cl-select { inline-size: 100%; }
+  .cl-facets .cl-toolbar .cl-select select { inline-size: 100%; text-overflow: ellipsis; padding-inline-end: 2.25rem; }
+  .cl-facets .cl-toolbar__count { grid-column: 1 / -1; order: 5; padding-block-start: 0.5rem; border-block-start: 1px solid var(--cl-line); }
+}
+.cl-facets .cl-active-filters { justify-content: start; margin-block-start: 1.25rem; }
+.cl-facets .cl-active-filters .cl-pill { border-color: var(--cl-accent); }
+.cl-facets .cl-colourbar { margin-block-start: 1.25rem; }
+.cl-facets .cl-colourbar__list { gap: 1.25rem; }
+.cl-facets .cl-colourbar__item { flex-direction: column; gap: 0.45rem; padding: 0.25rem; border: 0; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cl-text); }
+.cl-facets .cl-colourbar__item:hover, .cl-facets .cl-colourbar__item.is-active { box-shadow: none; font-weight: inherit; }
+.cl-facets .cl-colourbar__item .cl-swatch { box-shadow: 0 0 0 3px var(--cl-bg), 0 0 0 4px var(--cl-line); transition: box-shadow var(--cl-fast); }
+.cl-facets .cl-colourbar__item.is-active .cl-swatch, .cl-facets .cl-colourbar__item:hover .cl-swatch { box-shadow: 0 0 0 3px var(--cl-bg), 0 0 0 5px var(--cl-accent); }
+.cl-facets__form .cl-fold__summary { font-weight: inherit; font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; }
+.cl-facets__form .cl-check::before { border-color: var(--cl-text); border-radius: 0; }
+.cl-facets__form .cl-check__input:checked + .cl-check::before { background-color: var(--pb-lapis); border-color: var(--pb-lapis); }
+.cl-drawer__head .cl-h4 { font-weight: var(--cl-font-heading-weight); }
+.cl-facets__results { margin-block-start: clamp(1.5rem, 4vw, 2.5rem); }
+.cl-facets__results > .cl-grid { row-gap: clamp(2rem, 4vw, 3rem); }
+.cl-collection .cl-empty .cl-lozenge { margin: 0; }
+
+/* ---------- Pagination and load more ---------- */
+.cl-pagination a, .cl-pagination li > span { font-family: var(--cl-font-heading); font-size: 1.1rem; border-radius: 0; }
+.cl-pagination [aria-current] { background: var(--pb-lapis); color: #FFFFFF; border: 0; }
+.cl-load-more__bar { block-size: 2px; border-radius: 0; }
+.cl-load-more__bar > span { background: var(--cl-accent); }
+
+/* ---------- Collections list: a hall of plinths ---------- */
+.cl-collections-page .cl-grid { row-gap: clamp(2rem, 4vw, 3rem); }
+.cl-collections-page .cl-ccard { gap: 0; }
+.cl-collections-page .cl-ccard__media { --pb-step: 0.9rem; aspect-ratio: 3 / 4; clip-path: polygon(var(--pb-step) 0, calc(100% - var(--pb-step)) 0, calc(100% - var(--pb-step)) var(--pb-step), 100% var(--pb-step), 100% 100%, 0 100%, 0 var(--pb-step), var(--pb-step) var(--pb-step)); }
+.cl-collections-page .cl-ccard__title { position: relative; z-index: 1; margin: -2.5rem 0.75rem 0; padding: 0.9rem 1rem; background: var(--pb-lapis); color: #FFFFFF; font-size: 1.15rem; box-shadow: inset 0 0 0 3px var(--pb-lapis), inset 0 0 0 4px var(--pb-gold); }
+.cl-collections-page .cl-ccard__count { color: #E6DEC9; }
+.cl-collections-page .cl-ccard:hover .cl-ccard__title { background: var(--pb-night); box-shadow: inset 0 0 0 3px var(--pb-night), inset 0 0 0 4px var(--pb-gold); }
+.cl-collections-page .cl-ccard__title .cl-icon { color: #D8B65E; }
+
+/* ---------- Search: the archive desk ---------- */
+.cl-search-page .cl-search-hero { justify-items: center; text-align: center; max-inline-size: none; padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem) calc(clamp(1.75rem, 5vw, 3rem) + 12px); margin-block-end: clamp(1.5rem, 4vw, 2.5rem); background: var(--pb-lapis); color: #F4EEDF; position: relative; }
+.cl-search-page .cl-search-hero::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 12px; background: radial-gradient(circle, #D8B65E 0 3px, transparent 3.6px) 0 50% / 22px 12px repeat-x, radial-gradient(circle, #F4EEDF 0 4px, transparent 4.6px) 11px 50% / 22px 12px repeat-x, linear-gradient(#D8B65E, #D8B65E) 0 50% / 100% 1px no-repeat; }
+.cl-search-page .cl-search-hero > * { max-inline-size: 46rem; inline-size: 100%; }
+.cl-search-page .cl-search-hero .cl-eyebrow { color: #D8B65E; inline-size: auto; }
+.cl-search-page .cl-search-hero .cl-eyebrow::before { background: #D8B65E; }
+.cl-search-page .cl-search-hero :is(h1, .cl-h1, .cl-h2) { color: #FFFFFF; }
+.cl-search-page .cl-search-hero .cl-rule { border-color: #D8B65E; inline-size: 3.5rem; }
+.cl-search-page .cl-search-hero .cl-muted { color: #E6DEC9; }
+.cl-search-page .cl-search-hero .cl-search-form__input { text-align: start; }
+.cl-search-page .cl-tabs { justify-content: safe center; border-block-end: 1px solid var(--cl-line); }
+.cl-search-page .cl-tabs a { font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; border-block-end-width: 2px; }
+.cl-search-page .cl-tabs a[aria-current] { font-weight: inherit; border-color: var(--cl-accent); }
+.cl-search-page .cl-tabs a:hover { background: var(--cl-tint); }
+.cl-search-page .cl-search-block { justify-items: center; text-align: center; }
+.cl-search-page .cl-search-block > .cl-grid { justify-self: stretch; text-align: start; }
+.cl-search-page .cl-chips { justify-content: center; }
+.cl-no-results { position: relative; justify-items: center; text-align: center; background: color-mix(in srgb, var(--cl-text) 4%, var(--cl-bg)); border: 0; border-block-start: 2px solid var(--cl-accent); }
+.cl-no-results__hint { margin-inline: auto; }
+.cl-search-page .cl-text-card { justify-items: start; text-align: start; padding: 1.25rem; border: 1px solid var(--cl-line); border-block-start: 2px solid var(--cl-accent); }
+
+/* ---------- Predictive search ---------- */
+.cl-predictive__heading { display: flex; align-items: center; gap: 0.6rem; letter-spacing: var(--cl-track); color: var(--cl-accent); }
+.cl-predictive__group--products ul { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.75rem; }
+.cl-predictive__product > a { flex-direction: column; align-items: stretch; gap: 0.5rem; text-align: start; }
+.cl-predictive__list .cl-predictive__product img { inline-size: 100%; aspect-ratio: 1; object-fit: contain; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); padding: 0.5rem; }
+.cl-predictive__title { display: block; font-family: var(--cl-font-heading); font-size: 1rem; line-height: 1.25; }
+.cl-predictive__product[aria-selected="true"] > a { outline: 2px solid var(--cl-accent); outline-offset: -2px; }
+.cl-predictive__all a { font-weight: inherit; text-decoration: underline; font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; }
+
+/* ---------- Cart: the inventory record and the deposit slip ---------- */
+.cl-cart__count { color: var(--cl-accent); letter-spacing: 0.08em; }
+.cl-lines { border-block-start: 2px solid var(--cl-accent); counter-reset: pb-line; }
+.cl-line { counter-increment: pb-line; grid-template-columns: 6.5rem 1fr auto; gap: 1.25rem; padding-block: 1.5rem; }
+/* The photo sits whole inside a square plaster frame, never stretched */
+.cl-line__media { display: block; align-self: start; aspect-ratio: 1; padding: 0.4rem; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); border: 1px solid var(--cl-line); }
+.cl-line__media img { inline-size: 100%; block-size: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+.cl-line__info::before { content: "No. " counter(pb-line, decimal-leading-zero); font-size: 0.6875rem; letter-spacing: 0.14em; color: var(--cl-accent); }
+.cl-line__title { font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: 1.2rem; line-height: 1.2; }
+.cl-line__title:hover { text-decoration: underline; text-decoration-color: var(--cl-accent); }
+.cl-line__meta { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--cl-text); }
+.cl-line__controls .cl-link-button { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.cl-line__total { font-family: var(--cl-font-heading); font-size: 1.15rem; }
+.cl-drawer .cl-lines { border-block-start: 0; }
+.cl-drawer .cl-line { grid-template-columns: 5rem 1fr auto; gap: 1rem; padding-block: 1.1rem; }
+@media (max-width: 749px) { .cl-line { grid-template-columns: 5rem 1fr auto; gap: 0.9rem; } }
+.cl-summary__total { align-items: baseline; font-weight: inherit; }
+.cl-summary__total > :first-child { font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; }
+.cl-summary__total > :last-child { font-family: var(--cl-font-heading); font-size: 1.5rem; }
+/* Cart page summary: a lapis deposit slip with a gold inlay */
+.cl-cart__grid .cl-summary { padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--pb-lapis); color: #F4EEDF; box-shadow: inset 0 0 0 6px var(--pb-lapis), inset 0 0 0 7px var(--pb-gold); }
+.cl-cart__grid .cl-summary :is(.cl-muted, .cl-small) { color: #E6DEC9; }
+.cl-cart__grid .cl-summary a:not(.cl-button) { color: #FFFFFF; }
+.cl-cart__grid .cl-summary .cl-field__label { color: #D8B65E; }
+.cl-cart__grid .cl-summary .cl-summary__total > :last-child { color: #FFFFFF; }
+.cl-cart__grid .cl-summary .cl-button--primary { --b-bg: #D8B65E; --b-fg: #14214F; --b-inlay: rgba(20, 33, 79, 0.55); }
+.cl-cart__grid .cl-summary .cl-button--primary:hover { background: #E4C87A; --b-inlay: #14214F; }
+.cl-cart__grid .cl-summary .cl-button--ghost { --b-fg: #F4EEDF; }
+.cl-cart__grid .cl-summary .cl-button--ghost:hover { background: #F4EEDF; color: #14214F; }
+.cl-cart__grid .cl-summary .cl-discount { color: #F4EEDF; }
+.cl-cart__grid .cl-summary .cl-assure { border-color: rgba(216, 182, 94, 0.45); }
+.cl-cart__grid .cl-summary .cl-assure li::before { background: #D8B65E; }
+@media (min-width: 990px) { .cl-cart__grid { gap: clamp(2.5rem, 5vw, 5rem); } }
+.cl-assure { display: grid; gap: 0.55rem; padding-block-start: 1rem; border-block-start: 1px solid var(--cl-line); font-size: 0.8125rem; }
+.cl-assure li { display: flex; align-items: center; gap: 0.7rem; }
+.cl-assure li::before { content: ""; flex: none; inline-size: 0.45rem; block-size: 0.45rem; background: var(--cl-accent); border-radius: 0 100%; transform: rotate(calc(-45deg * var(--cl-dir))); }
+.cl-cart-empty { display: grid; justify-items: center; gap: 1.1rem; text-align: center; padding-block: clamp(1rem, 4vw, 2.5rem); }
+.cl-cart-empty__text { color: var(--cl-muted); max-inline-size: 32rem; }
+.cl-cart-picks { margin-block-start: clamp(2.5rem, 6vw, 4.5rem); }
+.cl-cart-picks__head { text-align: center; margin-block-end: 1.5rem; }
+.cl-minis { display: grid; gap: 0.75rem; inline-size: 100%; text-align: start; }
+.cl-minis__head { text-align: center; }
+.cl-mini-pick { display: grid; grid-template-columns: 4rem 1fr; gap: 0.9rem; align-items: center; padding: 0.5rem 0.75rem 0.5rem 0.5rem; text-decoration: none; border: 1px solid var(--cl-line); border-block-start: 2px solid var(--cl-accent); transition: border-color var(--cl-fast); }
+.cl-mini-pick:hover { border-color: var(--cl-text); }
+.cl-mini-pick img { inline-size: 100%; aspect-ratio: 1; object-fit: contain; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); }
+.cl-mini-pick__title { display: block; font-family: var(--cl-font-heading); font-size: 1.05rem; line-height: 1.2; }
+.cl-mini-pick .cl-price { font-size: 0.8125rem; }
+.cl-drawer__body.cl-empty { justify-items: center; align-content: start; padding-block-start: 2.5rem; }
+.cl-drawer .cl-drawer__foot { background: color-mix(in srgb, var(--cl-text) 4%, var(--cl-bg)); border-block-start: 2px solid var(--cl-accent); }
+
+/* ---------- Page: wall text ---------- */
+/* The title sits under a lapis bar like a gallery wall caption; the text keeps a narrow, calm measure. */
+.cl-page .cl-centre-head { padding-block-start: 1.5rem; border-block-start: 6px solid var(--pb-lapis); box-shadow: inset 0 1px 0 var(--pb-gold); }
+.cl-centre-head--start { justify-items: start; text-align: start; }
+.cl-page .cl-rte { font-size: 1.0625rem; }
+.cl-page .cl-rte h2 { display: flex; align-items: center; gap: 0.75rem; margin-block-start: 2rem; font-size: calc(clamp(1.4rem, 2.6vw, 1.9rem) * var(--cl-heading-scale)); }
+.cl-page .cl-rte h2::before { content: ""; inline-size: 0.6rem; block-size: 0.6rem; flex: none; background: var(--cl-accent); border-radius: 0 100%; transform: rotate(calc(-45deg * var(--cl-dir))); }
+.cl-page .cl-rte table { background: #FFFFFF; color: #17223F; }
+.cl-page .cl-rte thead th { background: var(--pb-lapis); color: #FFFFFF; font-weight: var(--cl-font-body-weight-bold); }
+.cl-page .cl-rte th, .cl-page .cl-rte td { padding: 0.65rem 0.75rem; }
+
+/* ---------- Contact: the curator's desk ---------- */
+/* The letter is written on a white sheet with a lapis head bar; the desk card beside it is lapis. */
+.cl-contact .cl-centre-head { justify-items: start; text-align: start; margin-block-end: clamp(1.5rem, 4vw, 2.5rem); }
+.cl-contact__main { padding: clamp(1.25rem, 4vw, 2.5rem); background: #FFFFFF; color: #17223F; border: 1px solid color-mix(in srgb, var(--cl-text) 18%, transparent); border-block-start: 6px solid var(--pb-lapis); }
+.cl-contact__main .cl-eyebrow { color: #7A5812; }
+.cl-contact__main .cl-rte, .cl-contact__main .cl-field__label { color: #17223F; }
+.cl-contact__form .cl-button { justify-self: start; }
+.cl-contact__info { background: var(--pb-lapis); color: #F4EEDF; border: 0; box-shadow: inset 0 0 0 6px var(--pb-lapis), inset 0 0 0 7px var(--pb-gold); padding: clamp(1.5rem, 3vw, 2.25rem); }
+.cl-contact__info .cl-field__label { color: #D8B65E; }
+.cl-contact__info a { color: #FFFFFF; }
+.cl-contact__info a:hover { color: #D8B65E; }
+.cl-contact__info .cl-muted, .cl-contact__info .cl-rte { color: #E6DEC9; }
+.cl-contact__visual { aspect-ratio: 4 / 3; overflow: hidden; }
+.cl-contact__visual img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cl-contact__appointment { display: grid; gap: 0.5rem; padding-block-end: 1.25rem; border-block-end: 1px solid rgba(216, 182, 94, 0.45); }
+.cl-contact__appointment .cl-h4 { font-weight: var(--cl-font-heading-weight); color: #FFFFFF; }
+
+/* ---------- 404: the empty plinth ---------- */
+.cl-404--ring { justify-items: center; text-align: center; }
+.cl-404__ring { display: grid; justify-items: center; gap: 0.75rem; inline-size: min(60vw, 13rem); color: var(--cl-accent); }
+.cl-404__ring svg { inline-size: 100%; block-size: auto; overflow: visible; }
+.pb-404__label { padding: 0.4rem 0.8rem; background: var(--pb-lapis); color: #FFFFFF; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.cl-404__glint { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .cl-404__glint { animation: cl-glint 3.6s var(--cl-ease) infinite; }
+  html:not([data-motion="off"]) .cl-404__glint--late { animation-delay: 1.8s; }
+}
+@keyframes cl-glint { 0%, 70%, 100% { opacity: 0.15; transform: scale(0.5); } 82% { opacity: 1; transform: scale(1); } }
+.cl-404__code { font-family: var(--cl-font-heading); font-size: clamp(3.5rem, 12vw, 7rem); line-height: 1; color: var(--cl-text); letter-spacing: 0.08em; }
+.cl-404--ring .cl-404__copy { justify-items: center; max-inline-size: 38rem; }
+.cl-404--ring .cl-404__copy .cl-search-form { max-inline-size: 30rem; }
+.cl-404--ring .cl-search-block { justify-items: center; inline-size: 100%; }
+.cl-404--ring .cl-search-block > .cl-grid { inline-size: 100%; text-align: start; }
+
+/* ---------- Journal: excavation notes ---------- */
+.cl-journal .cl-centre-head { justify-items: start; text-align: start; padding-block-end: 1.5rem; border-block-end: 2px solid var(--cl-accent); }
+.cl-feature { position: relative; display: grid; gap: clamp(1.25rem, 3vw, 3rem); align-items: stretch; margin-block-end: clamp(2.5rem, 6vw, 4.5rem); }
+@media (min-width: 990px) { .cl-feature { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.cl-feature__media { --pb-step: 1rem; aspect-ratio: 4 / 3; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); }
+.cl-feature__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.cl-feature__copy { display: grid; gap: 0.9rem; justify-items: start; align-content: center; padding: clamp(1.5rem, 4vw, 2.75rem); background: var(--pb-lapis); color: #F4EEDF; }
+.cl-feature__copy .cl-eyebrow, .cl-feature__more { color: #D8B65E; }
+.cl-feature__copy .cl-eyebrow::before { background: #D8B65E; }
+.cl-feature__copy .cl-rule { border-color: #D8B65E; }
+.cl-feature__copy .cl-muted, .cl-feature__excerpt { color: #E6DEC9; }
+.cl-feature__title a { text-decoration: none; color: #FFFFFF; }
+.cl-feature__title a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.cl-feature:hover .cl-feature__title a { text-decoration: underline; text-decoration-color: #D8B65E; }
+.cl-feature:has(a:focus-visible) { outline: 2px solid var(--cl-text); outline-offset: 4px; }
+.cl-feature__title a:focus-visible { outline: none; }
+.cl-feature__more { font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; }
+/* Note cards: photo, then a label with a gold top rule */
+.cl-journal .cl-article-card, .cl-search-page .cl-article-card { justify-items: start; text-align: start; gap: 0; }
+.cl-journal .cl-article-card__media, .cl-search-page .cl-article-card__media { position: relative; justify-self: stretch; aspect-ratio: 4 / 3; margin: 0; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); }
+.cl-journal .cl-article-card > :not(.cl-article-card__media), .cl-search-page .cl-article-card > :not(.cl-article-card__media) { padding-inline: 0.85rem; }
+.cl-journal .cl-article-card__media + *, .cl-search-page .cl-article-card__media + * { padding-block-start: 0.85rem; border-block-start: 2px solid var(--cl-accent); justify-self: stretch; }
+.cl-journal .cl-article-card > *:last-child { padding-block-end: 0.85rem; }
+.cl-journal .cl-article-card .cl-h4 { font-weight: var(--cl-font-heading-weight); font-size: 1.3rem; margin-block: 0.35rem; }
+.cl-journal .cl-grid { row-gap: clamp(2.25rem, 5vw, 3.5rem); }
+
+/* ---------- Article: the catalogue essay ---------- */
+.cl-article .cl-centre-head { margin-block-end: clamp(1.75rem, 4vw, 2.75rem); }
+.cl-article__image { --pb-step: 1rem; margin-block-end: 2.5rem; overflow: hidden; }
+.cl-article__content { font-size: 1.0625rem; line-height: 1.75; }
+.cl-article__content h2 { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--cl-line); }
+.cl-article--dropcap .cl-article__content > p:first-of-type::first-letter {
+  float: inline-start; font-family: var(--cl-font-heading); font-size: 3.6em; line-height: 0.85;
+  margin-inline-end: 0.14em; margin-block-start: 0.06em; padding: 0.08em 0.12em; background: var(--pb-lapis); color: #D8B65E;
+}
+.cl-article__foot { display: grid; justify-items: center; gap: 1.25rem; padding-block-start: 2rem; border-block-start: 2px solid var(--cl-accent); }
+.cl-article__foot .cl-rail__list { justify-content: center; }
+.cl-article .cl-rail__pill { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+@media (forced-colors: active) {
+  .cl-bezel::after { border-color: CanvasText; }
+}
+@media (min-width: 990px) { .cl-cart__grid .cl-summary.cl-bezel { position: sticky; } }
+/* Section spacing from the padding settings, scaled down on small screens */
+.cl-section.cl-pad {
+  padding-block: clamp(calc(var(--cl-pt) * 0.55), 7vw, var(--cl-pt)) clamp(calc(var(--cl-pb) * 0.55), 7vw, var(--cl-pb));
+}
