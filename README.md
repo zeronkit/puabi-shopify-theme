@@ -64,7 +64,9 @@ The name comes from Puabi, a queen of Ur whose tomb held a cape of lapis lazuli,
 
 ## Download
 
-- Latest version: [puabi-1.1.0.zip](https://github.com/zeronkit/puabi-shopify-theme/releases/latest/download/puabi-1.1.0.zip), attached to the v1.1.0 release on this page.
+- Latest version: 1.1.0. Download [puabi-1.1.0.zip](https://zeronkit.com/downloads/puabi-1.1.0.zip) from zeronkit.com, or [puabi-1.1.0.zip](https://github.com/zeronkit/puabi-shopify-theme/releases/latest/download/puabi-1.1.0.zip) from the [v1.1.0 release](https://github.com/zeronkit/puabi-shopify-theme/releases/tag/v1.1.0) on GitHub.
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+- Guide on the website: [zeronkit.com/puabi-guide](https://zeronkit.com/puabi-guide/) (English) and [zeronkit.com/puabi-guide-ar](https://zeronkit.com/puabi-guide-ar/) (Arabic).
 - In Shopify admin: `Online Store` > `Themes` > `Add theme` > `Upload zip file`.
 
 ## Features
