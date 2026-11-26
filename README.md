@@ -7,7 +7,7 @@
 <p align="center">
 <a href="docs/guide.md"><img alt="Read the full guide in English" src="https://img.shields.io/badge/Full%20guide-English-1B2E6E?style=for-the-badge"></a>
 <a href="docs/guide-ar.md"><img alt="Read the full guide in Arabic" src="https://img.shields.io/badge/Full%20guide-Arabic-1B2E6E?style=for-the-badge"></a>
-<a href="https://github.com/zeronkit/puabi-shopify-theme/releases/latest/download/puabi-1.0.0.zip"><img alt="Download Puabi" src="https://img.shields.io/badge/Download-puabi--1.0.0.zip-2ea043?style=for-the-badge"></a>
+<a href="https://github.com/zeronkit/puabi-shopify-theme/releases/latest/download/puabi-1.1.0.zip"><img alt="Download Puabi" src="https://img.shields.io/badge/Download-puabi--1.1.0.zip-2ea043?style=for-the-badge"></a>
 </p>
 
 <table><tr><td valign="top" width="50%">
@@ -64,7 +64,7 @@ The name comes from Puabi, a queen of Ur whose tomb held a cape of lapis lazuli,
 
 ## Download
 
-- Latest version: [puabi-1.0.0.zip](https://github.com/zeronkit/puabi-shopify-theme/releases/latest/download/puabi-1.0.0.zip), attached to the v1.0.0 release on this page.
+- Latest version: [puabi-1.1.0.zip](https://github.com/zeronkit/puabi-shopify-theme/releases/latest/download/puabi-1.1.0.zip), attached to the v1.1.0 release on this page.
 - In Shopify admin: `Online Store` > `Themes` > `Add theme` > `Upload zip file`.
 
 ## Features

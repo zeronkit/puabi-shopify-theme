@@ -1,6 +1,6 @@
 # Puabi theme guide
 
-Version 1.0.0. Made by ZeronKit (https://zeronkit.com).
+Version 1.1.0, 26 November 2026. Made by ZeronKit (https://zeronkit.com).
 
 Labels in `code style` are the exact words you see in the Shopify theme editor.
 
@@ -22,7 +22,8 @@ That is where the theme's design comes from. It is called Treasury, and it shows
 - A small gold willow leaf as the ornament, like the leaves of her headdress.
 - Bead strings as the lines between parts of the page.
 - Stepped corners on photo frames, like the stepped walls of a ziggurat.
-- Product cards set as museum object labels. The piece sits on a plaster panel with its label below.
+- One piece at a time, in its own case. Pieces stand on plinths over a double gold shelf line, the way a museum puts one object in each glass case.
+- Everything sits on one centre line. The home window, the product, the menu, the search and the cart all open as a centred case.
 
 Small objects need calm space around them. And gold and stones show up well on ivory and lapis.
 
@@ -31,7 +32,8 @@ Small objects need calm space around them. And gold and stones show up well on i
 - A ring size guide. It is a side drawer with measuring steps, a millimetre converter and a size chart. It opens from the home page and from every product with a size option.
 - Metal and stone tiles. Options named Metal or Stone show round tiles with the variant photo or a drawn metal or stone colour.
 - Engraving and gift options on the product page: engraving with a live preview, gift wrap and a gift note. They are saved on the order.
-- A certificate and care panel with the metal, the stone, the carat and the certificate number.
+- A certificate and care label with the metal, the stone, the carat and the certificate number.
+- A free delivery bar in the cart, and an open field for a gift message or an engraving note.
 - A close-up loupe on product photos.
 - Home sections made for jewellery: shop by metal, a gift finder by price, hallmarks and a story wall text.
 - Arabic built in. The Cairo font loads only on Arabic pages.
@@ -117,13 +119,13 @@ A good start for fine jewellery is `puabi.carat` and `puabi.certificate_number`.
 
 ### 3.4 Collections
 
-Make one collection per kind of piece, for example Rings, Necklaces, Earrings, Bracelets and Watches. You can add collections by metal or by occasion too, such as Bridal. Give every collection an image. These images show up in the category medallions, the Shop navigator, the collection page and the collections list.
+Make one collection per kind of piece, for example Rings, Necklaces, Earrings, Bracelets and Watches. You can add collections by metal or by occasion too, such as Bridal. Give every collection an image. These images show up in the category medallions, the cameos of the cabinet menu, the collection page and the collections list.
 
 ### 3.5 Menus
 
 In `Online Store`, `Navigation`:
 
-- `Main menu` drives the header links and the Shop navigator. A link with child links opens as a panel. Links to collections show the collection photo.
+- `Main menu` drives the header links and the cabinet menu. A link with child links opens as a drawer. Links to collections show the collection photo as a round cameo.
 - `Footer menu` fills a footer column. Add a second menu for the second column.
 
 ### 3.6 Pages
@@ -132,6 +134,7 @@ Create these pages in `Online Store`, `Pages`, so every link in the theme leads 
 
 - `Contact`, with the theme template `page.contact`.
 - `Ring size guide`, with the handle `ring-size-guide`. The size guide drawer shows it on every product.
+- `Questions and answers`, with the theme template `page.faq`. It has its own template, so you can change its layout without touching your other pages.
 - `About`, `Shipping and returns` and `Care`.
 
 ### 3.7 Journal
@@ -140,35 +143,43 @@ Create a blog called `Journal` with a few posts. Care guides and sizing help sui
 
 ## 4. The product page
 
-Shoppers decide here, so set this page up first. Puabi shows the piece on a large stage. The details sit beside it in a framed display case.
+Shoppers decide here, so set this page up first. In Puabi the piece stands alone in the middle of the page, on a plinth, the way a museum shows its best object. The buying case sits under it, and two museum labels below tell the rest.
 
-[![Puabi product page: The Royal Solitaire Ring on the display stage with thumbnails, beside the display case with ring size buttons, engraving, gift wrap and the stock box.](images/product-top-en.jpg)](images/product-top-en.jpg)
+[![Puabi product page vitrine: The Lumen Eternity Band centred on its plinth with thumbnails below, and the price with a red Sale tag, the old price and the free delivery line.](images/product-top-en.jpg)](images/product-top-en.jpg)
 
 Open a product in the editor and click `Product information`. The section settings change the gallery and the frame:
 
-- `Gallery layout`: `Stage with thumbnails` or `Single column`. `Thumbnails` can sit beside the image, below it, or be hidden.
-- `Image zoom`: `Close-up on hover and lightbox`, `Lightbox only` or `None`. With the close-up, the photo grows under the pointer like a jeweller's loupe, so shoppers can see the stone setting. On touch screens a tap opens the lightbox.
-- `Media position on large screens` and `Media width`.
-- `Show only the selected colour's images`. Leave it on when each metal has its own photos (see 3.2).
-- `Alignment`, `Show the display case frame` and `Keep product details in view while scrolling`. The last one keeps the buy button next to the photos while the shopper scrolls through them.
+- `Media position on large screens`: `Centred vitrine, details under the picture` is the default. `Start` and `End` put the picture on one side and the details on the other.
+- `Gallery layout`: `Stage with thumbnails` or `Single column`. `Thumbnails` can sit beside the image, below it, or be hidden. The vitrine looks best with `Below the image`.
+- `Image zoom`: `Close-up on hover and lightbox`, `Lightbox only` or `None`. With the close-up, the photo grows under the pointer like a jeweller's loupe, so shoppers can see the stone setting. On phones and tablets the hint says "Tap to zoom", and a tap opens the lightbox.
+- `Media width`, `Keep the gallery in view while scrolling` and `Show only the selected colour's images`. Leave the last one on when each metal has its own photos (see 3.2).
+- `Alignment`, `Show the display case frame` and `Keep product details in view while scrolling`.
 
-The details are made of blocks. Drag them to change their order, or remove the ones you don't need:
+The details are made of blocks. Drag them to change their order, or remove the ones you don't need. In the vitrine, the theme sorts them for you:
 
-- `Title` (with an `Eyebrow text` from the collection, vendor or product type, and `Show SKU` for a reference number), `Price`, `Divider` and `Text`.
+- The buying blocks stay in the narrow case under the picture: `Title`, `Price`, `Variant picker`, `Size guide`, `Engraving and gift`, `Buy buttons`, `Divider` and `Text`.
+- `Certificate and care`, and a `Collapsible tab` that shows shipping, go to the first label, Certificate and care.
+- `Description` and the other tabs go to the second label, Piece details.
+- `Complementary products` sits under the two labels.
+
+What each block does:
+
+- `Title` (with an `Eyebrow text` from the collection, vendor or product type, and `Show SKU` for a reference number).
+- `Price` shows the price, and on a sale a red Sale tag with the old price struck through. One line under it tells the shopper about free delivery and returns. Its amount comes from `Free delivery from (store currency)` (see 9.1).
 - `Variant picker`: buttons or a dropdown. `Show metal and stone options as image tiles` and `Option names shown as tiles` set the round tiles.
 - `Size guide`: see 5.2.
 - `Engraving and gift`: see 4.1.
-- `Buy buttons`: quantity, add to cart, the Buy it now button, pickup availability, and a box that says if the piece is in stock and when it ships.
+- `Buy buttons`: quantity, Add to cart, the Buy it now button, pickup availability, and a small box that says if the piece is in stock. Add to cart is the one filled button. Buy it now has an outline, so the eye goes to Add to cart first.
 - `Certificate and care`: see 4.2.
 - `Description`, `Collapsible tab`, `Complementary products` and `Custom Liquid`.
 
 A `Collapsible tab` can fill itself. Its `Content source` can be `Automatic, from the heading`, `Materials and care`, `Shipping and returns`, `Fit` or `Custom text only`. With the automatic choice, the heading decides. A tab called "Materials and care" gets the materials text, a tab called "Fit" or "Size" gets the fit notes, and a tab called "Shipping" gets the shipping text. The materials and fit text comes from the metafields in 3.3, or from the matching heading in the description.
 
-### 4.1 Engraving and gift
+### 4.1 The buying case: size, engraving and gift
 
-[![Puabi engraving and gift block: The engraving field with a live preview of the word Always, and the gift wrap option under the ring size guide link.](images/product-personalise-en.jpg)](images/product-personalise-en.jpg)
+[![Puabi buying case: Ring size buttons, the size guide link, an engraving field with its Always preview, the gift wrap box, Add to cart and an outlined Buy it now.](images/product-personalise-en.jpg)](images/product-personalise-en.jpg)
 
-Jewellery is often a gift, and buyers like to add a name or a date. The `Engraving and gift` block puts these choices next to the buy button.
+Jewellery is often a gift, and buyers like to add a name or a date. The `Engraving and gift` block puts these choices inside the buying case, right above Add to cart.
 
 Under `Engraving`:
 
@@ -176,7 +187,7 @@ Under `Engraving`:
 - `Only for products with this tag` limits it to tagged pieces. Use it when only some pieces can take an engraving.
 - `Label` and `Placeholder` set the words in and above the field.
 - `Maximum characters` sets the limit. Match it to the space on your smallest band.
-- `Show engraving preview` shows the text in a serif font as the shopper types.
+- `Show engraving preview` shows the text in a small white box as the shopper types.
 
 Under `Gift options`:
 
@@ -185,21 +196,33 @@ Under `Gift options`:
 
 Shopify saves the answers on the order as line item properties. You see them in the cart, the order and the order emails. The `puabi.engravable` and `puabi.engraving_max` metafields change the engraving for one product.
 
-### 4.2 Certificate and care
+### 4.2 The two museum labels
 
-[![Puabi certificate and care panel: 18k yellow gold, a salt and pepper diamond, a 1.0 ct centre stone and the certificate number, with the care advice tab below.](images/product-certificate-en.jpg)](images/product-certificate-en.jpg)
+[![Puabi museum labels on a product: The Certificate and care label with 14k white gold, diamond, 1.2 ct and certificate PB-LE-0912, beside the Piece details label with the description and Materials.](images/product-certificate-en.jpg)](images/product-certificate-en.jpg)
 
-Shoppers read this panel to see what they are buying. The `Certificate and care` block shows a `Heading` and a `Text`. When `Show metal, stone and certificate details` is on, the details follow.
+Under the buying case, two framed labels sit side by side, like the cards next to an object in a museum. Shoppers read them to see what they are buying. On phones the labels stack.
 
-It reads the `puabi` metafields first (see 3.3). Without them, it uses the options named in `Option names that hold the metal` and `Option names that hold the stone`. So the panel still works on a store with no metafields.
+The first label, Certificate and care, holds the `Certificate and care` block and the delivery and returns tab. The block shows a `Heading` and a `Text`. When `Show metal, stone and certificate details` is on, the details follow.
+
+It reads the `puabi` metafields first (see 3.3). Without them, it uses the options named in `Option names that hold the metal` and `Option names that hold the stone`. So the label still works on a store with no metafields.
 
 `Certificate link label` and `Certificate link` add one link for every product, for example to a page about your grading. `Show care advice`, `Care heading` and `Care advice` add the care text.
 
+The second label, Piece details, holds the description and the materials tab.
+
 ### 4.3 Related products
 
-[![Puabi related products: The You may also love row of rings and earrings on the sand band under a product.](images/product-related-en.jpg)](images/product-related-en.jpg)
+[![Puabi related products: You may also love as a shelf of three small display cases, each with its metal or size choices, on the sand band under a product.](images/product-related-en.jpg)](images/product-related-en.jpg)
 
-Shopify picks these products. You can change them in the Search & Discovery app. Until Shopify has recommendations, the row shows pieces from the same collection. `Layout` can be `Grid` or `Scrolling row`.
+Shopify picks these products. You can change them in the Search & Discovery app. Until Shopify has recommendations, the row shows pieces from the same collection. `Layout` can be `Display cases, two large then three`, `Grid` or `Scrolling row`. With display cases and `Products to show` set to 3, you get one shelf of three cases, as in the demo.
+
+### 4.4 Gift cards
+
+[![Puabi gift card page: The Gift Card title, the price, value buttons from $10 to $100 and one Add to cart button, with no Buy it now and no delivery line.](images/product-gift-card-en.jpg)](images/product-gift-card-en.jpg)
+
+A gift card arrives by email, so Puabi leaves out everything about delivery on its page. There is no Buy it now button, no delivery line, no stock box, and no size guide, engraving or certificate. The shopper picks a value and adds the card to the cart. A cart that holds only gift cards shows no free delivery bar.
+
+Create the gift card in `Products`, `Gift cards`. Give it your own photo, for example your gift box, so it doesn't use Shopify's sample image.
 
 ## 5. Ring sizes
 
@@ -249,15 +272,17 @@ Puabi comes with ten home sections. The ring size band is one of them (see 5.1).
 
 ### 6.1 Vitrine hero
 
-[![Puabi Vitrine hero: The heading on a lapis panel, two bracelet photos in stepped frames and a shelf of three numbered pieces on museum labels.](images/home-hero-en.jpg)](images/home-hero-en.jpg)
+[![Puabi Vitrine hero: A centred title, a tall arched case with a bracelet between two lower cases on one gold shelf, the buttons under it and three pieces on display this week.](images/home-hero-en.jpg)](images/home-hero-en.jpg)
 
-This is the shop window. It says what your store makes and puts three pieces on a shelf right away.
+This is the shop window, and it is built on one centre line: the title at the top, a tall arched case in the middle with a smaller case on each side, all on one gold shelf. The text and the buttons sit under the shelf, and a row of three pieces follows.
 
 - `Eyebrow text`, `Heading` and `Text` set the words.
 - Two links: `Button label` with `Link`, and `Second link label` with `Second link`.
-- `First image` and `Second image` set the photos. Empty images use photos of your newest products. `Frame shape` can be `Arch`, `Oval` or `Panel`.
-- `Show the shelf of pieces` adds three numbered pieces under the photos. `Shelf heading` and `Collection` set them. Leave the collection empty to show your newest products.
+- `Centre picture` fills the tall middle case. `First image` and `Second image` fill the two side cases. Empty pictures use photos of your newest products. Your gift card is never picked. `Frame shape` can be `Arch`, `Oval` or `Panel`.
+- `Show the shelf of pieces` adds three pieces under the buttons. `Shelf heading` and `Collection` set them. Leave the collection empty to show your newest products.
 - `Top padding` and `Bottom padding`.
+
+On a phone the middle case takes the full width and the two side cases sit as a pair under it.
 
 ### 6.2 Category medallions
 
@@ -269,11 +294,15 @@ Add one `Collection` block per medallion. `Custom label` and `Image` replace the
 
 ### 6.3 Featured collection
 
-[![Puabi featured collection: The New in the treasury scrolling row with arrows, a View all link and pieces on museum label cards.](images/home-new-in-en.jpg)](images/home-new-in-en.jpg)
+[![Puabi featured collection: New in the treasury as a still shelf of three large display cases, each with size buttons, and a View all button under them.](images/home-new-in-en.jpg)](images/home-new-in-en.jpg)
 
-A row of pieces from one collection. Use it for new arrivals or a season's edit.
+A shelf of pieces from one collection. Use it for new arrivals or a season's edit. Each piece stands in its own case with its size or metal buttons, and the shopper can add it to the cart right there. Pieces with more than one option link to their page instead.
 
-Pick a `Collection`, then set `Products to show`, `Columns on desktop`, `Layout` (`Grid` or `Scrolling row`), `Show arrows on the scrolling row`, `Show View all link` and `Heading style`.
+Pick a `Collection`, then set `Products to show`, `Layout`, `Show View all link` and `Heading style`. `Layout` can be:
+
+- `Display cases, two large then three`: the default. With `Products to show` at 3 you get one still shelf of three large cases, as in the demo.
+- `Grid`, which uses `Columns on desktop`.
+- `Scrolling row`, which uses `Show arrows on the scrolling row`.
 
 ### 6.4 Shop by metal
 
@@ -285,11 +314,13 @@ Each `Metal` block has a `Name`, a `Note`, a `Light tone` and a `Dark tone`. The
 
 ### 6.5 Featured product
 
-[![Puabi featured product: The Ur Coin and Bead Necklace with its photo, price, length buttons, Add to cart and Buy it now.](images/home-spotlight-en.jpg)](images/home-spotlight-en.jpg)
+[![Puabi featured product: A wide band with a close crop of the Ur Coin and Bead Necklace, and a centred plaque over its edge with the price, length buttons, Add to cart and Buy it now.](images/home-spotlight-en.jpg)](images/home-spotlight-en.jpg)
 
-One piece, with everything needed to buy it on the home page. Use it for a best seller or the piece of the season.
+One piece, with everything needed to buy it on the home page. Use it for a best seller or the piece of the season. A wide band shows a close crop of the piece. A centred plaque overlaps the lower edge of the band and holds the name, the price, the options and the buttons.
 
-Choose a `Product`. `Media to show` sets how many photos appear. `Show accelerated checkout buttons` adds the express payment buttons.
+- Choose a `Product` and an `Eyebrow text`.
+- `Band picture` fills the band. A wide, close crop works best, such as a chain or a clasp. When it is empty, the band uses the product photo.
+- `Media to show` and `Show accelerated checkout buttons`.
 
 ### 6.6 Gift finder
 
@@ -309,11 +340,11 @@ A museum puts a wall text next to an object to tell its story. Use this one to t
 
 ### 6.8 Hallmarks
 
-[![Puabi hallmarks: Four stamped marks, 750, 925, Ni 0 and 30, for hallmarked gold, solid silver, nickel free and free resizing.](images/home-hallmarks-en.jpg)](images/home-hallmarks-en.jpg)
+[![Puabi hallmarks: One ivory certificate with a double gold border on lapis, listing the 750, 925, Ni 0 and 30 stamps line by line, with a gold ribbon seal at the bottom.](images/home-hallmarks-en.jpg)](images/home-hallmarks-en.jpg)
 
-A hallmark is the stamp inside a piece that proves its metal. Here the stamps carry your store's promises.
+A hallmark is the stamp inside a piece that proves its metal. In Puabi the stamps sit on one ivory certificate, line by line, with a gold seal at the bottom, like an assay paper. Here they carry your store's promises.
 
-Each `Hallmark` block has a `Stamp` (a short code such as 750 or 925), a `Heading` and a `Text`. Use it for things like solid gold, recycled silver, free resizing or a lifetime warranty.
+`Eyebrow text` and `Heading` set the title of the certificate. Each `Hallmark` block has a `Stamp` (a short code such as 750 or 925), a `Heading` and a `Text`. Use it for things like solid gold, recycled silver, free resizing or a lifetime warranty. Four lines fill the certificate well.
 
 ### 6.9 Newsletter
 
@@ -325,26 +356,42 @@ Each `Hallmark` block has a `Stamp` (a short code such as 750 or 925), a `Headin
 
 ### 7.1 Collection page
 
-[![Puabi collection banner: The Rings title and description on a lapis label beside the collection photo, with links to the other collections below.](images/collection-head-en.jpg)](images/collection-head-en.jpg)
+[![Puabi collection head: The Rings title centred under a round cameo of the collection picture, the description, and links to the other collections between small lozenges.](images/collection-head-en.jpg)](images/collection-head-en.jpg)
 
-[![Puabi collection grid: The product count and sort bar above rings on museum label cards, with metal swatches and size marks.](images/collection-grid-en.jpg)](images/collection-grid-en.jpg)
+[![Puabi collection page: The filter tray with All filters and price bands, Show and Sort at its end, and pieces in display cases on plinths, two large then three smaller.](images/collection-grid-en.jpg)](images/collection-grid-en.jpg)
 
-Each collection opens like a room in a gallery, with its name on a label at the door. Open any collection in the editor (page picker, `Collections`) and click `Product grid`:
+Each collection opens like a hall in a treasury. Its picture hangs as a small round cameo above the centred title. Under it, a filter tray runs between two gold rules, and the pieces stand in display cases: two large ones, then three smaller ones, all on one centre line. Each case shows the piece's size or metal buttons, and Add to cart appears when the shopper points at it or tabs to it. On touch screens the button is always there.
 
-- `Banner style`: `Vitrine, image with framed label` or `Plaque, text only`. The vitrine uses the collection image, or the first product photo when the collection has none.
+Open any collection in the editor (page picker, `Collections`) and click `Product grid`:
+
+- `Banner style`: `Cameo, centred with a round picture` is the default. `Vitrine, image with framed label` and `Plaque, text only` are the other choices. The cameo uses the collection image, or the first product photo when the collection has none.
 - `Show collection description`. Write two lines on each collection, such as the metals and sizes it comes in.
 - `Show links to other collections` and `Collection links menu`. When the menu is empty, the first collections that have products show.
-- `Products per page`, `Pagination` (`Numbered pages`, `Load more button` or `Infinite scroll`), `Let shoppers choose how many products to show`, `Columns on desktop` and `Columns on mobile`.
+- `Product arrangement`: `Display cases, two large then three` or `Grid of cards`. `Columns on desktop` and `Columns on mobile` only change the grid of cards, because the cases have their own sizes.
+- `Products per page`, `Pagination` (`Numbered pages`, `Load more button` or `Infinite scroll`) and `Let shoppers choose how many products to show`. Numbered pages show as a line of numbers between lozenges.
 - `Enable filtering` and `Enable sorting`. Filters come from the Search & Discovery app.
 - `Show colour bar` turns the colour or metal filter into a row of swatch links above the pieces. It needs a colour filter in Search & Discovery.
 
+How the filter tray fills itself:
+
+- `All filters` opens the full filter drawer.
+- When you have a price filter, the tray shows ready price bands, such as Under $250 or $1,000 and above.
+- A filter with at least two real choices, such as metal or stone, shows its values as buttons in the tray. A filter group with only one real choice is left out, both in the tray and in the drawer. "Out of stock (0)" is not a real choice.
+- A list with fewer than 12 pieces shows only the count and the sort menu. Filters on four rings only get in the way.
+
 ### 7.2 Search page
 
-[![Puabi search page: The lapis search banner, the popular searches and the newest pieces before a search.](images/search-page-en.jpg)](images/search-page-en.jpg)
+[![Puabi search page: A centred plinth with the Search for a piece field on a double gold line, the popular searches and new pieces before a search.](images/search-page-en.jpg)](images/search-page-en.jpg)
 
-[![Puabi search results: Results for gold with tabs for products, articles and pages, the Filter button, the page size and the sort menu.](images/search-results-en.jpg)](images/search-results-en.jpg)
+[![Puabi search results: Results for gold on a centred plinth, the result type words between lozenges, the filter tray and the first pieces in display cases.](images/search-results-en.jpg)](images/search-results-en.jpg)
 
-The search page has the same filter and sort bar as collections. `Suggested collection when nothing is found` sets what shows when a search has no results. Popular searches come from `Theme settings`, `Search`. List the words your shoppers type, such as gold, pearl or lapis.
+[![Puabi empty search: An empty glass case outline with Nothing in this case for zzqx, a search hint, the popular words and three pieces from the same case.](images/search-empty-en.jpg)](images/search-empty-en.jpg)
+
+The search page opens like the collection page, on one centre line. The field sits on a plinth with a double gold line under it. Under it, words for products, stories and pages let the shopper switch the type of result. Pieces use the same display cases and filter tray as collections. Stories and pages show as a centred list.
+
+When nothing is found, the page shows an empty case with the words the shopper typed, the popular searches, and three pieces from `Suggested collection when nothing is found` in the `Search results` section. The same section has `Products per page`, `Pagination`, `Enable filtering` and `Enable sorting`.
+
+Popular searches come from `Theme settings`, `Search`. List the words your shoppers type, such as gold, pearl or lapis. On the Arabic store common words such as Gold, Rings or Lapis show in Arabic, and the link still searches for your word.
 
 ## 8. The header and the footer
 
@@ -352,9 +399,11 @@ The header and the footer frame every page. Set them once, after the product and
 
 ### 8.1 Announcement bar
 
-[![Puabi header: The announcement bar, the Puabi Studio name plaque, the Search the treasury field, the bag and the menu row over a bead string.](images/header-en.jpg)](images/header-en.jpg)
+[![Puabi header on a computer: The announcement bar, the Puabi Studio name plaque, the Search the treasury field, the Shop button in the menu row and the Bag over a bead string.](images/header-en.jpg)](images/header-en.jpg)
 
 The header group holds the announcement bar and the header. Click `Announcement bar` in the left list. Add one `Message` block per message, each with its own text, link and icon. Use it for delivery, gift boxes or free resizing.
+
+Keep each message short, three to five words, such as "Free ring resizing" or "Every piece gift boxed". Then it stays on one line on a phone. If you name an amount, such as free delivery over $70, use the same amount as `Free delivery from (store currency)` (see 9.1).
 
 `Display` can be `Static`, `Rotating fade` or `Marquee`. `Time per message` and `Pause on hover` control the movement. Moving messages always have a pause button. `Let shoppers close the bar` adds a close button.
 
@@ -370,7 +419,7 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 
 `Layout` changes the whole header shape:
 
-- `Treasury: logo plaque, search field, menu row and bead string`: the default. The name sits on a plaque with a gold rule, next to a boxed search field, the language picker, account and the bag. The menu runs below, over a bead string.
+- `Treasury: logo plaque, search field, menu row and bead string`: the default. The name sits on a plaque with a gold rule, next to a boxed search field, the language picker, account and the bag. The menu runs below, over a bead string. After the shopper scrolls down a little, the header shrinks to one row. On phones and tablets the name sits alone and centred on the first row, over a bead rule. The second row holds the Shop button, a search field and the Bag. When the shopper scrolls, only this second row stays at the top. Search and the bag are never more than one tap away.
 - `Logo left, menu inline`
 - `Logo centred, menu below`
 - `Logo centred, menu split`
@@ -380,18 +429,22 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 
 `Logo position` moves the logo to the start, the centre or the end in the layouts that allow it.
 
-### 8.4 Menu, Shop navigator and search
+### 8.4 The cabinet menu and the search vitrine
 
 - `Menu` picks the menu for the header links.
-- `Show the Shop navigator button` adds the Shop button. It opens the menu with collection photos. `Navigator button label` changes its word. On phones this is always the menu.
+- `Show the Shop navigator button` adds the Shop button. `Navigator button label` changes its word. On phones this button is always the menu.
 - `Quick link menu` adds an optional row of pill links under the header.
 - `Hide the first menu item` hides the first link. Use it when that link is a "Shop" link that the Shop button already covers.
 
-[![Puabi Shop navigator: The numbered menu with collection photos for rings, necklaces, earrings and bracelets, and the country and language pickers at the bottom.](images/navigator-en.jpg)](images/navigator-en.jpg)
+The Shop button opens the cabinet. It is a centred case over the dimmed page, and on phones it fills the screen. Each top link of your `Main menu` is a drawer between two gold rules. A link with collections under it slides open in place and shows them as round cameos with their product count, then `All collections` and View all. Only one drawer is open at a time. The country and language pickers sit at the foot.
 
-- `Show search` adds the search field. It opens a panel with live suggestions and your popular searches.
+[![Puabi cabinet menu: The centred Shop drawer open on round cameos of rings, necklaces, earrings and bracelets with their counts and the closed drawers for the other links.](images/navigator-en.jpg)](images/navigator-en.jpg)
 
-[![Puabi search panel: Live suggestions for gold with product photos and a journal article, above the popular searches.](images/search-overlay-en.jpg)](images/search-overlay-en.jpg)
+- `Show search` adds the search field. It opens the search vitrine, a centred case with the field on a gold line and your popular searches as one line of words. As the shopper types, up to three pieces show in small cases, and See all leads to the search page.
+
+[![Puabi search vitrine: Search the treasury with the word gold typed on a gold line, and the matching pieces in small cases with their prices.](images/search-overlay-en.jpg)](images/search-overlay-en.jpg)
+
+Shopify gives no live suggestions for Arabic. On the Arabic store the panel keeps the popular words, and Enter opens the search page with the results.
 
 - `Show account`, `Show cart`, `Show country/region selector` and `Show language selector` turn the other parts on or off.
 - `Sticky header`: `Not sticky`, `Always visible` or `Show when scrolling up`.
@@ -400,55 +453,82 @@ Without a logo image, the header shows `Text logo`, or the store name when that 
 
 ### 8.5 Footer
 
-[![Puabi footer: The store name, two numbered menus, The Puabi Letter sign-up panel, the country and language pickers and the payment icons on lapis.](images/footer-en.jpg)](images/footer-en.jpg)
+[![Puabi footer: The Puabi Letter sign-up in a framed case, two link menus beside it, the store name between bead rules, the country and language pickers and the payment icons on lapis.](images/footer-en.jpg)](images/footer-en.jpg)
+
+The footer opens with your letter. The Puabi Letter sign-up stands first, in a large framed case, with your two menus as narrow columns beside it. Under them your store name sits in the centre between two bead strings, above the pickers, the payment icons and the policy links.
 
 Click `Footer` in the left list:
 
 - `Layout`: `Treasury: bead string, numbered menus and letter panel`, `Columns`, `Brand and columns` or `Centred`.
-- `Show store name` and `Text under the store name`. One line on what you make is enough.
-- Blocks: `Menu`, `Text` and `Newsletter`.
+- `Show store name` shows the name between the bead strings. `Text under the store name` is used by the other layouts. The Treasury layout shows only the name.
+- Blocks: `Menu`, `Text` and `Newsletter`. A menu with more than six links runs down two columns.
 - Switches for social icons, Follow on Shop, country and language selectors, payment icons, policy links and Powered by Shopify.
 
 ## 9. The cart
 
-[![Puabi cart drawer: The Royal Solitaire Ring with its ring size, the free delivery bar, the subtotal and the Check out button.](images/cart-drawer-en.jpg)](images/cart-drawer-en.jpg)
+[![Puabi cart drawer as a jewellery box: The Lumen Eternity Band in a round tray with its ring size, the free delivery bar, the open gift message field, the subtotal and the gold Checkout button.](images/cart-drawer-en.jpg)](images/cart-drawer-en.jpg)
 
-[![Puabi cart page: The ring listed as an inventory line, and a lapis slip with the gift message or engraving note, the total and three assurance lines.](images/cart-page-en.jpg)](images/cart-page-en.jpg)
+[![Puabi cart page: The ring standing as a case on a plinth, and under it one centred lapis plinth with the free delivery line, the gift message field, the total, Checkout and three promises.](images/cart-page-en.jpg)](images/cart-page-en.jpg)
 
-`Theme settings`, `Cart`, `Cart type` chooses between the drawer and a full page. The drawer keeps shoppers on the page they were on. The full page is set as an inventory record, with the total on a lapis slip.
+`Theme settings`, `Cart`, `Cart type` chooses between the drawer and a full page. The drawer keeps shoppers on the page they were on. It opens as a jewellery box in the middle of the page: each piece lies in a round tray with its size or metal, the quantity and Remove. Under the pieces come the free delivery bar, the gift message, the total, a gold Checkout button and a link to the cart page. On phones the box fills the screen.
+
+The cart page shows the pieces as cases in a centred row, up to three side by side. Under them, one lapis plinth holds the free delivery line, the gift message, the total, Checkout and your promises. An empty cart shows three cases with pieces the shopper may like.
 
 On the cart page (`Cart` section):
 
-- `Order note label` names the note field. It shows when `Enable order note` is on in `Theme settings`, `Cart`. Shoppers can use it for a gift message or an engraving note.
-- `Show assurance lines` with `Assurance line 1`, `Assurance line 2` and `Assurance line 3`. Use them for things like free resizing or insured delivery. These lines sit right above the checkout button, where a nervous buyer looks last.
+- `Order note label` names the gift message field. The field shows when `Enable order note` is on in `Theme settings`, `Cart`. It is open from the start, in the drawer and on the page, so a shopper sees at once that they can add a gift message or an engraving note.
+- `Show assurance lines` with `Assurance line 1`, `Assurance line 2` and `Assurance line 3`. Use them for things like free resizing or insured delivery. These lines sit right under the checkout button, where a nervous buyer looks last.
 - Under `Empty cart`: `Show suggested products`, `Heading` and `Suggested collection when nothing is found`.
+
+### 9.1 The free delivery bar
+
+The bar tells the shopper how far they are from free delivery, for example "Add $60.00 more for free delivery". Once the cart reaches the amount, it says "Your order has free delivery", and the tax line under the total no longer talks about shipping.
+
+1. In Shopify admin, open `Settings`, `Shipping and delivery` and note the order amount from which your delivery is free.
+2. In the theme editor, open `Theme settings`, `Cart`.
+3. Type the same amount in `Free delivery from (store currency)`. It is a whole amount in your store currency, 70 in the demo.
+4. Click `Save`.
+
+The theme does not read your shipping rates, so the two amounts must match. Set the field to 0 to hide the bar, for example when you don't offer free delivery. The line under the product price and an announcement message that names the amount should use the same number. A cart that holds only gift cards shows no bar, because there is nothing to deliver.
 
 ## 10. Contact, journal and other pages
 
 ### 10.1 Contact
 
-[![Puabi contact page: The Write to the studio form with name, email, topic, order number and message, beside the Private viewings card with email, hours and helpful pages.](images/contact-en.jpg)](images/contact-en.jpg)
+[![Puabi contact page: One wide framed case with three studio facts in a row, private viewings, opening hours and helpful pages, over the form with name, email, topic, order number and message and a centred Send.](images/contact-en.jpg)](images/contact-en.jpg)
 
-Buyers of costly pieces often want to talk first. The contact page works like a curator's desk: a form on one side, and a card for private appointments on the other.
+Buyers of costly pieces often want to talk first. The contact page puts everything in one wide case. Three facts about your studio sit in a row at the top: private viewings, opening hours and helpful pages. The form follows in the same frame.
 
 The page uses the `page.contact` template. It holds the `Page` section for the title and the `Contact form` section:
 
 - `Eyebrow text`, `Heading`, `Intro text`, `Button label` and `Success message`.
-- `Layout`: `Form only` or `Form and information column`.
+- `Layout`: `One wide case, facts above the form` is the default. `Form only` and `Form and information column` are the other choices.
 - Form fields are blocks: `Name field`, `Email field`, `Phone field`, `Order number field`, `Topic dropdown`, `Message field` and `Consent checkbox`. Each has a `Label`, a `Placeholder`, `Required` and `Width`. `Topics` takes a list separated by commas, such as Sizing, Engraving, Repairs.
-- The side column has an `Image`, plus `Appointment heading` and `Appointment text` for private appointments. It also has `Contact email`, `Opening hours`, `Address` and `Links menu`.
+- The studio facts come from `Image`, `Appointment heading` and `Appointment text` for private viewings, plus `Opening hours`, `Address` and `Links menu`.
 
 Every text has an English and an Arabic default. Type your own text in a field only when you want to replace the default.
 
-Messages go to your store email, set in `Settings`, `General`.
+#### Your email on the contact page
+
+Puabi shows no email address until you type one in, so nobody writes to an inbox you never read.
+
+1. Open `Theme settings`, `Brand assets`.
+2. Type the address in `Store contact email`, for example the inbox you answer customers from.
+3. Click `Save`. The email now shows among the studio facts.
+
+`Contact email` in the `Contact form` section does the same for this page only, and it wins when both are filled. Leave both empty to show only the form.
+
+Messages from the form go to your store email, set in `Settings`, `General`. Shopify also uses that address as the sender of your order emails and in its own privacy policy, so check it there too.
 
 ### 10.2 Journal and posts
 
-[![Puabi journal: The newest story, Pearl Care Basics, as a large lapis feature above a grid of jewellery care posts.](images/journal-en.jpg)](images/journal-en.jpg)
+[![Puabi journal: The newest story shown as a tall centred case with its picture, date, title and Read the story, above older stories in wide rows that switch sides.](images/journal-en.jpg)](images/journal-en.jpg)
 
-[![Puabi journal post: A pearl care article set as a catalogue essay, with a framed photo, a large first letter and tag links at the end.](images/article-en.jpg)](images/article-en.jpg)
+[![Puabi journal post: The article picture running edge to edge, with a centred plaque over its lower edge holding the date, the topic, the author and the title.](images/article-en.jpg)](images/article-en.jpg)
 
-The `Blog posts` section shows the newest post as a feature when `Feature the newest post` is on. `Show topic links` adds links from your post tags at the top. On a post, the `Blog post` section can show the author and a `Large first letter`, like an essay in an exhibition catalogue.
+The `Blog posts` section shows the newest story as a tall centred case when `Feature the newest post` is on. The whole case is one link. The older stories follow as wide rows between bead strings, with the picture on alternate sides. `Show topic links` adds links from your post tags at the top. On the Arabic store, common tags such as Care or Guides show in Arabic and still link to your tag.
+
+On a post, the picture runs across the whole page and a plaque sits over its lower edge, like the label under a painting. The `Blog post` section can show the author and a `Large first letter`, like an essay in an exhibition catalogue.
 
 ### 10.3 Normal pages
 
@@ -458,11 +538,13 @@ Pages such as shipping or care use the `Page` section. `Eyebrow text` and `Align
 
 ### 10.4 Collections list and 404
 
-[![Puabi collections list: Six collections in stepped frames, each on a lapis label with its product count and an arrow.](images/collections-list-en.jpg)](images/collections-list-en.jpg)
+[![Puabi collections list: One wide row per collection, a large oval cameo on one side and the name, count, description, three small pieces with prices and Enter the collection on the other.](images/collections-list-en.jpg)](images/collections-list-en.jpg)
 
 [![Puabi 404 page: An empty stepped plinth with the outline of a missing piece, the Object 404 label, a search field, popular collections and products.](images/not-found-en.jpg)](images/not-found-en.jpg)
 
-The `Collections list page` section sets the columns. Collections without products are skipped. The `Page not found` section treats a missing page like an empty museum plinth. It has its own `Heading`, `Show ring drawing`, `Show products` and a `Collection` for the products.
+The collections list is a walk through the treasury hall. Each collection gets its own wide row: a large oval cameo on one side, and on the other its name, the number of pieces, the description, three small pieces with their prices and an Enter the collection button. The rows change sides as they go down, with bead strings between them. On phones the cameo sits on top and the three pieces scroll sideways. Collections without products are skipped. Write a short description on each collection, because it shows here.
+
+The `Page not found` section treats a missing page like an empty museum plinth. It has its own `Heading`, `Show ring drawing`, `Show products` and a `Collection` for the products.
 
 ### 10.5 Password page
 
@@ -506,10 +588,11 @@ Arabic is handled for you. When a shopper views the store in Arabic, the theme l
 ### 11.4 Other theme settings
 
 - `Layout`: `Page width` and `Corner radius`.
-- `Product cards`: `Image ratio`, second image on hover, sizes in stock, colour swatches, vendor, `Size option names`, `Colour option names` and `Show New badge for` a number of days. The sizes and swatches let a shopper see on the card if a ring comes in their size and metal.
-- `Cart`: `Cart type` (drawer or page), an order note and currency codes.
+- `Product cards`: `Image ratio`, second image on hover, sizes in stock, colour swatches, vendor, `Size option names` and `Colour option names`. The sizes and swatches let a shopper see on the card if a ring comes in their size and metal. A card shows one badge at most: Sold out first, then Sale, then New.
+- `Show New badge for` (in `Product cards`) sets how many days a new product carries the New badge, 30 by default. A product tagged `new` always gets the badge. Set it to 0 to show New only on tagged products. Do that when you add your whole catalogue on one day, or every piece will say New for a month.
+- `Cart`: `Cart type` (drawer or page), `Enable order note`, `Free delivery from (store currency)` (see 9.1) and currency codes.
 - `Search`: `Enable search suggestions` and your `Popular searches` (separate them with commas).
-- `Brand assets`: the favicon and the logo used for sharing and gift cards.
+- `Brand assets`: the favicon, the logo used for sharing and gift cards, and `Store contact email` (see 10.1).
 - `Social media`: links for the footer icons.
 - `Theme credit`: turns the small "Theme by ZeronKit" link in the footer on or off.
 
@@ -527,6 +610,8 @@ To give some products or pages a different layout:
 2. Name it, for example `product.watch`, and set it up. A watch does not need the ring size guide or engraving, so you can remove those blocks there.
 3. In the product admin, set `Theme template` to the new template.
 
+Puabi already comes with a second page template, `page.faq`, for your questions and answers page. Choose it in `Theme template` when you edit that page in `Online Store`, `Pages`.
+
 For changes the editor can't make, use `Themes`, `...`, `Edit code`. Duplicate the theme first, because code edits have no undo after you save.
 
 `Edit default theme content` in the same menu lets you change any built-in text, such as button labels, in every language.
@@ -542,19 +627,19 @@ Your own content (product names, descriptions, collections, pages and posts) nee
 
 ## 14. On phones
 
-[![Puabi home on a phone: The announcement bar, the header with menu, search and bag, and the Vitrine hero on a lapis panel.](images/m-home-en.jpg)](images/m-home-en.jpg)
+[![Puabi home on a phone: Puabi Studio alone on the first row over a bead rule, then the Shop button, the search field and the Bag, above the centred Vitrine hero.](images/m-home-en.jpg)](images/m-home-en.jpg)
 
-[![Puabi phone menu: The Shop navigator as a numbered full screen menu, with the country and language pickers at the bottom.](images/m-menu-en.jpg)](images/m-menu-en.jpg)
+[![Puabi cabinet menu on a phone: The full screen cabinet with the Shop drawer open on collection cameos, two per row, above the other drawers.](images/m-menu-en.jpg)](images/m-menu-en.jpg)
 
-[![Puabi product on a phone: The Royal Solitaire Ring with ring size buttons, the size guide link, the engraving preview and gift wrap.](images/m-product-en.jpg)](images/m-product-en.jpg)
+[![Puabi product on a phone: The Lumen Eternity Band with its price, Sale tag and delivery line, then the ring size buttons and the size guide link.](images/m-product-en.jpg)](images/m-product-en.jpg)
 
-[![Puabi collection on a phone: Rings in two columns with the sort menu, the product count, metal swatches and size marks.](images/m-collection-en.jpg)](images/m-collection-en.jpg)
+[![Puabi collection on a phone: The filter tray that scrolls sideways with All filters first, Show and Sort, and one display case per row.](images/m-collection-en.jpg)](images/m-collection-en.jpg)
 
-[![Puabi cart on a phone: The cart drawer with the ring and its size, the free delivery bar, the subtotal and Check out.](images/m-cart-en.jpg)](images/m-cart-en.jpg)
+[![Puabi cart on a phone: The jewellery box drawer filling the screen, with the ring in its round tray, the free delivery bar and the gift message field.](images/m-cart-en.jpg)](images/m-cart-en.jpg)
 
-[![Puabi contact on a phone: The Write to the studio form with full width fields for name, email, topic, order number and message.](images/m-contact-en.jpg)](images/m-contact-en.jpg)
+[![Puabi contact on a phone: The studio facts stacked in the wide case, private viewings first, above the form fields in one column.](images/m-contact-en.jpg)](images/m-contact-en.jpg)
 
-Many of your shoppers will see the store on a phone. Every section has its own phone layout, and you don't need to set anything. Some sections have a separate setting for phones, such as `Columns on mobile` and `Logo width on mobile`.
+Many of your shoppers will see the store on a phone. Every section has its own phone layout, and you don't need to set anything. The header turns into two rows: your name on top, then Shop, search and the Bag. Only the second row stays on screen when the shopper scrolls. The cases stack one per row, and the product labels stack under the buying case. Every button and link is at least 44 pixels tall, so it is easy to tap. Some sections have a separate setting for phones, such as `Columns on mobile` and `Logo width on mobile`.
 
 ## 15. Troubleshooting
 
@@ -568,11 +653,21 @@ Many of your shoppers will see the store on a phone. Every section has its own p
 
 **Metal options show as plain buttons.** Check that the option name is in `Option names shown as tiles` in the `Variant picker` block.
 
-**The size guide link does not show.** The product needs a size option named as in `Size option names` in the `Size guide` block. Or turn off `Only show when the product has a size option`.
+**The size guide link does not show.** The product needs a size option named as in `Size option names` in the `Size guide` block. Or turn off `Only show when the product has a size option`. If it shows in English but not in Arabic, your size option is translated, for example as مقاس الخاتم. Add the translated name to `Size option names`, separated by a comma.
 
 **Engraving shows on products that can't be engraved.** Set `Only for products with this tag` and tag the products that can be engraved. Or set the `puabi.engravable` metafield to false on the others.
 
 **The gallery shows the photos of every metal.** Give each metal variant its own image, or name the metal in the photo alt text (see 3.2).
+
+**Every piece shows the New badge.** Pieces added within the last 30 days count as new. Set `Show New badge for` in `Theme settings`, `Product cards` to 0, and tag the pieces you want to mark with `new`.
+
+**The free delivery bar shows the wrong amount, or none.** Type your free delivery amount in `Free delivery from (store currency)` in `Theme settings`, `Cart`. It must match `Settings`, `Shipping and delivery`. At 0 the bar is hidden. A cart with only gift cards never shows it.
+
+**A filter group is missing.** A group with only one real choice is left out, for example when every piece is in stock. On lists with fewer than 12 pieces the tray shows only the count and the sort menu.
+
+**The contact page shows no email, or the wrong one.** The page shows `Contact email` from the `Contact form` section, or else `Store contact email` from `Theme settings`, `Brand assets`. Empty means no email line.
+
+**The Arabic search panel shows no suggestions.** Shopify gives no live suggestions for Arabic. The popular words stay, and Enter opens the search results.
 
 **The contact form sends nothing.** Check the store email in `Settings`, `General`, and look in your spam folder.
 
@@ -582,4 +677,35 @@ Email info@zeronkit.com. Help is best effort.
 
 ## 17. Changelog
 
-1.0.0: first release.
+### 1.1.0 (26 November 2026)
+
+New layouts and review fixes. Every page now follows one idea, symmetry and display: one piece at a time, each in its own case, on one centre line.
+
+Added:
+
+- The cabinet menu, the search vitrine and the jewellery box cart drawer, each a centred case.
+- Display cases on collection and search pages, with size buttons and Add to cart on each case, and the filter tray with price bands.
+- The product vitrine: the piece centred on a plinth, the buying case under it and two museum labels.
+- New settings: `Centre picture` (Vitrine hero), `Band picture` (Featured product), `Product arrangement` (Product grid), `Store contact email`, `Free delivery from (store currency)` and `Keep the gallery in view while scrolling`. New choices: `Cameo, centred with a round picture`, `Centred vitrine, details under the picture`, `Display cases, two large then three` and `One wide case, facts above the form`.
+- The free delivery bar in the cart, the open gift message field, and a Sale tag next to the price on the product page.
+- The `page.faq` template.
+
+Changed:
+
+- Phone header in two rows, with the search and the Bag always in view.
+- New layouts for the home hero, New in the treasury, the featured product, the hallmarks, the collections list, the cart page, contact, the journal, posts and the footer.
+- The New badge counts from the day a product was created, or shows on products tagged `new`.
+- Shorter search placeholder, shorter announcement texts, Arabic names for common journal tags and popular searches.
+
+Fixed:
+
+- The gift card page has no Buy it now, delivery line or delivery tabs.
+- The cart no longer says shipping is calculated at checkout when delivery is free.
+- The contact page no longer shows an email address that isn't yours.
+- Filter groups with one real choice are left out, and every button is at least 44 pixels on touch screens.
+
+To update, follow 2.3. If you copy your old `templates` files into the new theme, choose the new layouts by hand in the editor: `Centred vitrine, details under the picture` for the product, `Display cases, two large then three` for related products and New in the treasury, and `One wide case, facts above the form` for contact.
+
+### 1.0.0 (24 November 2026)
+
+First release.
