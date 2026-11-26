@@ -37,6 +37,9 @@
     endif
   endfor
 -%}
+{%- liquid
+  assign placed = ''
+-%}
 <section
   class="cl-pdp color-{{ section.settings.color_scheme }} cl-pad-top--{{ section.settings.padding_top }} cl-pad-bottom--{{ section.settings.padding_bottom }}"
   aria-label="{{ product.title | escape }}"
@@ -60,6 +63,7 @@
 
     <div class="cl-pdp__info cl-pdp__info--{{ section.settings.info_align }}{% if section.settings.sticky_info %} cl-pdp__info--sticky{% endif %}{% if section.settings.info_frame %} cl-pdp__info--case{% endif %}">
       {%- for block in section.blocks -%}
+{%- capture block_html -%}
 {%- liquid
   assign pb_bk = 'pb.main_product.' | append: block.id | replace: '-', '_'
   assign bt_label = pb_bk | append: '_label' | t
@@ -399,8 +403,23 @@
           {%- when 'custom_liquid' -%}
             <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
         {%- endcase -%}
+{%- endcapture -%}
+        {%- liquid
+          # The vitrine: the buying blocks stay in the case under the picture, the reading blocks move to two
+          # museum labels under it (certificate, care and delivery at the start, details at the end).
+          capture destination
+            render 'pb-label-place', block: block, position: section.settings.media_position
+          endcapture
+          assign destination = destination | strip
+          if destination == 'case'
+            echo block_html
+          else
+            assign placed = placed | append: '@@pb@@' | append: destination | append: '@@to@@' | append: block_html
+          endif
+        -%}
       {%- endfor -%}
     </div>
+    {% render 'pb-labels', placed: placed, section_id: section.id %}
   </cl-product>
 
   <script type="application/ld+json">
@@ -454,10 +473,11 @@
       "id": "media_position",
       "label": "t:labels.media_position",
       "options": [
+        { "value": "centre", "label": "t:options.media_centre" },
         { "value": "start", "label": "t:options.position_start" },
         { "value": "end", "label": "t:options.position_end" }
       ],
-      "default": "start"
+      "default": "centre"
     },
     {
       "type": "select",

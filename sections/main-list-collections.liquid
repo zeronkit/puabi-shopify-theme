@@ -8,9 +8,15 @@
       <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
     </header>
     {%- paginate collections by 24 -%}
-      <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m2" role="list">
+      {%- comment -%} The treasury hall: one full-width row per collection, sides alternating, a bead rule between rows. {%- endcomment -%}
+      <ul class="pb-hall-rows" role="list">
+        {%- assign hall_index = 0 -%}
         {%- for collection in collections -%}
-          {%- if collection.products_count > 0 -%}<li>{% render 'collection-card', collection: collection %}</li>{%- endif -%}
+          {%- if collection.products_count > 0 -%}
+            {%- assign hall_index = hall_index | plus: 1 -%}
+            {%- assign hall_eager = false -%}{%- if hall_index == 1 -%}{%- assign hall_eager = true -%}{%- endif -%}
+            <li>{% render 'pb-hall-row', collection: collection, eager: hall_eager %}</li>
+          {%- endif -%}
         {%- endfor -%}
       </ul>
       {% render 'pagination', paginate: paginate %}

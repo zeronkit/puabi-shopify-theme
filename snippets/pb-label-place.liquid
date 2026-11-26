@@ -1,0 +1,25 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Where a product block goes in the vitrine layout: 'case' (the buying case), 'start' or 'end' (the two museum labels), 'after'.
+  Params: block, position (the section media position, 'centre' is the vitrine)
+{%- endcomment -%}
+{%- liquid
+  assign destination = 'case'
+  if position == 'centre'
+    case block.type
+      when 'assurance'
+        assign destination = 'start'
+      when 'collapsible'
+        if block.settings.source == 'shipping'
+          assign destination = 'start'
+        else
+          assign destination = 'end'
+        endif
+      when 'description'
+        assign destination = 'end'
+      when 'complementary'
+        assign destination = 'after'
+    endcase
+  endif
+  echo destination
+-%}

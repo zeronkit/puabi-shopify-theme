@@ -1,10 +1,13 @@
 {%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {{ 'pages.css' | asset_url | stylesheet_tag }}
 {%- assign form_id = 'CartForm-drawer' -%}
-<dialog class="cl-drawer cl-drawer--cart color-{{ settings.drawer_scheme }}" id="CartDrawer" aria-labelledby="CartDrawerTitle">
+{%- assign t_note_label = 'pb.main_cart.note_label' | t -%}
+{%- comment -%} The jewellery box: a centred case over the dimmed page (full screen on phones), one round tray per piece. {%- endcomment -%}
+<dialog class="cl-drawer cl-drawer--cart pb-box color-{{ settings.drawer_scheme }}" id="CartDrawer" aria-labelledby="CartDrawerTitle">
   <cl-cart class="cl-drawer__cart" data-section-id="cart-drawer">
     <div class="cl-drawer__head">
-      <h2 class="cl-h4" id="CartDrawerTitle">{{ 'cart.title' | t }}</h2>
+      <span class="pb-cab__crest" aria-hidden="true"></span>
+      <h2 class="pb-box__title" id="CartDrawerTitle">{{ 'pb.cart.box_title' | t }}</h2>
       <button type="button" class="cl-icon-button" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
     </div>
     <div class="cl-drawer__content" data-cl-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
@@ -13,8 +16,8 @@
           {% render 'cart-lines', section_id: 'drawer' %}
         </form>
         <div class="cl-drawer__foot">
-          {% render 'cart-summary', form_id: form_id, show_note: false %}
-          <a class="cl-link-button" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+          {% render 'cart-summary', form_id: form_id, show_note: settings.cart_note, note_fold: true, note_label: t_note_label %}
+          <a class="cl-link-button pb-box__view" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
         </div>
       {%- else -%}
         <div class="cl-drawer__body cl-empty">

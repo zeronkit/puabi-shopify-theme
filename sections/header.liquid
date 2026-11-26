@@ -185,6 +185,7 @@
           {%- if section.settings.logo == blank -%}<p class="pb-head__tagline" aria-hidden="true">{{ 'pb.header.tagline' | t }}</p>{%- endif -%}
         </div>
       </div>
+      <div class="pb-beads pb-head__rule" aria-hidden="true"></div>
       <div class="pb-head__desk">
         <div class="pb-head__tools">
           {%- if section.settings.show_search -%}
@@ -276,9 +277,31 @@
   {%- endif -%}
 </cl-header>
 
-{% render 'header-navigator', menu: menu, use_auto: use_auto, auto_handles: auto_handles, key_pages: key_pages, section_id: section.id, nav_label: nav_label, scheme: section.settings.menu_color_scheme %}
+{%- if layout == 'treasury' -%}
+  {% render 'pb-cabinet', menu: menu, use_auto: use_auto, auto_handles: auto_handles, key_pages: key_pages, section_id: section.id, nav_label: nav_label, scheme: section.settings.menu_color_scheme %}
+{%- else -%}
+  {% render 'header-navigator', menu: menu, use_auto: use_auto, auto_handles: auto_handles, key_pages: key_pages, section_id: section.id, nav_label: nav_label, scheme: section.settings.menu_color_scheme %}
+{%- endif -%}
 
-{%- if section.settings.show_search -%}
+{%- if section.settings.show_search and layout == 'treasury' -%}
+  {%- comment -%}
+    The search vitrine: a centred case over the dimmed page (full screen on phones). The field sits on a gold
+    rule, popular searches are one centred line of words, results show as up to three small cases.
+  {%- endcomment -%}
+  <dialog class="pb-vit color-{{ section.settings.menu_color_scheme }}" id="SearchDialog" aria-labelledby="SearchDialogTitle">
+    <div class="pb-vit__inner">
+      <div class="pb-vit__head">
+        <span class="pb-cab__crest" aria-hidden="true"></span>
+        <p class="pb-vit__title" id="SearchDialogTitle">{{ 'pb.header.search_placeholder' | t }}</p>
+        <button type="button" class="cl-icon-button pb-vit__close" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+      {% render 'search-form', id: 'HeaderSearch', predictive: settings.predictive_search %}
+      <div class="pb-vit__discovery">
+        {% render 'search-discovery', id: 'SearchOverlay', show_products: false, heading_tag: 'p' %}
+      </div>
+    </div>
+  </dialog>
+{%- elsif section.settings.show_search -%}
   <dialog class="cl-search-dialog color-{{ section.settings.menu_color_scheme }}" id="SearchDialog" aria-label="{{ 'header.search' | t }}">
     <div class="cl-wrap cl-search-dialog__inner">
       {% render 'search-form', id: 'HeaderSearch', predictive: settings.predictive_search %}

@@ -1,17 +1,26 @@
 {%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {%- comment -%}
   Order level discounts, subtotal and checkout buttons.
-  Params: form_id, show_note, note_label (optional), framed (boolean), assurances (array of short lines, optional)
+  Params: form_id, show_note, note_label (optional), framed (boolean), assurances (array of short lines, optional),
+          note_fold (boolean: the note sits in a fold that starts open, used in the jewellery box)
 {%- endcomment -%}
 {%- if note_label == blank -%}{%- assign note_label = 'cart.note' | t -%}{%- endif -%}
 <div class="cl-summary{% if framed %} cl-bezel{% endif %}">
   {% render 'free-shipping' %}
   {%- if show_note -%}
     {%- comment -%} The store promises gift notes, so the note field is always open, never folded away. {%- endcomment -%}
+    {%- if note_fold -%}
+      <details class="pb-note pb-note--fold" open>
+        <summary class="pb-note__summary">{{ note_label | escape }}{% render 'icon', name: 'plus' %}</summary>
+        <label class="cl-visually-hidden" for="{{ form_id }}-note">{{ note_label | escape }}</label>
+        <textarea class="cl-input pb-note__field" id="{{ form_id }}-note" name="note" form="{{ form_id }}" rows="2" maxlength="500" data-cl-note>{{ cart.note }}</textarea>
+      </details>
+    {%- else -%}
     <div class="pb-note">
       <label class="cl-field__label pb-note__label" for="{{ form_id }}-note">{{ note_label | escape }}</label>
       <textarea class="cl-input pb-note__field" id="{{ form_id }}-note" name="note" form="{{ form_id }}" rows="2" maxlength="500" data-cl-note>{{ cart.note }}</textarea>
     </div>
+    {%- endif -%}
   {%- endif -%}
 
   {%- if cart.cart_level_discount_applications.size > 0 -%}

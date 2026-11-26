@@ -6,7 +6,8 @@
   endif
 -%}
 {%- comment -%}
-  Journal: centred head with topic links, the newest story as a large feature on the first page, then a grid.
+  Journal: centred head with topic links, the newest story as one tall centred case on the first page, then the
+  older stories as a single centred column of wide rows, picture and text changing sides from row to row.
 {%- endcomment -%}
 {{ 'pages.css' | asset_url | stylesheet_tag }}
 <section class="cl-section cl-pad cl-journal color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
@@ -35,27 +36,41 @@
       -%}
       {%- if feature -%}
         {%- assign lead = blog.articles.first -%}
-        <article class="cl-feature">
+        <article class="pb-lead">
           {%- if lead.image -%}
-            <div class="cl-feature__media cl-bezel">
-              {% render 'image', image: lead.image, sizes: '(min-width: 990px) 55vw, 100vw', max: 1800, eager: true, alt: '' %}
+            <div class="pb-lead__media">
+              {% render 'image', image: lead.image, sizes: '(min-width: 750px) 560px, 90vw', max: 1400, eager: true, alt: '' %}
             </div>
           {%- endif -%}
-          <div class="cl-feature__copy">
+          <div class="pb-lead__label">
             <p class="cl-eyebrow">{{ 'blogs.featured' | t }} &middot; {{ lead.published_at | time_tag: format: 'date' }}</p>
-            <h2 class="cl-h2 cl-feature__title"><a href="{{ lead.url }}">{{ lead.title | escape }}</a></h2>
-            <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
-            <p class="cl-feature__excerpt">
-              {%- if lead.excerpt != blank -%}{{ lead.excerpt | strip_html | truncatewords: 40 }}{%- else -%}{{ lead.content | strip_html | truncatewords: 40 }}{%- endif -%}
+            <h2 class="cl-h2 pb-lead__title"><a href="{{ lead.url }}">{{ lead.title | escape }}</a></h2>
+            <p class="pb-lead__excerpt">
+              {%- if lead.excerpt != blank -%}{{ lead.excerpt | strip_html | truncatewords: 36 }}{%- else -%}{{ lead.content | strip_html | truncatewords: 36 }}{%- endif -%}
             </p>
-            <span class="cl-feature__more" aria-hidden="true">{{ 'blogs.read_more' | t }}</span>
+            <span class="pb-lead__more" aria-hidden="true">{{ 'blogs.read_more' | t }}</span>
           </div>
         </article>
       {%- endif -%}
-      <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m1" role="list">
+      <ul class="pb-jrows" role="list">
         {%- for article in blog.articles -%}
           {%- if feature and forloop.first -%}{%- continue -%}{%- endif -%}
-          <li>{% render 'article-card', article: article %}</li>
+          <li>
+            <article class="pb-jrow">
+              {%- if article.image -%}
+                <div class="pb-jrow__media">
+                  {% render 'image', image: article.image, sizes: '(min-width: 750px) 420px, 90vw', max: 1000, alt: '' %}
+                </div>
+              {%- endif -%}
+              <div class="pb-jrow__text">
+                <p class="cl-eyebrow">{{ article.published_at | time_tag: format: 'date' }}</p>
+                <h2 class="pb-jrow__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+                <p class="cl-small">
+                  {%- if article.excerpt != blank -%}{{ article.excerpt | strip_html | truncatewords: 26 }}{%- else -%}{{ article.content | strip_html | truncatewords: 26 }}{%- endif -%}
+                </p>
+              </div>
+            </article>
+          </li>
         {%- else -%}
           <li><p class="cl-muted">{{ 'blogs.empty' | t }}</p></li>
         {%- endfor -%}
@@ -75,7 +90,6 @@
     { "type": "checkbox", "id": "show_tags", "label": "t:labels.show_tags", "default": true },
     { "type": "checkbox", "id": "feature_first", "label": "t:labels.feature_first", "default": true },
     { "type": "range", "id": "per_page", "label": "t:labels.posts_per_page", "min": 3, "max": 24, "step": 1, "default": 10 },
-    { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
     { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" }

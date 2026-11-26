@@ -70,7 +70,58 @@
     {%- else -%}
       <h2 class="cl-visually-hidden" id="ContactTitle-{{ section.id }}">{{ 'contact.title' | t }}</h2>
     {%- endif -%}
+    {%- capture info_html -%}
+        <aside class="cl-contact__info cl-bezel" aria-label="{{ 'contact.info_label' | t }}">
+          {%- if section.settings.info_image -%}
+            <div class="cl-contact__visual">
+              {% render 'image', image: section.settings.info_image, sizes: '(min-width: 990px) 30vw, 100vw', max: 1200 %}
+            </div>
+          {%- endif -%}
+          {%- if t_appointment_heading != blank or t_appointment_text != blank -%}
+            <div class="cl-contact__appointment">
+              {%- if t_appointment_heading != blank -%}
+                <h3 class="cl-h4">{{ t_appointment_heading | escape }}</h3>
+              {%- endif -%}
+              {%- if t_appointment_text != blank -%}
+                <div class="cl-rte cl-muted">{{ t_appointment_text }}</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- comment -%} The email line shows only when the store has its own address; otherwise the form above is the way to write. {%- endcomment -%}
+          {%- assign contact_email = section.settings.info_email | default: settings.store_email | strip -%}
+          {%- if contact_email != blank -%}
+            <div class="cl-contact__info-item pb-contact-mail">
+              <p class="cl-field__label">{{ 'contact.email' | t }}</p>
+              <p><a href="mailto:{{ contact_email | escape }}">{{ contact_email | escape }}</a></p>
+            </div>
+          {%- endif -%}
+          {%- if t_info_hours != blank -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'contact.hours' | t }}</p>
+              <div class="cl-rte">{{ t_info_hours }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_address != blank -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'contact.address' | t }}</p>
+              <div class="cl-rte">{{ section.settings.info_address }}</div>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.info_menu.links.size > 0 -%}
+            <div class="cl-contact__info-item">
+              <p class="cl-field__label">{{ 'pb.contact_form.info_menu_heading' | t }}</p>
+              <ul class="cl-contact__links" role="list">
+                {%- for link in section.settings.info_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </aside>
+    {%- endcapture -%}
     <div class="cl-wrap cl-contact__grid cl-contact__grid--{{ section.settings.layout }}">
+      {%- comment -%} One wide case: the studio facts in a row at the top, the form under them inside the same frame. {%- endcomment -%}
+      {%- if section.settings.layout == 'case' -%}{{ info_html }}{%- endif -%}
       <div class="cl-contact__main">
         {%- if t_heading == blank and t_intro != blank -%}
           <div class="cl-rte cl-muted">{{ t_intro }}</div>
@@ -150,55 +201,7 @@
         {%- endform -%}
       </div>
 
-      {%- if section.settings.layout == 'form_info' -%}
-        <aside class="cl-contact__info cl-bezel" aria-label="{{ 'contact.info_label' | t }}">
-          {%- if section.settings.info_image -%}
-            <div class="cl-contact__visual">
-              {% render 'image', image: section.settings.info_image, sizes: '(min-width: 990px) 30vw, 100vw', max: 1200 %}
-            </div>
-          {%- endif -%}
-          {%- if t_appointment_heading != blank or t_appointment_text != blank -%}
-            <div class="cl-contact__appointment">
-              {%- if t_appointment_heading != blank -%}
-                <h3 class="cl-h4">{{ t_appointment_heading | escape }}</h3>
-              {%- endif -%}
-              {%- if t_appointment_text != blank -%}
-                <div class="cl-rte cl-muted">{{ t_appointment_text }}</div>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-          {%- comment -%} The email line shows only when the store has its own address; otherwise the form above is the way to write. {%- endcomment -%}
-          {%- assign contact_email = section.settings.info_email | default: settings.store_email | strip -%}
-          {%- if contact_email != blank -%}
-            <div class="cl-contact__info-item pb-contact-mail">
-              <p class="cl-field__label">{{ 'contact.email' | t }}</p>
-              <p><a href="mailto:{{ contact_email | escape }}">{{ contact_email | escape }}</a></p>
-            </div>
-          {%- endif -%}
-          {%- if t_info_hours != blank -%}
-            <div class="cl-contact__info-item">
-              <p class="cl-field__label">{{ 'contact.hours' | t }}</p>
-              <div class="cl-rte">{{ t_info_hours }}</div>
-            </div>
-          {%- endif -%}
-          {%- if section.settings.info_address != blank -%}
-            <div class="cl-contact__info-item">
-              <p class="cl-field__label">{{ 'contact.address' | t }}</p>
-              <div class="cl-rte">{{ section.settings.info_address }}</div>
-            </div>
-          {%- endif -%}
-          {%- if section.settings.info_menu.links.size > 0 -%}
-            <div class="cl-contact__info-item">
-              <p class="cl-field__label">{{ 'pb.contact_form.info_menu_heading' | t }}</p>
-              <ul class="cl-contact__links" role="list">
-                {%- for link in section.settings.info_menu.links -%}
-                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                {%- endfor -%}
-              </ul>
-            </div>
-          {%- endif -%}
-        </aside>
-      {%- endif -%}
+      {%- if section.settings.layout == 'form_info' -%}{{ info_html }}{%- endif -%}
     </div>
   </section>
 {%- endif -%}
@@ -219,10 +222,11 @@
       "id": "layout",
       "label": "t:labels.layout",
       "options": [
+        { "value": "case", "label": "t:options.contact_case" },
         { "value": "form", "label": "t:options.form_only" },
         { "value": "form_info", "label": "t:options.form_with_info" }
       ],
-      "default": "form_info"
+      "default": "case"
     },
     { "type": "header", "content": "t:labels.info_column" },
     { "type": "image_picker", "id": "info_image", "label": "t:labels.image" },

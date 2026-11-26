@@ -51,7 +51,7 @@
       ],
       "settings": {
         "enabled": true,
-        "layout": "form_info",
+        "layout": "case",
         "info_menu": "footer",
         "color_scheme": "scheme-1"
       }

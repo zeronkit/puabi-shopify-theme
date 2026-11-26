@@ -91,9 +91,9 @@
       "settings": {
         "color_scheme": "scheme-1",
         "gallery_layout": "stage",
-        "thumbs": "side",
+        "thumbs": "below",
         "zoom": "loupe",
-        "media_position": "start",
+        "media_position": "centre",
         "media_width": "wide",
         "colour_gallery": true,
         "info_align": "center",
@@ -106,9 +106,9 @@
     "related": {
       "type": "product-recommendations",
       "settings": {
-        "limit": 4,
+        "limit": 3,
         "columns": 4,
-        "layout": "grid",
+        "layout": "shelf",
         "color_scheme": "scheme-3",
         "padding_top": "large",
         "padding_bottom": "large"

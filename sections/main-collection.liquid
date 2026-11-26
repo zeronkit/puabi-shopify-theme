@@ -17,9 +17,27 @@
   if banner_style == 'vitrine' and banner_image == blank
     assign banner_style = 'plaque'
   endif
+  assign cases = false
+  if section.settings.grid_style == 'cases'
+    assign cases = true
+  endif
 -%}
 <section class="cl-section cl-collection color-{{ section.settings.color_scheme }}">
   <div class="cl-wrap">
+    {%- if banner_style == 'cameo' -%}
+    {%- comment -%} The cameo head: everything centred on one axis, the collection picture as a small round cameo above the name. {%- endcomment -%}
+    <header class="pb-chead">
+      {%- if banner_image -%}
+        <span class="pb-cameo pb-chead__cameo">{% render 'image', image: banner_image, sizes: '160px', eager: true, max: 400, alt: '' %}</span>
+      {%- endif -%}
+      <p class="cl-eyebrow">{{ 'collections.eyebrow' | t }}</p>
+      <h1 class="cl-h1 pb-chead__title">{{ collection.title | escape }}</h1>
+      <div class="cl-rule cl-plaque__rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="cl-rte pb-chead__desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+    {%- else -%}
     <header class="cl-plaque cl-plaque--{{ banner_style }}">
       {%- if banner_style == 'vitrine' -%}
         <div class="cl-plaque__media">
@@ -35,6 +53,7 @@
         {%- endif -%}
       </div>
     </header>
+    {%- endif -%}
 
     {%- if section.settings.show_browse -%}
       {%- liquid
@@ -75,11 +94,32 @@
           show_colour_bar: section.settings.show_colour_bar,
           scheme: section.settings.color_scheme,
           show_per_page: section.settings.show_per_page,
-          per_page: per_page
+          per_page: per_page,
+          tray: cases
         %}
 
         <div class="cl-facets__results" data-cl-results>
-          {%- if collection.products.size > 0 -%}
+          {%- if collection.products.size > 0 and cases -%}
+            {%- comment -%} Display cases in a rhythm of two large, then three smaller, all centred. {%- endcomment -%}
+            <ul class="cl-grid pb-cases" role="list">
+              {%- for product in collection.products -%}
+                {%- liquid
+                  assign eager = false
+                  if forloop.index <= 2
+                    assign eager = true
+                  endif
+                  assign beat = forloop.index0 | modulo: 5
+                  assign case_size = 'small'
+                  assign case_sizes = '(min-width: 990px) 28vw, (min-width: 750px) 30vw, 90vw'
+                  if beat < 2
+                    assign case_size = 'large'
+                    assign case_sizes = '(min-width: 990px) 40vw, (min-width: 750px) 45vw, 90vw'
+                  endif
+                -%}
+                <li class="pb-cases__item pb-cases__item--p pb-cases__item--{{ case_size }}">{% render 'pb-case', product: product, eager: eager, size: case_size, sizes: case_sizes %}</li>
+              {%- endfor -%}
+            </ul>
+          {%- elsif collection.products.size > 0 -%}
             <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m{{ section.settings.columns_mobile }}" role="list">
               {%- for product in collection.products -%}
                 {%- liquid
@@ -118,9 +158,10 @@
       "label": "t:labels.banner_style",
       "options": [
         { "value": "plaque", "label": "t:options.banner_plaque" },
-        { "value": "vitrine", "label": "t:options.banner_vitrine" }
+        { "value": "vitrine", "label": "t:options.banner_vitrine" },
+        { "value": "cameo", "label": "t:options.banner_cameo" }
       ],
-      "default": "vitrine",
+      "default": "cameo",
       "info": "t:info.banner_style"
     },
     { "type": "checkbox", "id": "show_description", "label": "t:labels.show_description", "default": true },
@@ -139,6 +180,17 @@
       "default": "load_more"
     },
     { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
+    {
+      "type": "select",
+      "id": "grid_style",
+      "label": "t:labels.grid_style",
+      "options": [
+        { "value": "cases", "label": "t:options.grid_cases" },
+        { "value": "grid", "label": "t:options.grid_plain" }
+      ],
+      "default": "cases",
+      "info": "t:info.grid_style"
+    },
     { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
     {
       "type": "select",

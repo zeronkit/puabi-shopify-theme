@@ -18,7 +18,7 @@
 -%}
 <section class="cl-section cl-search-page color-{{ section.settings.color_scheme }}">
   <div class="cl-wrap">
-    <header class="cl-search-hero">
+    <header class="cl-search-hero pb-splinth">
       <p class="cl-eyebrow">{{ 'search.title' | t }}</p>
       <h1 class="cl-h2">
         {%- if search.performed -%}
@@ -32,7 +32,7 @@
     </header>
 
     {%- if search.performed -%}
-      <nav class="cl-tabs" aria-label="{{ 'search.tabs_label' | t }}">
+      <nav class="cl-tabs pb-stabs" aria-label="{{ 'search.tabs_label' | t }}">
         <a href="{{ base_url }}"{% if current_type == 'all' %} aria-current="page"{% endif %}>
           {{ 'search.tab_all' | t }}{% if current_type == 'all' %} <span class="cl-count">{{ search.results_count }}</span>{% endif %}
         </a>
@@ -75,36 +75,53 @@
             search_type: current_type,
             scheme: section.settings.color_scheme,
             show_per_page: section.settings.show_per_page,
-            per_page: per_page
+            per_page: per_page,
+            tray: true
           %}
           <div class="cl-facets__results" data-cl-results>
             {%- if search.results_count > 0 -%}
-              <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m2" role="list">
+              {%- comment -%}
+                Pieces stand in display cases (two large, then three), as on the collection page.
+                Stories and pages follow as a centred list across the full width.
+              {%- endcomment -%}
+              <ul class="cl-grid pb-cases" role="list">
+                {%- assign piece = 0 -%}
                 {%- for item in search.results -%}
-                  <li>
-                    {%- case item.object_type -%}
-                      {%- when 'product' -%}
-                        {% render 'product-card', product: item %}
-                      {%- when 'article' -%}
-                        {% render 'article-card', article: item %}
-                      {%- when 'page' -%}
-                        <article class="cl-text-card">
-                          <p class="cl-eyebrow">{{ 'search.page' | t }}</p>
-                          <h3 class="cl-h4"><a class="cl-card__link" href="{{ item.url }}">{{ item.title | escape }}</a></h3>
-                          <p class="cl-small cl-muted">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                  {%- case item.object_type -%}
+                    {%- when 'product' -%}
+                      {%- liquid
+                        assign beat = piece | modulo: 5
+                        assign piece = piece | plus: 1
+                        assign case_size = 'small'
+                        assign case_sizes = '(min-width: 990px) 28vw, (min-width: 750px) 30vw, 90vw'
+                        if beat < 2
+                          assign case_size = 'large'
+                          assign case_sizes = '(min-width: 990px) 40vw, (min-width: 750px) 45vw, 90vw'
+                        endif
+                      -%}
+                      <li class="pb-cases__item pb-cases__item--p">{% render 'pb-case', product: item, size: case_size, sizes: case_sizes %}</li>
+                    {%- else -%}
+                      <li class="pb-cases__item pb-cases__item--text">
+                        <article class="pb-sline">
+                          <p class="cl-eyebrow">{% if item.object_type == 'article' %}{{ 'search.tab_articles' | t }}{% else %}{{ 'search.page' | t }}{% endif %}</p>
+                          <h3 class="pb-sline__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+                          {%- if item.object_type == 'article' -%}
+                            <p class="cl-small cl-muted">{{ item.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+                          {%- else -%}
+                            <p class="cl-small cl-muted">{{ item.content | strip_html | truncatewords: 24 }}</p>
+                          {%- endif -%}
                         </article>
-                    {%- endcase -%}
-                  </li>
+                      </li>
+                  {%- endcase -%}
                 {%- endfor -%}
               </ul>
             {%- else -%}
-              <div class="cl-no-results">
-                <span class="cl-lozenge" aria-hidden="true"></span>
-                <div>
-                  <p class="cl-h3">{{ 'search.no_results_title' | t: terms: search.terms }}</p>
-                  <p class="cl-no-results__hint">{{ 'search.no_results_hint' | t }}</p>
-                </div>
-                {% render 'search-discovery', id: 'NoResults', show_products: false, heading_tag: 'h2' %}
+              {%- comment -%} Empty search: one empty case with the search on its label, popular words, then three pieces. {%- endcomment -%}
+              <div class="pb-snone">
+                <div class="pb-snone__case" aria-hidden="true"><span class="pb-snone__glass"></span></div>
+                <p class="pb-snone__label cl-h3">{{ 'pb.search.empty_case' | t: terms: search.terms }}</p>
+                <p class="pb-snone__hint">{{ 'search.no_results_hint' | t }}</p>
+                <div class="pb-words">{% render 'search-discovery', id: 'NoResults', show_products: false, heading_tag: 'h2' %}</div>
                 {%- liquid
                   assign suggested = section.settings.suggested_collection
                   if suggested == blank
@@ -114,14 +131,12 @@
                   endif
                 -%}
                 {%- if suggested_products.size > 0 -%}
-                  <div class="cl-search-block">
-                    <h2 class="cl-field__label">{{ 'search.you_may_like' | t }}</h2>
-                    <ul class="cl-grid cl-grid--4 cl-grid--m2" role="list">
-                      {%- for product in suggested_products limit: 4 -%}
-                        <li>{% render 'product-card', product: product %}</li>
-                      {%- endfor -%}
-                    </ul>
-                  </div>
+                  <h2 class="pb-snone__more">{{ 'pb.search.same_case' | t }}</h2>
+                  <ul class="pb-shelf" role="list">
+                    {%- for product in suggested_products limit: 3 -%}
+                      <li>{% render 'pb-case', product: product, size: 'small', sizes: '(min-width: 750px) 28vw, 90vw' %}</li>
+                    {%- endfor -%}
+                  </ul>
                 {%- endif -%}
               </div>
             {%- endif -%}
@@ -131,7 +146,7 @@
         </cl-facets>
       {%- endpaginate -%}
     {%- else -%}
-      {% render 'search-discovery', id: 'SearchStart', show_products: true, heading_tag: 'h2' %}
+      <div class="pb-words">{% render 'search-discovery', id: 'SearchStart', show_products: true, heading_tag: 'h2' %}</div>
     {%- endif -%}
   </div>
 </section>
@@ -152,7 +167,7 @@
         { "value": "load_more", "label": "t:options.pagination_load_more" },
         { "value": "infinite", "label": "t:options.pagination_infinite" }
       ],
-      "default": "load_more"
+      "default": "numbered"
     },
     { "type": "checkbox", "id": "show_per_page", "label": "t:labels.show_per_page", "default": true, "info": "t:info.show_per_page" },
     { "type": "range", "id": "columns", "label": "t:labels.columns_desktop", "min": 2, "max": 5, "step": 1, "default": 4 },

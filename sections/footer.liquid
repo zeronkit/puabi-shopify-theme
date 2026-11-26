@@ -141,23 +141,25 @@
 
 {%- if layout == 'treasury' -%}
   {%- comment -%}
-    Treasury: a bead string on top, then the crest (name, story, social), the menus as a numbered
-    inventory and the letter panel, then languages and payments, then the legal line.
+    Treasury, letter first: the Puabi letter in a large framed case on the start half, the menus as two narrow
+    columns on the end half, then the name centred on a bead rule with languages, payments and policies under it.
   {%- endcomment -%}
-  <footer class="cl-footer pb-foot color-{{ section.settings.color_scheme }}">
+  <footer class="cl-footer pb-foot pb-foot--letter color-{{ section.settings.color_scheme }}">
     <div class="pb-beads" aria-hidden="true"></div>
     <div class="cl-wrap">
       <div class="pb-foot__top">
-        <div class="pb-foot__crest">
-          {{ brand }}
-          {%- if section.settings.show_social -%}{% render 'social-icons' %}{%- endif -%}
-          {%- if section.settings.show_follow_on_shop and shop.features.follow_on_shop? -%}
-            <div class="cl-footer__follow">{{ shop | login_button: action: 'follow' }}</div>
-          {%- endif -%}
-        </div>
-        {%- if menus_html != blank -%}<div class="pb-foot__index">{{ menus_html }}</div>{%- endif -%}
         {%- if letters_html != blank -%}<div class="pb-foot__letter">{{ letters_html }}</div>{%- endif -%}
+        {%- if menus_html != blank -%}<div class="pb-foot__index">{{ menus_html }}</div>{%- endif -%}
       </div>
+      <div class="pb-foot__mark">
+        <span class="pb-beads" aria-hidden="true"></span>
+        {%- if section.settings.show_brand -%}<p class="cl-header__wordmark pb-foot__name">{{ shop.name | escape }}</p>{%- endif -%}
+        <span class="pb-beads" aria-hidden="true"></span>
+      </div>
+      {%- if section.settings.show_social -%}<div class="pb-foot__social">{% render 'social-icons' %}</div>{%- endif -%}
+      {%- if section.settings.show_follow_on_shop and shop.features.follow_on_shop? -%}
+        <div class="cl-footer__follow pb-foot__social">{{ shop | login_button: action: 'follow' }}</div>
+      {%- endif -%}
       <div class="pb-foot__row">
         {% render 'localization', id: 'FooterLocalization', show_country: section.settings.show_country, show_language: section.settings.show_language %}
         {{ payments }}

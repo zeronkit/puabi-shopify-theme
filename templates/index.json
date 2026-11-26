@@ -55,7 +55,7 @@
       "settings": {
         "limit": 8,
         "columns": 4,
-        "layout": "rail",
+        "layout": "shelf",
         "show_arrows": true,
         "show_view_all": true,
         "head_style": "center",

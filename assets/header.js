@@ -14,6 +14,11 @@ class ClHeader extends HTMLElement {
     this.section.classList.add(`cl-sticky-${this.mode}`);
     const setHeight = () => {
       document.documentElement.style.setProperty('--cl-header-height', `${this.offsetHeight}px`);
+      // Treasury header on phones and tablets: the name row scrolls away, the tool row stays.
+      const rule = this.querySelector('.pb-head__rule');
+      this.lift = rule && rule.offsetParent ? Math.round(rule.getBoundingClientRect().bottom - this.getBoundingClientRect().top) : 0;
+      this.section.style.setProperty('--pb-lift', `${this.lift}px`);
+      this.section.classList.toggle('pb-lifted', this.lift > 0);
     };
     setHeight();
     new ResizeObserver(setHeight).observe(this);
@@ -27,11 +32,13 @@ class ClHeader extends HTMLElement {
     // Compact header once the page has moved; the gap between the two limits stops it flickering at the edge.
     if (y > 160) this.classList.add('is-compact');
     else if (y < 24) this.classList.remove('is-compact');
-    if (this.mode === 'up') {
+    if (this.mode === 'up' && !this.lift) {
       const goingDown = y > this.lastY && y > this.offsetHeight * 2;
       // Keep the header visible while a menu or search dialog is open.
       const dialogOpen = Boolean(document.querySelector('dialog[open]'));
       this.section.classList.toggle('is-hidden', goingDown && !dialogOpen && !this.contains(document.activeElement));
+    } else if (this.lift) {
+      this.section.classList.remove('is-hidden');
     }
     this.lastY = y;
   }

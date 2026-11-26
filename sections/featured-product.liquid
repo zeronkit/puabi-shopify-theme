@@ -16,44 +16,45 @@
     endfor
   endif
   assign variant = product.selected_or_first_available_variant
-  assign models = product.media | where: 'media_type', 'model'
 -%}
-<section class="cl-section cl-featured-product color-{{ section.settings.color_scheme }}">
+{%- comment -%}
+  Piece of the season: a short full-width band with a close crop of the piece, and a centred plaque that
+  overlaps the band's lower edge with the name, price, choice, quantity and Add to cart.
+{%- endcomment -%}
+<section class="cl-section cl-featured-product pb-focus color-{{ section.settings.color_scheme }}">
   {%- if product != blank -%}
-    <cl-product class="cl-wrap cl-product__grid cl-product__grid--feature" data-section-id="{{ section.id }}" data-url="{{ product.url }}">
-      <div class="cl-gallery" data-cl-gallery>
-        <ol class="cl-gallery__sheet cl-gallery__sheet--rail" role="list" aria-label="{{ 'products.media.gallery' | t }}">
-          {%- for media in product.media limit: section.settings.media_limit -%}
-            <li class="cl-gallery__frame" data-media-id="{{ media.id }}">
-              <div class="cl-gallery__media cl-gallery__media--{{ media.media_type }}">
-                {% render 'media', media: media, title: product.title, sizes: '(min-width: 990px) 50vw, 100vw' %}
-              </div>
-            </li>
-          {%- endfor -%}
-        </ol>
-        {%- if models.size > 0 -%}
-          <script type="application/json" data-cl-models>{{ models | json }}</script>
+    {%- assign band_image = section.settings.band_image | default: product.featured_media.preview_image -%}
+    <cl-product class="pb-focus__inner" data-section-id="{{ section.id }}" data-url="{{ product.url }}">
+      <div class="pb-focus__band">
+        {%- if band_image -%}
+          {% render 'image', image: band_image, sizes: '100vw', max: 2400, alt: '' %}
+        {%- else -%}
+          {{ 'product-3' | placeholder_svg_tag: 'cl-placeholder' }}
         {%- endif -%}
       </div>
-      <div class="cl-product__info">
-        {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
-        <h2 class="cl-h2">{{ product.title | escape }}</h2>
-        <div data-cl-swap="price-featured">{% render 'price', product: product, variant: variant, class: 'cl-price--large' %}</div>
-        <div data-cl-swap="picker-featured" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}">
-          {% render 'variant-picker', product: product, section_id: section.id, style: 'chips' %}
+      <div class="cl-wrap">
+        <div class="cl-product__info pb-focus__plaque">
+          {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="cl-h2">{{ product.title | escape }}</h2>
+          <div data-cl-swap="price-featured">{% render 'price', product: product, variant: variant, class: 'cl-price--large' %}</div>
+          <div data-cl-swap="picker-featured" data-variant-id="{{ variant.id }}" data-variant-media="{{ variant.featured_media.id }}">
+            {% render 'variant-picker', product: product, section_id: section.id, style: 'chips' %}
+          </div>
+          <div data-cl-swap="buy-featured">
+            {% render 'buy-form', product: product, variant: variant, section_id: section.id, show_checkout: section.settings.show_dynamic_checkout, show_pickup: false, show_quantity: true, hide_stock: true %}
+          </div>
+          <a class="cl-button cl-button--text" href="{{ product.url }}">{{ 'products.view_details' | t }} {% render 'icon', name: 'arrow' %}</a>
         </div>
-        <div data-cl-swap="buy-featured">
-          {% render 'buy-form', product: product, variant: variant, section_id: section.id, show_checkout: section.settings.show_dynamic_checkout, show_pickup: false, show_quantity: true, hide_stock: true %}
-        </div>
-        <a class="cl-button cl-button--text" href="{{ product.url }}">{{ 'products.view_details' | t }} {% render 'icon', name: 'arrow' %}</a>
       </div>
     </cl-product>
   {%- else -%}
-    <div class="cl-wrap cl-product__grid cl-product__grid--feature">
-      <div class="cl-gallery">{{ 'product-3' | placeholder_svg_tag: 'cl-placeholder' }}</div>
-      <div class="cl-product__info">
-        <h2 class="cl-h2">{{ 'products.placeholder_title' | t }}</h2>
-        <p class="cl-muted">{{ 'products.placeholder_help' | t }}</p>
+    <div class="pb-focus__inner">
+      <div class="pb-focus__band">{{ 'product-3' | placeholder_svg_tag: 'cl-placeholder' }}</div>
+      <div class="cl-wrap">
+        <div class="cl-product__info pb-focus__plaque">
+          <h2 class="cl-h2">{{ 'products.placeholder_title' | t }}</h2>
+          <p class="cl-muted">{{ 'products.placeholder_help' | t }}</p>
+        </div>
       </div>
     </div>
   {%- endif -%}
@@ -66,6 +67,7 @@
   "settings": [
     { "type": "product", "id": "product", "label": "t:labels.product" },
     { "type": "text", "id": "eyebrow", "label": "t:labels.eyebrow" },
+    { "type": "image_picker", "id": "band_image", "label": "t:labels.band_image", "info": "t:info.band_image" },
     { "type": "range", "id": "media_limit", "label": "t:labels.media_to_show", "min": 1, "max": 10, "step": 1, "default": 4, "info": "t:info.featured_media" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "t:labels.show_dynamic_checkout", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-3" }

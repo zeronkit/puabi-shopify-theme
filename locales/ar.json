@@ -539,6 +539,30 @@
       "gemstones": "أحجار كريمة",
       "bridal": "الأعراس",
       "gifts": "هدايا"
+    },
+    "case": {
+      "choose": "اختر الخيارات"
+    },
+    "tray": {
+      "label": "تصفية سريعة",
+      "all_filters": "كل عوامل التصفية",
+      "under": "أقل من {{ amount }}",
+      "between": "من {{ low }} إلى {{ high }}",
+      "above": "{{ amount }} وأكثر"
+    },
+    "search": {
+      "empty_case": "لا شيء في هذه الخزانة لعبارة «{{ terms }}»",
+      "same_case": "من الخزانة نفسها"
+    },
+    "product": {
+      "label_care": "الشهادة والعناية",
+      "label_details": "تفاصيل القطعة"
+    },
+    "cart": {
+      "box_title": "قطعك"
+    },
+    "hall": {
+      "enter": "ادخل إلى المجموعة"
     }
   }
 }

@@ -1,0 +1,25 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A round cameo link: the collection picture in a double gold ring, the name and the count under it.
+  Used in the treasury cabinet menu.
+  Params: url, title, collection, count, current
+{%- endcomment -%}
+{%- liquid
+  assign image = collection.featured_image
+  if image == blank
+    assign image = collection.products.first.featured_media.preview_image
+  endif
+-%}
+<a class="pb-cameo-link" href="{{ url }}"{% if current %} aria-current="page"{% endif %}>
+  <span class="pb-cameo">
+    {%- if image -%}
+      {% render 'image', image: image, sizes: '(min-width: 750px) 140px, 38vw', max: 400, alt: '' %}
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'cl-placeholder' }}
+    {%- endif -%}
+  </span>
+  <span class="pb-cameo-link__name">{{ title | escape }}</span>
+  {%- if count -%}
+    <span class="pb-cameo-link__count">{{ 'collections.product_count' | t: count: count }}</span>
+  {%- endif -%}
+</a>

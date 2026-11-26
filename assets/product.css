@@ -331,3 +331,21 @@ html[data-motion="off"] .cl-gallery__zoom img { transition: none; }
 @media (max-width: 749px) {
   .cl-pdp .cl-buy__add, .cl-pdp .cl-buy__checkout .shopify-payment-button__button { padding-inline: 0.9rem; letter-spacing: 0.14em; }
 }
+
+/* ---------- The vitrine: the piece centred on a plinth, the buying case under it, two museum labels below ---------- */
+.cl-pdp__grid--media-centre, .cl-pdp__grid--media-centre.cl-pdp__grid--wide { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(2rem, 4vw, 3rem); }
+.cl-pdp__grid--media-centre > .cl-pdp__media { inline-size: min(100%, 40rem); position: static; }
+.cl-pdp__grid--media-centre .cl-gallery__stage { padding: clamp(0.75rem, 2.5vw, 1.75rem) clamp(0.75rem, 2.5vw, 1.75rem) 0; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); border-block-end: 4px double var(--pb-gold-deep); }
+.cl-pdp__grid--media-centre .cl-gallery__stage::after { content: ""; position: absolute; inset-block-start: calc(100% + 4px); inset-inline: 16%; block-size: 0.7rem; background: color-mix(in srgb, var(--cl-text) 10%, var(--cl-bg)); }
+.cl-pdp__grid--media-centre .cl-gallery { gap: 1.75rem; }
+.cl-pdp__grid--media-centre .cl-gallery__thumbs { justify-content: safe center; padding: 3px; }
+.cl-pdp__grid--media-centre > .cl-pdp__info { inline-size: min(100%, 32.5rem); position: relative; inset-block-start: auto; }
+.pb-labels { display: grid; gap: 1.5rem; inline-size: min(100%, 62rem); align-items: start; }
+@media (min-width: 750px) { .pb-labels:has(> .pb-label + .pb-label) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pb-label { display: grid; gap: 1.1rem; align-content: start; padding: clamp(1.25rem, 3vw, 2rem); background: color-mix(in srgb, #FFFFFF 55%, var(--cl-bg)); border: 1px solid var(--pb-gold-deep); box-shadow: inset 0 0 0 4px color-mix(in srgb, #FFFFFF 55%, var(--cl-bg)), inset 0 0 0 5px color-mix(in srgb, var(--cl-accent) 45%, transparent); }
+.pb-label__title { display: flex; align-items: center; gap: 0.75rem; padding-block-end: 0.85rem; border-block-end: 1px solid var(--cl-accent); font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: clamp(1.15rem, 2vw, 1.35rem); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
+.pb-label__title::before { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; background: var(--cl-accent); transform: rotate(45deg); }
+.pb-label .cl-assure, .pb-label .cl-fold, .pb-label .cl-pdp__description { margin: 0; }
+.pb-label .cl-fold:last-child { border-block-end: 0; }
+.pb-after { inline-size: min(100%, 62rem); }
+.cl-pdp .pb-label--start .cl-assure__title { display: none; }

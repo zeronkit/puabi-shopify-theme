@@ -1,20 +1,25 @@
 {%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {{ 'pages.css' | asset_url | stylesheet_tag }}
-<article class="cl-section cl-pad cl-article{% if section.settings.drop_cap %} cl-article--dropcap{% endif %} color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+{%- comment -%}
+  The article opens with its picture edge to edge (about 21:9), a centred plaque with the date, the topic and the
+  title overlapping the picture's lower edge, then the text in a centred column with a drop cap.
+{%- endcomment -%}
+<article class="cl-section cl-pad cl-article pb-art{% if article.image %} pb-art--band{% endif %}{% if section.settings.drop_cap %} cl-article--dropcap{% endif %} color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
+  {%- if article.image -%}
+    <div class="pb-art__band">
+      {% render 'image', image: article.image, sizes: '100vw', max: 2400, eager: true, alt_fallback: article.title %}
+    </div>
+  {%- endif -%}
   <div class="cl-wrap cl-wrap--narrow">
-    <header class="cl-centre-head">
+    <header class="cl-centre-head pb-art__plaque">
       <p class="cl-eyebrow">
         {{ article.published_at | time_tag: format: 'date' }}
+        {%- if article.tags.size > 0 %} &middot; {% render 'term-label', term: article.tags.first %}{% endif -%}
         {%- if section.settings.show_author %} &middot; {{ article.author | escape }}{% endif -%}
       </p>
       <h1 class="cl-h1">{{ article.title | escape }}</h1>
       <div class="cl-rule" aria-hidden="true"><span class="cl-lozenge"></span></div>
     </header>
-    {%- if article.image -%}
-      <div class="cl-article__image cl-bezel">
-        {% render 'image', image: article.image, sizes: '(min-width: 990px) 860px, 100vw', eager: true, alt_fallback: article.title %}
-      </div>
-    {%- endif -%}
     <div class="cl-rte cl-article__content">{{ article.content }}</div>
 
     <footer class="cl-article__foot">

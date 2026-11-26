@@ -326,7 +326,10 @@
     "drop_cap": "Large first letter",
     "free_shipping_threshold": "Free delivery from (store currency)",
     "sticky_media": "Keep the gallery in view while scrolling",
-    "store_email": "Store contact email"
+    "store_email": "Store contact email",
+    "grid_style": "Product arrangement",
+    "image_centre": "Centre picture",
+    "band_image": "Band picture"
   },
   "info": {
     "announcement": "Keep it short: two or three messages work best.",
@@ -391,7 +394,7 @@
     "ring_sizes": "Add Ring size blocks to use your own chart. Without blocks a standard chart from US 4 to US 11 is shown.",
     "shelf_collection": "Leave empty to show your newest products.",
     "stamp": "A short code such as 750 or 925.",
-    "vitrine_images": "Empty images use photos of your newest products.",
+    "vitrine_images": "The tall centre case and the two side cases. Empty pickers use photos of the newest pieces.",
     "thumbnails": "Used by the stage layout when the product has more than one image.",
     "info_frame": "Draws a thin double frame around the product details.",
     "tile_options": "Options with these names show a round image of each value: the variant image, the Shopify swatch, or a drawn metal or stone finish.",
@@ -408,7 +411,9 @@
     "free_shipping_threshold": "Set this to the free delivery minimum in Settings > Shipping and delivery. The cart shows how much is left. 0 hides the bar.",
     "sticky_media": "On large screens the photos stay beside the details as they scroll.",
     "store_email": "Shown on the contact page. Leave empty to show no email line, only the contact form.",
-    "info_email": "Leave empty to use the store contact email from Theme settings > Brand assets."
+    "info_email": "Leave empty to use the store contact email from Theme settings > Brand assets.",
+    "grid_style": "Display cases use their own sizes; the column settings apply to the grid of cards.",
+    "band_image": "A wide close crop works best. Empty uses the product photo."
   },
   "options": {
     "body": "Body",
@@ -556,6 +561,11 @@
     "banner_plaque": "Plaque, text only",
     "banner_vitrine": "Vitrine, image with framed label",
     "footer_treasury": "Treasury: bead string, numbered menus and letter panel",
-    "header_treasury": "Treasury: logo plaque, search field, menu row and bead string"
+    "header_treasury": "Treasury: logo plaque, search field, menu row and bead string",
+    "banner_cameo": "Cameo, centred with a round picture",
+    "grid_cases": "Display cases, two large then three",
+    "grid_plain": "Grid of cards",
+    "media_centre": "Centred vitrine, details under the picture",
+    "contact_case": "One wide case, facts above the form"
   }
 }

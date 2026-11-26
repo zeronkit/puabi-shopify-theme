@@ -223,3 +223,64 @@ html[data-motion="off"] .cl-metal:hover .cl-metal__disc, html[data-motion="off"]
 }
 .cl-newsletter-section--framed .cl-newsletter-section__inner > * { position: relative; }
 @media (min-width: 750px) { .cl-newsletter-section--framed .cl-wrap--narrow { max-inline-size: 46rem; } }
+
+/* ---------- The centred vitrine hero: a tall arched case between two lower cases on one gilt shelf ---------- */
+.pb-hall { display: grid; justify-items: center; gap: clamp(1.5rem, 3.5vw, 2.75rem); text-align: center; }
+.pb-hall__head { display: grid; justify-items: center; gap: 0.5rem; }
+.pb-hall__head .cl-eyebrow { color: var(--pb-gold-deep); }
+.pb-hall__title { max-inline-size: 18ch; font-size: calc(clamp(2.2rem, 5.2vw, 4.4rem) * var(--cl-heading-scale)); line-height: 1.04; }
+.pb-hall__cases { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "start centre end"; align-items: end; gap: clamp(0.9rem, 3vw, 2.5rem); inline-size: min(100%, 64rem); padding-inline: clamp(0.5rem, 3vw, 2.5rem); border-block-end: 4px double var(--pb-gold-deep); margin-block-end: 0.7rem; }
+.pb-hall__cases::after { content: ""; position: absolute; inset-block-start: calc(100% + 4px); inset-inline: 8%; block-size: 0.7rem; background: color-mix(in srgb, var(--cl-text) 10%, var(--cl-bg)); }
+.pb-hall__case { aspect-ratio: 3 / 4; }
+.pb-hall__case--start { grid-area: start; }
+.pb-hall__case--end { grid-area: end; }
+.pb-hall__case--centre { grid-area: centre; aspect-ratio: 3 / 4.3; clip-path: none; border-radius: 999px 999px 0 0; }
+.cl-vitrine--arch .pb-hall__case--centre { clip-path: none; }
+.pb-hall__case--centre::after { inset: 0.8rem; border-radius: 999px 999px 0 0; }
+.pb-hall__copy { display: grid; justify-items: center; gap: 1.1rem; max-inline-size: 36rem; }
+.pb-hall__text { color: var(--cl-text); }
+.pb-hall__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.5rem; }
+.cl-vitrine__shelf { justify-items: center; text-align: center; }
+.cl-vitrine__shelf .cl-vitrine__pieces { inline-size: 100%; text-align: start; }
+@media (max-width: 749px) {
+  .pb-hall__cases { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "centre centre" "start end"; align-items: start; row-gap: 1rem; padding-inline: 0; }
+  .pb-hall__case--centre { aspect-ratio: 4 / 5; }
+}
+
+/* ---------- New in the treasury: a still shelf of three large cases ---------- */
+.pb-fshelf__head { display: grid; justify-items: center; gap: 0.5rem; text-align: center; margin-block-end: clamp(1.75rem, 4vw, 2.75rem); }
+.pb-fshelf__head .cl-eyebrow { color: var(--pb-gold-deep); }
+.pb-fshelf__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); list-style: none; margin: 0; padding: 0; }
+.pb-fshelf__foot { display: flex; justify-content: center; margin-block-start: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 749px) { .pb-fshelf__row { grid-template-columns: minmax(0, 22rem); justify-content: center; gap: 2.5rem; } }
+
+/* ---------- Piece of the season: a short band with a plaque over its lower edge ---------- */
+.cl-section.pb-focus { padding-block-start: 0; }
+.pb-focus__band { aspect-ratio: 4 / 1; overflow: hidden; background: color-mix(in srgb, var(--cl-text) 6%, var(--cl-bg)); border-block-end: 4px double var(--pb-gold-deep); }
+.pb-focus__band img, .pb-focus__band svg { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 50%; }
+.pb-focus__plaque { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1rem; inline-size: min(100%, 34rem); margin: -5rem auto 0; padding: clamp(1.5rem, 3vw, 2.25rem); text-align: center; background: var(--cl-bg); border: 1px solid var(--pb-gold-deep); box-shadow: inset 0 0 0 5px var(--cl-bg), inset 0 0 0 6px color-mix(in srgb, var(--cl-accent) 55%, transparent); }
+.pb-focus__plaque .cl-eyebrow { color: var(--pb-gold-deep); }
+.pb-focus__plaque .cl-price { justify-content: center; }
+.pb-focus__plaque > div { inline-size: 100%; }
+.pb-focus__plaque .cl-options, .pb-focus__plaque .cl-options .cl-field__label { justify-content: center; text-align: center; margin-inline: auto; }
+.pb-focus__plaque .cl-options__list { justify-content: center; }
+@media (max-width: 749px) {
+  .pb-focus__band { aspect-ratio: 16 / 9; }
+  .pb-focus__plaque { margin-block-start: -2rem; }
+}
+
+/* ---------- Hallmarks as an assay certificate ---------- */
+.pb-cert { --cl-bg: #F6F2E9; --cl-text: #17223F; --cl-muted: #4A5168; --cl-accent: #7A5812; color: #17223F; position: relative; inline-size: min(100%, 40rem); margin-inline: auto; padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.75rem) 3.75rem; background: #F6F2E9; border: 3px double var(--pb-gold-deep); outline: 1px solid color-mix(in srgb, var(--cl-accent) 55%, transparent); outline-offset: -10px; }
+.pb-cert .cl-home-head { margin-block-end: 1.5rem; }
+.pb-cert .cl-hallmarks__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.pb-cert .cl-hallmark { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 1.25rem; padding: 1rem 0; text-align: start; border-block-start: 1px solid color-mix(in srgb, var(--cl-accent) 45%, transparent); }
+.pb-cert .cl-hallmark:last-child { border-block-end: 1px solid color-mix(in srgb, var(--cl-accent) 45%, transparent); }
+.pb-cert__line { display: grid; gap: 0.2rem; }
+.pb-cert .cl-hallmark__text { max-inline-size: none; color: var(--cl-text); }
+.pb-cert__seal { position: absolute; z-index: 1; inset-block-end: -1.1rem; inset-inline-start: 50%; translate: -50% 0; inline-size: 3.25rem; block-size: 3.25rem; border-radius: 50%; background: var(--pb-gold); box-shadow: 0 0 0 3px var(--cl-bg), 0 0 0 4px var(--pb-gold-deep), inset 0 0 0 5px color-mix(in srgb, var(--pb-gold-deep) 55%, var(--pb-gold)); }
+[dir="rtl"] .pb-cert__seal { translate: 50% 0; }
+.pb-cert__seal::before, .pb-cert__seal::after { content: ""; position: absolute; z-index: -1; inset-block-start: 2.5rem; inline-size: 0.95rem; block-size: 1.6rem; background: var(--pb-lapis); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+.pb-cert__seal::before { inset-inline-start: 0.45rem; rotate: 18deg; }
+.pb-cert__seal::after { inset-inline-end: 0.45rem; rotate: -18deg; }
+.cl-hallmarks { padding-block-end: calc(var(--pb, 64px) + 1.5rem); }
+.pb-cert .cl-hallmark__stamp { margin: 0; }

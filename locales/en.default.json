@@ -511,6 +511,30 @@
       "gemstones": "Gemstones",
       "bridal": "Bridal",
       "gifts": "Gifts"
+    },
+    "case": {
+      "choose": "Choose options"
+    },
+    "tray": {
+      "label": "Quick filters",
+      "all_filters": "All filters",
+      "under": "Under {{ amount }}",
+      "between": "{{ low }} to {{ high }}",
+      "above": "{{ amount }} and above"
+    },
+    "search": {
+      "empty_case": "Nothing in this case for “{{ terms }}”",
+      "same_case": "From the same case"
+    },
+    "product": {
+      "label_care": "Certificate and care",
+      "label_details": "Piece details"
+    },
+    "cart": {
+      "box_title": "Your pieces"
+    },
+    "hall": {
+      "enter": "Enter the collection"
     }
   }
 }

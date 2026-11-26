@@ -1,0 +1,42 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A row of the treasury hall (collections list): an oval cameo of the collection on one side, and on the other
+  its name, count, a short description, three small pieces with prices and the way in. Rows alternate sides in CSS.
+  Params: collection, eager
+{%- endcomment -%}
+{%- liquid
+  assign hall_image = collection.featured_image
+  if hall_image == blank
+    assign hall_image = collection.products.first.featured_media.preview_image
+  endif
+-%}
+<article class="pb-hrow" aria-labelledby="Hall-{{ collection.id }}">
+  <a class="pb-hrow__cameo" href="{{ collection.url }}" tabindex="-1" aria-hidden="true">
+    {%- if hall_image -%}
+      {% render 'image', image: hall_image, sizes: '(min-width: 750px) 38vw, 80vw', eager: eager, max: 1200, alt: '' %}
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'cl-placeholder' }}
+    {%- endif -%}
+  </a>
+  <div class="pb-hrow__label">
+    <h2 class="pb-hrow__name" id="Hall-{{ collection.id }}"><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h2>
+    <p class="pb-hrow__count">{{ 'collections.product_count' | t: count: collection.all_products_count }}</p>
+    {%- if collection.description != blank -%}
+      <p class="pb-hrow__text">{{ collection.description | strip_html | truncatewords: 26 }}</p>
+    {%- endif -%}
+    <ul class="pb-hrow__pieces pb-scroll" role="list">
+      {%- for piece in collection.products limit: 3 -%}
+        <li>
+          <a class="pb-hrow__piece" href="{{ piece.url }}">
+            <span class="pb-cameo pb-hrow__thumb">
+              {%- if piece.featured_media -%}{% render 'image', image: piece.featured_media.preview_image, sizes: '96px', max: 240, alt: '' %}{%- endif -%}
+            </span>
+            <span class="pb-hrow__piece-name">{{ piece.title | escape }}</span>
+            {% render 'price', product: piece %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <a class="pb-hrow__enter" href="{{ collection.url }}">{{ 'pb.hall.enter' | t }}<span class="cl-visually-hidden">: {{ collection.title | escape }}</span></a>
+  </div>
+</article>

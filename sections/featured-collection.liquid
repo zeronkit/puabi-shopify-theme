@@ -22,6 +22,33 @@
 {{ 'home.css' | asset_url | stylesheet_tag }}
 {%- assign is_rail = false -%}
 {%- if section.settings.layout == 'rail' -%}{%- assign is_rail = true -%}{%- endif -%}
+{%- if section.settings.layout == 'shelf' -%}
+  {%- comment -%} The shelf: three large cases standing on one gilt shelf, View all centred under it. No arrows, nothing moves. {%- endcomment -%}
+  <section class="cl-section cl-fc pb-fshelf color-{{ section.settings.color_scheme }}">
+    <div class="cl-wrap">
+      <div class="pb-fshelf__head">
+        {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="cl-h2">{{ t_heading | escape }}</h2>
+      </div>
+      <ul class="pb-fshelf__row" role="list">
+        {%- assign shown = 0 -%}
+        {%- for product in products limit: 8 -%}
+          {%- if product.gift_card? or shown >= 3 -%}{%- continue -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <li>{% render 'pb-case', product: product, size: 'large', sizes: '(min-width: 750px) 30vw, 90vw' %}</li>
+        {%- endfor -%}
+        {%- if shown == 0 -%}
+          {%- for i in (1..3) -%}<li>{% render 'pb-case', product: blank, size: 'large', placeholder_index: i %}</li>{%- endfor -%}
+        {%- endif -%}
+      </ul>
+      {%- if collection != blank and section.settings.show_view_all -%}
+        <div class="pb-fshelf__foot">
+          <a class="cl-button cl-button--ghost" href="{{ collection.url }}">{{ 'collections.view_all' | t }}<span class="cl-visually-hidden">: {{ collection.title | escape }}</span></a>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- else -%}
 <section class="cl-section cl-fc cl-fc--{{ section.settings.head_style }} color-{{ section.settings.color_scheme }}">
   <cl-slider class="cl-wrap cl-slider">
     <div class="cl-section__head">
@@ -56,6 +83,7 @@
     {%- endif -%}
   </cl-slider>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
@@ -72,10 +100,11 @@
       "id": "layout",
       "label": "t:labels.layout",
       "options": [
+        { "value": "shelf", "label": "t:options.grid_cases" },
         { "value": "grid", "label": "t:options.grid" },
         { "value": "rail", "label": "t:options.scroll_rail" }
       ],
-      "default": "grid"
+      "default": "shelf"
     },
     { "type": "checkbox", "id": "show_arrows", "label": "t:labels.show_arrows_rail", "default": true, "info": "t:info.show_arrows_rail" },
     { "type": "checkbox", "id": "show_view_all", "label": "t:labels.show_view_all", "default": true },

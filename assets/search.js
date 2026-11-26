@@ -45,7 +45,12 @@ class ClPredictiveSearch extends HTMLElement {
     }
     if (term !== this.input.value.trim()) return;
     const content = parseHTML(this.cache.get(term)).querySelector('[data-cl-predictive-content]');
-    this.results.replaceChildren(...(content ? [content] : []));
+    // No suggestions in this language (the store returns an empty section): keep the popular searches, Enter still searches.
+    if (!content) {
+      this.close();
+      return;
+    }
+    this.results.replaceChildren(content);
     this.results.hidden = false;
     this.input.setAttribute('aria-expanded', 'true');
     this.active = -1;

@@ -1,0 +1,40 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The two museum labels under the product vitrine, then any block placed after them.
+  Params: placed (blocks joined as @@pb@@destination@@to@@html), section_id
+{%- endcomment -%}
+{%- liquid
+  assign label_start = ''
+  assign label_end = ''
+  assign after_case = ''
+  assign parts = placed | split: '@@pb@@'
+  for part in parts
+    assign destination = part | split: '@@to@@' | first
+    assign html = part | remove_first: destination | remove_first: '@@to@@'
+    case destination
+      when 'start'
+        assign label_start = label_start | append: html
+      when 'end'
+        assign label_end = label_end | append: html
+      when 'after'
+        assign after_case = after_case | append: html
+    endcase
+  endfor
+-%}
+      {%- if label_start != blank or label_end != blank -%}
+        <div class="pb-labels">
+          {%- if label_start != blank -%}
+            <section class="pb-label pb-label--start" aria-labelledby="LabelCare-{{ section_id }}">
+              <h2 class="pb-label__title" id="LabelCare-{{ section_id }}">{{ 'pb.product.label_care' | t }}</h2>
+              {{ label_start }}
+            </section>
+          {%- endif -%}
+          {%- if label_end != blank -%}
+            <section class="pb-label pb-label--end" aria-labelledby="LabelDetails-{{ section_id }}">
+              <h2 class="pb-label__title" id="LabelDetails-{{ section_id }}">{{ 'pb.product.label_details' | t }}</h2>
+              {{ label_end }}
+            </section>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if after_case != blank -%}<div class="pb-after">{{ after_case }}</div>{%- endif -%}

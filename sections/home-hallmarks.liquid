@@ -10,8 +10,8 @@
   endif
 -%}
 {%- comment -%}
-  Hallmarks: store promises shown as assay stamps. Each block has a short stamp code
-  (for example 750 or 925) set in an oval cartouche, a title and one line of text.
+  Hallmarks as an assay certificate: one centred card with a double gold border. Each promise is a line with its
+  oval stamp code (for example 750 or 925) at the start, then the title and one line of text. A ribbon seal closes it.
 {%- endcomment -%}
 {{ 'home.css' | asset_url | stylesheet_tag }}
 <section
@@ -19,6 +19,7 @@
   style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
 >
   <div class="cl-wrap">
+    <div class="pb-cert">
     {%- if t_heading != blank -%}
       <div class="cl-home-head cl-home-head--center">
         {%- if t_eyebrow != blank -%}<p class="cl-eyebrow">{{ t_eyebrow | escape }}</p>{%- endif -%}
@@ -48,11 +49,15 @@
           {%- if block.settings.stamp != blank -%}
             <span class="cl-hallmark__stamp" aria-hidden="true">{{ block.settings.stamp | escape }}</span>
           {%- endif -%}
-          <h3 class="cl-hallmark__title">{{ bt_title | escape }}</h3>
-          {%- if bt_text != blank -%}<p class="cl-hallmark__text">{{ bt_text | escape }}</p>{%- endif -%}
+          <div class="pb-cert__line">
+            <h3 class="cl-hallmark__title">{{ bt_title | escape }}</h3>
+            {%- if bt_text != blank -%}<p class="cl-hallmark__text">{{ bt_text | escape }}</p>{%- endif -%}
+          </div>
         </li>
       {%- endfor -%}
     </ul>
+    <span class="pb-cert__seal" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
 

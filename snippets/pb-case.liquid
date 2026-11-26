@@ -1,0 +1,81 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  A display case: the piece on a plinth above a gilt shelf line, then its name, price and choices centred under it.
+  A piece with one option (size, length, metal) shows that option as choice chips and can go straight into the bag.
+  A piece with more options links to its page instead. Add to cart shows on hover and focus, and always on touch screens.
+  Params: product, sizes, eager, size ('large' or 'small'), heading_tag (default h3), placeholder_index
+{%- endcomment -%}
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h3'
+  assign sizes = sizes | default: '(min-width: 990px) 40vw, (min-width: 750px) 45vw, 90vw'
+  assign is_new = false
+  assign lower_tags = product.tags | join: ',' | downcase | split: ','
+  if lower_tags contains 'new'
+    assign is_new = true
+  elsif settings.new_badge_days > 0 and product.created_at
+    assign age_seconds = 'now' | date: '%s' | minus: 0
+    assign created_seconds = product.created_at | date: '%s' | minus: 0
+    assign age_days = age_seconds | minus: created_seconds | divided_by: 86400
+    if age_days <= settings.new_badge_days
+      assign is_new = true
+    endif
+  endif
+  assign chosen = product.selected_or_first_available_variant
+  assign case_id = 'Case-' | append: section.id | append: '-' | append: product.id
+  if placeholder_index
+    assign case_id = case_id | append: '-' | append: placeholder_index
+  endif
+-%}
+{%- if product != blank -%}
+  <article class="pb-case pb-case--{{ size | default: 'large' }}" aria-labelledby="{{ case_id }}-name">
+    <div class="pb-case__plinth">
+      <a class="pb-case__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if product.featured_media -%}
+          {% render 'image', image: product.featured_media.preview_image, sizes: sizes, eager: eager, max: 1200, alt: '' %}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'cl-placeholder' }}
+        {%- endif -%}
+      </a>
+      {%- if product.available == false -%}
+        <span class="cl-badge cl-badge--muted pb-case__badge">{{ 'products.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        <span class="cl-badge cl-badge--accent pb-case__badge">{{ 'products.sale_badge' | t }}</span>
+      {%- elsif is_new -%}
+        <span class="cl-badge pb-case__badge">{{ 'products.new' | t }}</span>
+      {%- endif -%}
+    </div>
+    <div class="pb-case__label">
+      <{{ heading_tag }} class="pb-case__name" id="{{ case_id }}-name"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ heading_tag }}>
+      {% render 'price', product: product, class: 'pb-case__price' %}
+      {%- if product.available -%}
+        {%- if product.options.size == 1 -%}
+          <cl-product-form class="pb-case__buy">
+            <form method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8" enctype="multipart/form-data" novalidate>
+              {%- if product.has_only_default_variant -%}
+                <input type="hidden" name="id" value="{{ chosen.id }}">
+              {%- else -%}
+                <fieldset class="pb-case__choices">
+                  <legend class="cl-visually-hidden">{{ product.options.first | escape }}</legend>
+                  {%- for v in product.variants -%}
+                    <input class="pb-case__choice-input" type="radio" name="id" value="{{ v.id }}" id="{{ case_id }}-v{{ v.id }}"{% if v.id == chosen.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+                    <label class="pb-case__choice" for="{{ case_id }}-v{{ v.id }}">{{ v.title | escape }}{% unless v.available %}<span class="cl-visually-hidden"> {{ 'products.unavailable_short' | t }}</span>{% endunless %}</label>
+                  {%- endfor -%}
+                </fieldset>
+              {%- endif -%}
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="pb-case__add">{{ 'products.add_to_cart' | t }}<span class="cl-visually-hidden">: {{ product.title | escape }}</span></button>
+              <p class="cl-small pb-case__error" data-cl-error role="alert" hidden></p>
+            </form>
+          </cl-product-form>
+        {%- else -%}
+          <a class="pb-case__add pb-case__add--link" href="{{ product.url }}">{{ 'pb.case.choose' | t }}<span class="cl-visually-hidden">: {{ product.title | escape }}</span></a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </article>
+{%- else -%}
+  <article class="pb-case pb-case--{{ size | default: 'large' }}">
+    <div class="pb-case__plinth"><span class="pb-case__media">{{ 'product-1' | placeholder_svg_tag: 'cl-placeholder' }}</span></div>
+    <div class="pb-case__label"><{{ heading_tag }} class="pb-case__name">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}></div>
+  </article>
+{%- endif -%}

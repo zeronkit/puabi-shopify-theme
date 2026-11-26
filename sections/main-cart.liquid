@@ -34,11 +34,12 @@
   endif
 -%}
 <section class="cl-section cl-pad color-{{ section.settings.color_scheme }}" style="--cl-pt: {{ section.settings.padding_top }}px; --cl-pb: {{ section.settings.padding_bottom }}px;">
-  <cl-cart class="cl-wrap cl-cart" data-section-id="{{ section.id }}">
+  <cl-cart class="cl-wrap cl-cart pb-cartcases" data-section-id="{{ section.id }}">
     <div data-cl-cart-content data-count="{{ cart.item_count }}" data-count-label="{{ 'cart.title_with_count' | t: count: cart.item_count }}">
       {%- if cart.item_count > 0 -%}
-        {%- comment -%} A short record head: title and count on one line, so the first piece shows early. {%- endcomment -%}
+        {%- comment -%} The centred title and count, then the pieces as cases, then one centred plinth with the note, total and Checkout. {%- endcomment -%}
         <header class="cl-cart__head">
+          <span class="pb-cab__crest" aria-hidden="true"></span>
           <h1 class="cl-h2">{{ 'cart.title' | t }}</h1>
           <p class="cl-cart__count">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
           <a class="cl-link-button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
@@ -78,9 +79,9 @@
                 <h2 class="cl-h2">{{ t_suggestions_heading | escape }}</h2>
               {%- endif -%}
             </div>
-            <ul class="cl-grid cl-grid--4 cl-grid--m2" role="list">
-              {%- for product in picks limit: 4 -%}
-                <li>{% render 'product-card', product: product %}</li>
+            <ul class="pb-shelf" role="list">
+              {%- for product in picks limit: 3 -%}
+                <li>{% render 'pb-case', product: product, size: 'small', sizes: '(min-width: 750px) 28vw, 90vw' %}</li>
               {%- endfor -%}
             </ul>
           </div>

@@ -2,9 +2,17 @@
 
 ## 1.1.0 (2026-11-26)
 
-Review fixes for the Puabi theme. Four store reviews found the same weak spots in every ZeronKit theme, and the Puabi Studio review found a few of its own. This release fixes them in the Puabi treasury look.
+Review fixes and new page layouts for the Puabi theme. Four store reviews found the same weak spots in every ZeronKit theme, and the Puabi Studio review found a few of its own. A layout review then found that many Puabi pages used the same arrangement as other themes. This release fixes both: every page is now arranged around one idea, symmetry and display, the way a treasury hall shows one precious object at a time in its own case.
 
 ### Added
+
+- **The treasury cabinet menu.** The menu opens as a centred case over the dimmed page (full screen on phones). Each top level link is a drawer between gilt rules with a lozenge at each end; a drawer with collections slides open and shows them as round cameos. Only one drawer is open at a time.
+- **The search vitrine.** Search opens as a centred case (full screen on phones): the field sits on a gold rule, popular searches are one line of words between lozenges, and results show as up to three small cases with See all as a button.
+- **Display cases.** Collection and search pages show pieces as cases on plinths in a rhythm of two large, then three smaller. A piece with one option (size, length, metal) shows its choices as chips and has its own Add to cart, shown on hover and keyboard focus, and always on touch screens. New setting: Collection > Product arrangement (display cases or grid of cards).
+- **Filter tray** on collection and search pages: filter values and price bands as chips, sort and per page at its end, All filters opens the drawer.
+- **Product vitrine** (Product information > Media position > Centred vitrine, the new default): the piece centred on a plinth, thumbnails under it, a narrow buying case, then two museum labels (Certificate and care, Piece details). You may also love is a shelf of three cases.
+- **Jewellery box cart drawer**: a centred case with one round tray per piece and a gift message fold that starts open.
+- **FAQ template** `page.faq` so the FAQ page can be arranged on its own.
 
 - **Store contact email setting** (Theme settings > Brand assets). It is empty by default. When it is empty the contact page shows no email line and the contact form stays the way to write. The contact section has its own email field too, which wins when filled. Why: the theme shipped with the vendor address on the contact page.
 - **Gift note field in the cart.** When the order note is on (Theme settings > Cart), the cart page shows an open note field in the lapis slip, not a folded one. Why: the store promises gift notes, and a hidden field was easy to miss.
@@ -15,6 +23,17 @@ Review fixes for the Puabi theme. Four store reviews found the same weak spots i
 
 ### Changed
 
+- **Phone and tablet header**: the name sits alone on the first row over a bead rule; the second row holds Shop, a search field and the Bag, and only this row stays at the top when you scroll.
+- **Home**: the hero is a centred vitrine (a tall arched case between two lower cases on one shelf, text and buttons under it); New in the treasury is a still shelf of three cases; the piece of the season is a short band with a plaque over its lower edge; the hallmarks are one assay certificate with a ribbon seal. New settings: Vitrine hero > Centre picture, Featured product > Band picture.
+- **Collections list**: the treasury hall, one row per collection with an oval cameo on alternating sides, three small pieces and Enter the collection.
+- **Collection head**: centred, with the collection picture as a small round cameo (Banner style > Cameo, the new default). Pagination is a line of numbers between lozenges.
+- **Search results**: a centred plinth head, type words between lozenges, stories and pages as a centred list. An empty search shows an empty case and three pieces.
+- **Cart page**: pieces as cases in a centred row, then one centred plinth with the note, the free delivery line, the total, Checkout and the promises.
+- **Contact**: one wide case, the studio facts in a row at the top and the form under them (Contact form > Layout > One wide case, the new default).
+- **Journal**: the newest story as a tall centred case, older stories as alternating wide rows between bead rules.
+- **Article**: the picture runs edge to edge with a centred plaque over its lower edge (date, topic, title).
+- **Footer**: the Puabi letter first, in a framed case, the menus as two columns beside it, the name centred on a bead rule above languages, payments and policies.
+- **Predictive search**: when the store returns no suggestions (Shopify has none for Arabic), the popular searches stay and Enter still searches.
 - **New badge**: shows on products tagged `new`, or created within the number of days in Theme settings > Product cards (30 by default). It used the publish date before.
 - **Sale badge text** on cards is now the short "Sale" / "تخفيض" (was "Sale price").
 - **Search placeholder** is now "Search for a piece" / "ابحث عن قطعة". The longer text did not fit the search field on phones.
@@ -35,15 +54,31 @@ Review fixes for the Puabi theme. Four store reviews found the same weak spots i
 2. Choose Add theme > Upload zip file and upload `puabi-1.1.0.zip`. It is added as an unpublished theme.
 3. Copy your settings: in the new theme, open Customize and set your logo, colours, menus and section texts again, or copy `config/settings_data.json` and your `templates/*.json` from the old theme with Edit code.
 4. New settings to check: Theme settings > Brand assets > Store contact email (leave empty to show only the form), Theme settings > Cart > Free delivery from (must match your free rate in Settings > Shipping and delivery), Theme settings > Cart > Order note.
-5. Preview the home page, a product, a gift card, a collection, the cart and the contact page in English and Arabic, then publish.
+5. If you copied your old `templates/*.json`, the new layouts need these values: product.json `media_position` "centre" and `thumbs` "below", related products `layout` "shelf" with `limit` 3; index.json New in the treasury `layout` "shelf"; page.contact.json `layout` "case". To use the FAQ template, open your FAQ page in Online Store > Pages and choose the template "faq".
+6. Preview the home page, the menu, search, a product, a gift card, a collection, the cart and the contact page in English and Arabic, then publish.
 
 ## Arabic: سجل التغييرات
 
 ### الإصدار 1.1.0 (26 نوفمبر 2026)
 
-إصلاحات بعد مراجعة المتاجر. وجدت أربع مراجعات نقاط الضعف نفسها في قوالب ZeronKit، ووجدت مراجعة متجر Puabi Studio بعض الملاحظات الخاصة به. هذا الإصدار يعالجها بأسلوب Puabi.
+إصلاحات بعد مراجعة المتاجر وتخطيطات جديدة للصفحات. وجدت أربع مراجعات نقاط الضعف نفسها في قوالب ZeronKit، ووجدت مراجعة متجر Puabi Studio بعض الملاحظات الخاصة به، ثم وجدت مراجعة التخطيط أن صفحات كثيرة تشبه قوالب أخرى. صار كل شيء الآن مرتبًا حول فكرة واحدة: التناظر والعرض، قطعة ثمينة واحدة في خزانتها كما في قاعة الكنوز.
 
 **أضيف**
+
+- **قائمة الخزانة**: تفتح القائمة في خزانة وسط الصفحة (ملء الشاشة في الهاتف)، وكل رابط درج بين خطين ذهبيين، والدرج الذي فيه مجموعات يفتح ويعرضها في صور دائرية.
+- **واجهة البحث**: خزانة في الوسط، الحقل فوق خط ذهبي، والكلمات الشائعة في سطر واحد، والنتائج حتى ثلاث خزائن صغيرة.
+- **خزائن العرض** في صفحات المجموعات والبحث: اثنتان كبيرتان ثم ثلاث، مع خيارات المقاس وزر «أضف إلى السلة» لكل قطعة.
+- **شريط التصفية** بخيارات الفلتر ونطاقات السعر، والترتيب في طرفه.
+- **واجهة المنتج**: القطعة في الوسط على قاعدة، ثم خزانة الشراء، ثم بطاقتا المتحف (الشهادة والعناية، وتفاصيل القطعة).
+- **علبة المجوهرات**: السلة الجانبية خزانة في الوسط، لكل قطعة صينية دائرية.
+- قالب **page.faq** لصفحة الأسئلة الشائعة.
+
+**تغيّر في التخطيط**
+
+- رأس الصفحة في الهاتف: الاسم وحده في السطر الأول، ثم سطر المتجر والبحث والحقيبة، ويبقى هذا السطر ظاهرًا عند التمرير.
+- الصفحة الرئيسية: واجهة عرض في الوسط، ورف ثابت من ثلاث خزائن، وشريط القطعة المميزة مع لوحة فوقه، وشهادة الدمغات.
+- قائمة المجموعات صفوف متناوبة بصور بيضاوية، ورأس المجموعة في الوسط بصورة دائرية.
+- نتائج البحث وصفحة السلة والتواصل والمجلة والمقال والتذييل بترتيب جديد خاص بـ Puabi.
 
 - إعداد **البريد الإلكتروني للمتجر** في إعدادات القالب > عناصر العلامة التجارية. يبقى فارغًا افتراضيًا، وعندها لا يظهر سطر البريد في صفحة التواصل ويبقى نموذج التواصل. السبب: كان القالب يعرض عنوان بريد المطوّر.
 - **حقل رسالة الإهداء** ظاهر ومفتوح في صفحة السلة عند تفعيل ملاحظة الطلب. السبب: المتجر يعد بإضافة رسالة إهداء، والحقل المطوي كان يسهل تجاهله.
@@ -73,7 +108,8 @@ Review fixes for the Puabi theme. Four store reviews found the same weak spots i
 2. اختر إضافة قالب > رفع ملف zip وارفع `puabi-1.1.0.zip`.
 3. انقل إعداداتك: الشعار والألوان والقوائم ونصوص الأقسام، أو انسخ `config/settings_data.json` وملفات `templates/*.json` من القالب القديم.
 4. راجع الإعدادات الجديدة: البريد الإلكتروني للمتجر، وحد التوصيل المجاني (يجب أن يطابق إعدادات الشحن)، وملاحظة الطلب.
-5. عاين الصفحات بالعربية والإنجليزية ثم انشر القالب.
+5. إذا نسخت ملفات القوالب القديمة، اختر التخطيطات الجديدة: «واجهة عرض في الوسط» للمنتج، و«خزائن عرض» للمنتجات المقترحة وجديد الخزانة، و«خزانة عريضة واحدة» للتواصل، واختر القالب faq لصفحة الأسئلة الشائعة.
+6. عاين الصفحات بالعربية والإنجليزية ثم انشر القالب.
 
 ## 1.0.0 (2026-11-24)
 

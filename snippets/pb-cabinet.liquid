@@ -1,0 +1,96 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  The treasury cabinet: the menu of the treasury header. A centred case over the dimmed page.
+  Each top level link is a drawer, a full-width row with its name between two lozenges.
+  A drawer with children slides open in place and shows its collections as round cameos.
+  Only one drawer is open at a time (navigator.js). Full screen on phones.
+  Params: menu, use_auto, auto_handles, key_pages, section_id, nav_label, scheme
+{%- endcomment -%}
+<dialog class="pb-cab color-{{ scheme }}" id="Navigator" aria-labelledby="NavigatorTitle">
+  <cl-navigator class="pb-cab__inner" data-mode="cabinet">
+    <div class="pb-cab__head">
+      <span class="pb-cab__crest" aria-hidden="true"></span>
+      <p class="pb-cab__title" id="NavigatorTitle">{{ nav_label | escape }}</p>
+      <button type="button" class="cl-icon-button pb-cab__close" data-cl-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <ul class="pb-cab__drawers" role="list">
+      {%- if use_auto -%}
+        {%- if auto_handles.size > 0 -%}
+          <li class="pb-cab__drawer">
+            <button type="button" class="pb-cab__pull" aria-expanded="false" aria-controls="Nav-{{ section_id }}-auto">
+              <span class="pb-cab__name">{{ 'header.collections' | t }}</span>
+            </button>
+            <div class="pb-cab__tray" id="Nav-{{ section_id }}-auto" hidden>
+              <ul class="pb-cab__cameos" role="list">
+                {%- for handle in auto_handles -%}
+                  {%- assign c = collections[handle] -%}
+                  <li>{% render 'pb-cameo-link', url: c.url, title: c.title, collection: c, count: c.products_count %}</li>
+                {%- endfor -%}
+              </ul>
+              <a class="pb-cab__all" href="{{ routes.collections_url }}">{{ 'header.view_all_plain' | t }}</a>
+            </div>
+          </li>
+        {%- endif -%}
+        {%- if blogs.news.articles_count > 0 -%}
+          <li class="pb-cab__drawer"><a class="pb-cab__pull" href="{{ blogs.news.url }}"><span class="pb-cab__name">{{ blogs.news.title | escape }}</span></a></li>
+        {%- endif -%}
+        {%- for handle in key_pages -%}
+          {%- if pages[handle].title != blank -%}
+            <li class="pb-cab__drawer"><a class="pb-cab__pull" href="{{ pages[handle].url }}"><span class="pb-cab__name">{{ pages[handle].title | escape }}</span></a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for link in menu.links -%}
+          <li class="pb-cab__drawer">
+            {%- if link.links.size > 0 -%}
+              {%- assign tray_id = 'Nav-' | append: section_id | append: '-' | append: forloop.index -%}
+              <button type="button" class="pb-cab__pull" aria-expanded="false" aria-controls="{{ tray_id }}">
+                <span class="pb-cab__name">{{ link.title | escape }}</span>
+              </button>
+              {%- liquid
+                # A child becomes a cameo when it points to a collection with products, whether it was
+                # added as a collection link or typed as a web address such as /collections/rings.
+                assign cameos = ''
+                assign groups = ''
+                for child in link.links
+                  assign cameo_collection = nil
+                  if child.links.size == 0
+                    if child.type == 'collection_link'
+                      assign cameo_collection = child.object
+                    elsif child.url contains '/collections/'
+                      assign cameo_handle = child.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                      if cameo_handle != blank and cameo_handle != 'all'
+                        assign cameo_collection = collections[cameo_handle]
+                      endif
+                    endif
+                  endif
+                  if cameo_collection and cameo_collection.products_count > 0
+                    capture cameo
+                      render 'pb-cameo-link', url: child.url, title: child.title, collection: cameo_collection, count: cameo_collection.products_count, current: child.current
+                    endcapture
+                    assign cameos = cameos | append: '<li>' | append: cameo | append: '</li>'
+                  else
+                    capture group
+                      render 'nav-group', link: child
+                    endcapture
+                    assign groups = groups | append: group
+                  endif
+                endfor
+              -%}
+              <div class="pb-cab__tray" id="{{ tray_id }}" hidden>
+                {%- if cameos != blank -%}<ul class="pb-cab__cameos" role="list">{{ cameos }}</ul>{%- endif -%}
+                {%- if groups != blank -%}<div class="pb-cab__groups">{{ groups }}</div>{%- endif -%}
+                <a class="pb-cab__all" href="{{ link.url }}">{{ 'header.view_all_plain' | t }}<span class="cl-visually-hidden">: {{ link.title | escape }}</span></a>
+              </div>
+            {%- else -%}
+              <a class="pb-cab__pull" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}><span class="pb-cab__name">{{ link.title | escape }}</span></a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    <div class="pb-cab__foot">
+      {% render 'localization', id: 'NavLocalization', show_country: true, show_language: true %}
+    </div>
+  </cl-navigator>
+</dialog>

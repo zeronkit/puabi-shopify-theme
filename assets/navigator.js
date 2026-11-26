@@ -7,6 +7,10 @@
 class ClNavigator extends HTMLElement {
   connectedCallback() {
     this.dialog = this.closest('dialog');
+    if (this.dataset.mode === 'cabinet') {
+      this.cabinet();
+      return;
+    }
     this.addEventListener('click', (event) => {
       const trigger = event.target.closest('.cl-nav__root [aria-controls]');
       if (trigger) this.show(trigger.getAttribute('aria-controls'), true);
@@ -34,6 +38,31 @@ class ClNavigator extends HTMLElement {
       const narrow = window.matchMedia('(max-width: 749px)').matches;
       (narrow ? panel.querySelector('[data-cl-back]') : panel.querySelector('a'))?.focus({ preventScroll: true });
     }
+  }
+
+  /* The treasury cabinet: drawers that open in place, one at a time. */
+  cabinet() {
+    const pulls = () => [...this.querySelectorAll('.pb-cab__pull[aria-controls]')];
+    const setOpen = (id) => {
+      pulls().forEach((pull) => {
+        const open = pull.getAttribute('aria-controls') === id;
+        pull.setAttribute('aria-expanded', String(open));
+        pull.closest('.pb-cab__drawer')?.classList.toggle('is-open', open);
+        const tray = document.getElementById(pull.getAttribute('aria-controls'));
+        if (tray) tray.hidden = !open;
+      });
+    };
+    this.addEventListener('click', (event) => {
+      const pull = event.target.closest('.pb-cab__pull[aria-controls]');
+      if (!pull) return;
+      setOpen(pull.getAttribute('aria-expanded') === 'true' ? null : pull.getAttribute('aria-controls'));
+    });
+    this.dialog?.addEventListener('cl:open', (event) => {
+      const panel = event.detail?.opener?.dataset.clPanel;
+      const first = pulls()[0];
+      setOpen(panel || (first ? first.getAttribute('aria-controls') : null));
+      if (panel) this.querySelector(`[aria-controls="${panel}"]`)?.focus({ preventScroll: true });
+    });
   }
 
   back(moveFocus = true) {
