@@ -20,7 +20,7 @@
           <ul class="cl-dots" role="list">
             <li><a href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blogs.all' | t }}</a></li>
             {%- for tag in blog.all_tags -%}
-              <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ tag | escape }}</a></li>
+              <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{% render 'term-label', term: tag %}</a></li>
             {%- endfor -%}
           </ul>
         </nav>

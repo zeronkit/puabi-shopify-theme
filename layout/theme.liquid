@@ -28,11 +28,12 @@
       {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
     </title>
-    {%- if page_description -%}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- capture meta_description -%}{% render 'meta-description' %}{%- endcapture -%}
+    {%- if meta_description != blank -%}
+      <meta name="description" content="{{ meta_description }}">
     {%- endif -%}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', description: meta_description %}
     {% render 'theme-styles' %}
     {%- render 'pb-arabic-font' -%}
 

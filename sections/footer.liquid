@@ -55,7 +55,7 @@
           {%- if heading != blank -%}
             <h2 class="cl-footer__heading">{{ heading | escape }}</h2>
           {%- endif -%}
-          <ul class="cl-footer__links" role="list">
+          <ul class="cl-footer__links{% if footer_menu.links.size > 6 %} cl-footer__links--split{% endif %}" role="list">
             {%- if footer_menu.links.size > 0 -%}
               {%- for link in footer_menu.links -%}
                 <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>

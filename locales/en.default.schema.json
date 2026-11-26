@@ -325,7 +325,8 @@
     "feature_first": "Feature the newest post",
     "drop_cap": "Large first letter",
     "free_shipping_threshold": "Free delivery from (store currency)",
-    "sticky_media": "Keep the gallery in view while scrolling"
+    "sticky_media": "Keep the gallery in view while scrolling",
+    "store_email": "Store contact email"
   },
   "info": {
     "announcement": "Keep it short: two or three messages work best.",
@@ -348,7 +349,7 @@
     "logo_social": "Used in search results, social sharing and on the gift card page.",
     "model_info_metafield": "Optional captions under each image come from the product metafield puabi.model_info (multi-line text, one line per image), for example \"Shown on a size 6 finger\".",
     "nested_menu": "Supports three levels. Second level items become column headings, third level items are listed below them.",
-    "new_badge": "Days since a product was published. Set to 0 to hide the badge.",
+    "new_badge": "Shows New on products tagged new, and on products created within this many days. Set to 0 to use the tag only.",
     "newsletter": "Sign-ups are added to your customer list with the newsletter tag.",
     "rail_menu": "Optional row of pill links under the header, for example Women, Men, Kids, Sport.",
     "related": "Recommendations are made automatically. Adjust them in the Search and Discovery app.",
@@ -405,7 +406,9 @@
     "browse_menu": "When empty, the first collections that have products are shown.",
     "note_label": "Shown when the order note is turned on in Theme settings > Cart.",
     "free_shipping_threshold": "Set this to the free delivery minimum in Settings > Shipping and delivery. The cart shows how much is left. 0 hides the bar.",
-    "sticky_media": "On large screens the photos stay beside the details as they scroll."
+    "sticky_media": "On large screens the photos stay beside the details as they scroll.",
+    "store_email": "Shown on the contact page. Leave empty to show no email line, only the contact form.",
+    "info_email": "Leave empty to use the store contact email from Theme settings > Brand assets."
   },
   "options": {
     "body": "Body",

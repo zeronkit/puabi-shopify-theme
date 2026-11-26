@@ -29,10 +29,17 @@
       assign colour_filter = filter
     endif
   endfor
+  comment
+    A short list (under 12 pieces, nothing filtered) needs no filter drawer or per page choice.
+  endcomment
+  assign short_list = false
+  if count < 12 and active_count == 0
+    assign short_list = true
+  endif
 -%}
 <div class="cl-facets__head" data-cl-facets-head>
   <div class="cl-toolbar">
-    {%- if enable_filtering and filters.size > 0 -%}
+    {%- if enable_filtering and filters.size > 0 and short_list == false -%}
       <button type="button" class="cl-button cl-button--ghost cl-toolbar__filter" data-cl-open="Filters-{{ section_id }}" aria-haspopup="dialog">
         {% render 'icon', name: 'filter' %}
         {{ 'collections.filter' | t }}
@@ -40,7 +47,7 @@
       </button>
     {%- endif -%}
     <p class="cl-toolbar__count cl-small cl-muted" role="status">{{ 'collections.product_count' | t: count: count }}</p>
-    {%- if show_per_page -%}
+    {%- if show_per_page and short_list == false -%}
       <div class="cl-field cl-toolbar__sort cl-toolbar__show cl-js-only">
         <label class="cl-field__label" for="Show-{{ section_id }}">{{ 'collections.show' | t }}</label>
         <div class="cl-select">
@@ -133,6 +140,14 @@
         {%- if search_type != blank and search_type != 'all' -%}<input type="hidden" name="type" value="{{ search_type | escape }}">{%- endif -%}
       {%- endif -%}
       {%- for filter in filters -%}
+        {%- comment -%} A list group with fewer than 2 usable choices (for example In stock 21, Out of stock 0) is left out. {%- endcomment -%}
+        {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+          {%- assign usable = 0 -%}
+          {%- for value in filter.values -%}
+            {%- if value.count > 0 or value.active -%}{%- assign usable = usable | plus: 1 -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if usable < 2 -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
         {%- assign filter_id = section_id | append: '-filter-' | append: forloop.index -%}
         <details class="cl-fold" id="{{ filter_id }}"{% if forloop.index <= 2 or filter.active_values.size > 0 %} open{% endif %}>
           <summary class="cl-fold__summary">

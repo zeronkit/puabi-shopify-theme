@@ -167,10 +167,12 @@
               {%- endif -%}
             </div>
           {%- endif -%}
-          {%- if section.settings.info_email != blank -%}
-            <div class="cl-contact__info-item">
+          {%- comment -%} The email line shows only when the store has its own address; otherwise the form above is the way to write. {%- endcomment -%}
+          {%- assign contact_email = section.settings.info_email | default: settings.store_email | strip -%}
+          {%- if contact_email != blank -%}
+            <div class="cl-contact__info-item pb-contact-mail">
               <p class="cl-field__label">{{ 'contact.email' | t }}</p>
-              <p><a href="mailto:{{ section.settings.info_email | escape }}">{{ section.settings.info_email | escape }}</a></p>
+              <p><a href="mailto:{{ contact_email | escape }}">{{ contact_email | escape }}</a></p>
             </div>
           {%- endif -%}
           {%- if t_info_hours != blank -%}
@@ -226,7 +228,7 @@
     { "type": "image_picker", "id": "info_image", "label": "t:labels.image" },
     { "type": "text", "id": "appointment_heading", "label": "t:labels.appointment_heading" },
     { "type": "richtext", "id": "appointment_text", "label": "t:labels.appointment_text" },
-    { "type": "text", "id": "info_email", "label": "t:labels.info_email" },
+    { "type": "text", "id": "info_email", "label": "t:labels.info_email", "info": "t:info.info_email" },
     { "type": "richtext", "id": "info_hours", "label": "t:labels.info_hours" },
     { "type": "richtext", "id": "info_address", "label": "t:labels.info_address" },
     { "type": "link_list", "id": "info_menu", "label": "t:labels.info_menu", "info": "t:info.info_menu" },

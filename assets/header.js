@@ -24,6 +24,9 @@ class ClHeader extends HTMLElement {
   onScroll() {
     const y = window.scrollY;
     this.classList.toggle('is-scrolled', y > 8);
+    // Compact header once the page has moved; the gap between the two limits stops it flickering at the edge.
+    if (y > 160) this.classList.add('is-compact');
+    else if (y < 24) this.classList.remove('is-compact');
     if (this.mode === 'up') {
       const goingDown = y > this.lastY && y > this.offsetHeight * 2;
       // Keep the header visible while a menu or search dialog is open.

@@ -242,6 +242,9 @@ html[data-motion="off"] .cl-gallery__zoom img { transition: none; }
 .cl-pdp__sku { color: var(--cl-accent); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .cl-pdp__title { letter-spacing: 0.02em; }
 .cl-pdp__price .cl-price { font-size: 1.35rem; font-weight: var(--cl-font-body-weight-bold); }
+/* Sale badge beside the price, the same carnelian tag as on the cards */
+.cl-pdp__price .cl-price__badge { order: 3; align-self: center; font-size: 0.6875rem; line-height: 1.2; }
+.cl-pdp__price .cl-price--sale .cl-price__was { font-weight: 400; }
 .cl-pdp__line { border-color: var(--cl-accent); }
 /* Options: square tiles, the chosen one in lapis with a gold inlay */
 .cl-pdp .cl-options:not(.cl-options--swatch):not(.cl-options--tiles) .cl-chip { border-radius: 0; background: #FFFFFF; color: #17223F; border-color: color-mix(in srgb, var(--cl-text) 35%, transparent); }

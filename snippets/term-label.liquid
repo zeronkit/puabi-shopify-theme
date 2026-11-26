@@ -1,0 +1,15 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Prints a tag or search term in the shopper's language when the locale files know it (pb.terms), else the term itself.
+  Links keep the original term, so filtering and search work the same in every language.
+  Params: term
+{%- endcomment -%}
+{%- liquid
+  assign term_clean = term | strip
+  assign term_key = term_clean | handleize | replace: '-', '_' | prepend: 'pb.terms.'
+  assign term_label = term_key | t
+  if term_label contains 'ranslation missing' or term_label == term_key
+    assign term_label = term_clean
+  endif
+  echo term_label | escape
+-%}

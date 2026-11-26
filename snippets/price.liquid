@@ -1,6 +1,7 @@
 {%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
 {%- comment -%}
-  Params: product (required), variant (optional; when blank the card style "from" price is used), class
+  Params: product (required), variant (optional; when blank the card style "from" price is used), class,
+  badge (optional; shows the Sale badge of the cards next to a sale price, used on the product page)
 {%- endcomment -%}
 {%- liquid
   if variant != blank
@@ -28,7 +29,11 @@
 -%}
 <div class="cl-price{% if on_sale %} cl-price--sale{% endif %} {{ class }}">
   {%- if on_sale -%}
-    <span class="cl-visually-hidden">{{ 'products.price.sale' | t }}</span>
+    {%- if badge -%}
+      <span class="cl-badge cl-badge--accent cl-price__badge">{{ 'products.sale_badge' | t }}</span><span class="cl-visually-hidden">{{ 'products.price.sale' | t }}</span>
+    {%- else -%}
+      <span class="cl-visually-hidden">{{ 'products.price.sale' | t }}</span>
+    {%- endif -%}
     <span class="cl-price__now">
       {%- if varies %}{{ 'products.price.from' | t: price: price_display }}{% else %}{{ price_display }}{% endif -%}
     </span>

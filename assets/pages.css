@@ -22,12 +22,13 @@
 .cl-bezel > :not(img, picture, svg) { position: relative; z-index: 2; }
 
 /* Text links in one row with leaf separators */
-.cl-dots { display: flex; justify-content: safe center; align-items: center; gap: 1.2rem; overflow-x: auto; scrollbar-width: none; padding-block: 0.25rem; }
+/* Tag and chip bars wrap onto a second line, so no item is ever cut off at the edge */
+.cl-dots { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.2rem; overflow: visible; padding-block: 0.25rem; }
 .cl-dots::-webkit-scrollbar { display: none; }
 .cl-dots li { display: flex; align-items: center; gap: 1.2rem; flex: none; }
 .cl-dots li + li::before { content: ""; inline-size: 0.4rem; block-size: 0.4rem; background: var(--cl-accent); border-radius: 0 100%; transform: rotate(calc(-45deg * var(--cl-dir))); }
 .cl-dots a {
-  display: inline-block; padding-block: 0.6rem; font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase;
+  display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-block: 0.6rem; font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase;
   text-decoration: none; color: var(--cl-text);
   background: linear-gradient(var(--cl-accent), var(--cl-accent)) 50% 100% / 0 2px no-repeat;
   transition: background-size var(--cl-fast) var(--cl-ease);
@@ -53,8 +54,8 @@
 .cl-plaque__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 @media (min-width: 750px) {
   .cl-plaque--vitrine { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: stretch; }
-  .cl-plaque--vitrine .cl-plaque__media { order: 2; aspect-ratio: auto; min-block-size: 18rem; clip-path: polygon(0 0, calc(100% - var(--pb-step)) 0, calc(100% - var(--pb-step)) var(--pb-step), 100% var(--pb-step), 100% calc(100% - var(--pb-step)), calc(100% - var(--pb-step)) calc(100% - var(--pb-step)), calc(100% - var(--pb-step)) 100%, 0 100%); }
-  [dir="rtl"] .cl-plaque--vitrine .cl-plaque__media { clip-path: polygon(100% 0, var(--pb-step) 0, var(--pb-step) var(--pb-step), 0 var(--pb-step), 0 calc(100% - var(--pb-step)), var(--pb-step) calc(100% - var(--pb-step)), var(--pb-step) 100%, 100% 100%); }
+  /* The photo meets the lapis label edge to edge, a clean rectangle with no stepped notch at its corners */
+  .cl-plaque--vitrine .cl-plaque__media { order: 2; aspect-ratio: auto; min-block-size: 18rem; }
 }
 .cl-collection__browse { margin-block-end: clamp(1.25rem, 3vw, 2rem); padding-block: 0.25rem; border-block-end: 1px solid var(--cl-line); }
 
@@ -137,10 +138,10 @@
 /* ---------- Cart: the inventory record and the deposit slip ---------- */
 .cl-cart__count { color: var(--cl-accent); letter-spacing: 0.08em; }
 .cl-lines { border-block-start: 2px solid var(--cl-accent); counter-reset: pb-line; }
-.cl-line { counter-increment: pb-line; grid-template-columns: 6.5rem 1fr auto; gap: 1.25rem; padding-block: 1.5rem; }
-/* The photo sits whole inside a square plaster frame, never stretched */
-.cl-line__media { display: block; align-self: start; aspect-ratio: 1; padding: 0.4rem; background: color-mix(in srgb, var(--cl-text) 5%, var(--cl-bg)); border: 1px solid var(--cl-line); }
-.cl-line__media img { inline-size: 100%; block-size: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+.cl-line { counter-increment: pb-line; grid-template-columns: 7.5rem 1fr auto; gap: 1.25rem; padding-block: 1.5rem; }
+/* The photo fills its square at full size, never stretched and without an empty frame around it */
+.cl-line__media { display: block; align-self: start; aspect-ratio: 1; padding: 0; background: #FFFFFF; border: 0; }
+.cl-line__media img { inline-size: 100%; block-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
 .cl-line__info::before { content: "No. " counter(pb-line, decimal-leading-zero); font-size: 0.6875rem; letter-spacing: 0.14em; color: var(--cl-accent); }
 .cl-line__title { font-family: var(--cl-font-heading); font-weight: var(--cl-font-heading-weight); font-size: 1.2rem; line-height: 1.2; }
 .cl-line__title:hover { text-decoration: underline; text-decoration-color: var(--cl-accent); }
@@ -148,8 +149,23 @@
 .cl-line__controls .cl-link-button { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .cl-line__total { font-family: var(--cl-font-heading); font-size: 1.15rem; }
 .cl-drawer .cl-lines { border-block-start: 0; }
-.cl-drawer .cl-line { grid-template-columns: 5rem 1fr auto; gap: 1rem; padding-block: 1.1rem; }
-@media (max-width: 749px) { .cl-line { grid-template-columns: 5rem 1fr auto; gap: 0.9rem; } }
+.cl-drawer .cl-line { grid-template-columns: 7.5rem 1fr auto; gap: 1rem; padding-block: 1.1rem; }
+@media (max-width: 749px) { .cl-line, .cl-drawer .cl-line { grid-template-columns: 7rem 1fr auto; gap: 0.9rem; } }
+/* Short record head on a filled cart page: title, count and continue link on one ruled line */
+.cl-cart__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; margin-block-end: clamp(1rem, 2.5vw, 1.5rem); }
+.cl-cart__head .cl-h2 { margin: 0; }
+.cl-cart__head .cl-link-button { margin-inline-start: auto; display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+/* Free delivery progress: a gold bead line filling along a hairline track */
+.pb-freeship { display: grid; gap: 0.55rem; padding-block-end: 1rem; border-block-end: 1px solid var(--cl-line); }
+.pb-freeship__text { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.875rem; }
+.pb-freeship__text strong { font-weight: var(--cl-font-body-weight-bold); }
+.pb-freeship__track { display: block; block-size: 6px; background: color-mix(in srgb, var(--cl-text) 12%, transparent); overflow: hidden; }
+.pb-freeship__fill { display: block; block-size: 100%; max-inline-size: 100%; background: var(--pb-gold); transition: inline-size var(--cl-slow) var(--cl-ease); }
+.pb-freeship.is-done .pb-freeship__fill { background: var(--pb-lapis); }
+.cl-cart__grid .cl-summary .pb-freeship { border-color: rgba(216, 182, 94, 0.45); }
+.cl-cart__grid .cl-summary .pb-freeship__track { background: rgba(244, 238, 223, 0.2); }
+.cl-cart__grid .cl-summary .pb-freeship.is-done .pb-freeship__fill { background: #D8B65E; }
+.cl-cart__grid .cl-summary .pb-freeship__text { color: #FFFFFF; }
 .cl-summary__total { align-items: baseline; font-weight: inherit; }
 .cl-summary__total > :first-child { font-size: 0.75rem; letter-spacing: var(--cl-track); text-transform: uppercase; }
 .cl-summary__total > :last-child { font-family: var(--cl-font-heading); font-size: 1.5rem; }
@@ -166,6 +182,16 @@
 .cl-cart__grid .cl-summary .cl-discount { color: #F4EEDF; }
 .cl-cart__grid .cl-summary .cl-assure { border-color: rgba(216, 182, 94, 0.45); }
 .cl-cart__grid .cl-summary .cl-assure li::before { background: #D8B65E; }
+/* Gift note: an open field set into the slip, gold hairline above it */
+.pb-note { display: grid; gap: 0.45rem; padding-block-start: 0.9rem; border-block-start: 1px solid var(--cl-line); }
+.pb-note__field { min-block-size: 4.25rem; resize: vertical; font-size: 0.9375rem; }
+.pb-freeship + .pb-note { border-block-start: 0; padding-block-start: 0.25rem; }
+.cl-cart__grid .cl-summary .pb-note { border-color: rgba(216, 182, 94, 0.45); }
+.cl-cart__grid .cl-summary .pb-note__field { background: rgba(244, 238, 223, 0.08); color: #FFFFFF; border-color: rgba(216, 182, 94, 0.6); }
+.cl-cart__grid .cl-summary .pb-note__field:focus-visible { outline: 2px solid #D8B65E; outline-offset: 2px; }
+/* Drawer checkout uses the same gold inlaid button as the cart page slip */
+.cl-drawer--cart .cl-summary .cl-button--primary { --b-bg: #D8B65E; --b-fg: #14214F; --b-inlay: rgba(20, 33, 79, 0.55); }
+.cl-drawer--cart .cl-summary .cl-button--primary:hover { background: #E4C87A; --b-inlay: #14214F; }
 @media (min-width: 990px) { .cl-cart__grid { gap: clamp(2.5rem, 5vw, 5rem); } }
 .cl-assure { display: grid; gap: 0.55rem; padding-block-start: 1rem; border-block-start: 1px solid var(--cl-line); font-size: 0.8125rem; }
 .cl-assure li { display: flex; align-items: center; gap: 0.7rem; }
@@ -258,6 +284,9 @@
 /* ---------- Article: the catalogue essay ---------- */
 .cl-article .cl-centre-head { margin-block-end: clamp(1.75rem, 4vw, 2.75rem); }
 .cl-article__image { --pb-step: 1rem; margin-block-end: 2.5rem; overflow: hidden; }
+/* Every article hero takes the same 16:9 crop, so a portrait photo never towers over the text */
+.cl-article__image { aspect-ratio: 16 / 9; }
+.cl-article__image img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .cl-article__content { font-size: 1.0625rem; line-height: 1.75; }
 .cl-article__content h2 { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--cl-line); }
 .cl-article--dropcap .cl-article__content > p:first-of-type::first-letter {

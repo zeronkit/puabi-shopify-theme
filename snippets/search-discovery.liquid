@@ -14,7 +14,7 @@
       {%- for term in popular -%}
         {%- assign clean = term | strip -%}
         {%- if clean != blank -%}
-          <li><a class="cl-pill" href="{{ routes.search_url }}?q={{ clean | url_encode }}&amp;options%5Bprefix%5D=last">{{ clean | escape }}</a></li>
+          <li><a class="cl-pill" href="{{ routes.search_url }}?q={{ clean | url_encode }}&amp;options%5Bprefix%5D=last">{% render 'term-label', term: clean %}</a></li>
         {%- endif -%}
       {%- endfor -%}
     </ul>

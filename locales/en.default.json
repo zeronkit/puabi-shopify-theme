@@ -12,13 +12,16 @@
     "per": "per",
     "meta": {
       "tags": "Tagged \"{{ tags }}\"",
-      "page": "Page {{ page }}",
+      "page": "{{ title }} at {{ shop }}: fine jewellery set by hand, sent in a gift box.",
       "home": "{{ shop }}: fine jewellery set by hand, inspired by the treasury of Queen Puabi. Rings, necklaces, earrings and bracelets in gold, silver and lapis, sent in a gift box.",
       "collections": "Browse every collection at {{ shop }}: fine jewellery set by hand, sent in a gift box with free US delivery over {{ amount }}.",
       "collection": "{{ title }} at {{ shop }}: fine jewellery set by hand, sent in a gift box with free US delivery over {{ amount }}.",
       "blog": "{{ title }} from {{ shop }}: notes on jewellery, stones, care and the craft at our bench.",
       "search": "Search {{ shop }} for rings, necklaces, earrings and bracelets, and read the journal.",
-      "cart": "Your selection at {{ shop }}, with free US delivery on orders over {{ amount }}."
+      "cart": "Your selection at {{ shop }}, with free US delivery on orders over {{ amount }}.",
+      "not_found": "This page is not in the {{ shop }} treasury. Search for a piece, or browse rings, necklaces, earrings and bracelets.",
+      "policy": "{{ title }} at {{ shop }}: how we handle your orders, delivery, returns and details.",
+      "password": "{{ shop }} opens soon: fine jewellery set by hand, inspired by the treasury of Queen Puabi."
     },
     "pagination": {
       "label": "Pagination",
@@ -31,7 +34,8 @@
     "slider": {
       "previous": "Scroll back: {{ label }}",
       "next": "Scroll forward: {{ label }}"
-    }
+    },
+    "breadcrumb_home": "Home"
   },
   "header": {
     "shop": "Shop",
@@ -49,7 +53,7 @@
   "search": {
     "title": "Search",
     "label": "Search the store",
-    "placeholder": "Search for a piece, colour or style",
+    "placeholder": "Search for a piece",
     "submit": "Search",
     "suggestions": "Search suggestions",
     "results_for": "Results for \"{{ terms }}\"",
@@ -162,7 +166,8 @@
       "low": "Only {{ count }} left in stock",
       "out": "Sold out for now"
     },
-    "delivery_line": "Free US delivery over {{ amount }} and free returns within 30 days."
+    "delivery_line": "Free US delivery over {{ amount }} and free returns within 30 days.",
+    "sale_badge": "Sale"
   },
   "collections": {
     "eyebrow": "Collection",
@@ -218,7 +223,10 @@
       "remaining_html": "Add <strong>{{ amount }}</strong> more for free delivery",
       "done": "Your order has free delivery",
       "label": "Progress towards free delivery"
-    }
+    },
+    "price_each": "{{ price }} each",
+    "taxes_only_included": "Taxes included.",
+    "taxes_only_at_checkout": "Taxes calculated at checkout."
   },
   "sections": {
     "home": {
@@ -327,8 +335,8 @@
   "pb": {
     "announcement": {
       "message_1_text_html": "Free US delivery over $70",
-      "message_2_text_html": "Free ring resizing within 30 days",
-      "message_3_text_html": "Every piece arrives in a gift box"
+      "message_2_text_html": "Free ring resizing",
+      "message_3_text_html": "Every piece gift boxed"
     },
     "collection_list": {
       "heading": "Shop by category"
@@ -482,6 +490,27 @@
     },
     "not_found": {
       "label": "Object 404: not on display"
+    },
+    "terms": {
+      "gold": "Gold",
+      "lapis": "Lapis",
+      "rings": "Rings",
+      "pearl": "Pearl",
+      "pearls": "Pearls",
+      "necklaces": "Necklaces",
+      "earrings": "Earrings",
+      "bracelets": "Bracelets",
+      "watches": "Watches",
+      "silver": "Silver",
+      "care": "Care",
+      "guides": "Guides",
+      "materials": "Materials",
+      "sizing": "Sizing",
+      "styling": "Styling",
+      "diamonds": "Diamonds",
+      "gemstones": "Gemstones",
+      "bridal": "Bridal",
+      "gifts": "Gifts"
     }
   }
 }

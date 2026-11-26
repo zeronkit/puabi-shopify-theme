@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Puabi",
-    "theme_version": "1.0.0",
+    "theme_version": "1.1.0",
     "theme_author": "ZeronKit",
     "theme_documentation_url": "https://zeronkit.com/themes/",
     "theme_support_url": "https://zeronkit.com/legal/"
@@ -549,6 +549,12 @@
         "id": "logo_social",
         "label": "t:labels.logo_social",
         "info": "t:info.logo_social"
+      },
+      {
+        "type": "text",
+        "id": "store_email",
+        "label": "t:labels.store_email",
+        "info": "t:info.store_email"
       }
     ]
   },

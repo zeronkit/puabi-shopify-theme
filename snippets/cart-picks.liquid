@@ -12,7 +12,7 @@
 -%}
 {%- if picks.size > 0 -%}
   <div class="cl-minis">
-    <p class="cl-eyebrow cl-minis__head">{{ 'cart.suggestions' | t }}</p>
+    <p class="cl-eyebrow cl-minis__head">{{ 'search.you_may_like' | t }}</p>
     <ul class="cl-minis" role="list">
       {%- for product in picks limit: limit -%}
         <li>

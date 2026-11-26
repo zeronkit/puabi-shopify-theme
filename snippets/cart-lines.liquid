@@ -44,23 +44,22 @@
           <p class="cl-line__plan cl-small">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
         {%- endif -%}
 
-        <div class="cl-line__price cl-small">
-          {%- if item.original_price != item.final_price -%}
-            <span class="cl-visually-hidden">{{ 'products.price.regular' | t }}</span>
-            <s class="cl-muted">{{ item.original_price | money }}</s>
-            <span class="cl-visually-hidden">{{ 'products.price.sale' | t }}</span>
-            <span>{{ item.final_price | money }}</span>
-          {%- else -%}
-            <span>{{ item.original_price | money }}</span>
-          {%- endif -%}
-          {%- if item.unit_price_measurement -%}
-            <span class="cl-price__unit">
-              {{ item.unit_price | money }}/
-              {%- if item.unit_price_measurement.reference_value != 1 -%}{{ item.unit_price_measurement.reference_value }}{%- endif -%}
-              {{ item.unit_price_measurement.reference_unit }}
-            </span>
-          {%- endif -%}
-        </div>
+        {%- comment -%} The line total sits once on the right; the price of one piece only shows when there are several. {%- endcomment -%}
+        {%- if item.quantity > 1 or item.unit_price_measurement -%}
+          <div class="cl-line__price cl-small cl-muted">
+            {%- if item.quantity > 1 -%}
+              {%- assign each_money = item.final_price | money -%}
+              <span>{{ 'cart.price_each' | t: price: each_money }}</span>
+            {%- endif -%}
+            {%- if item.unit_price_measurement -%}
+              <span class="cl-price__unit">
+                {{ item.unit_price | money }}/
+                {%- if item.unit_price_measurement.reference_value != 1 -%}{{ item.unit_price_measurement.reference_value }}{%- endif -%}
+                {{ item.unit_price_measurement.reference_unit }}
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
 
         {%- if item.line_level_discount_allocations.size > 0 -%}
           <ul class="cl-line__discounts" role="list">
@@ -92,8 +91,10 @@
 
       <div class="cl-line__total">
         {%- if item.original_line_price != item.final_line_price -%}
+          <span class="cl-visually-hidden">{{ 'products.price.regular' | t }}</span>
           <s class="cl-muted cl-small">{{ item.original_line_price | money }}</s>
         {%- endif -%}
+        {%- if item.original_line_price != item.final_line_price -%}<span class="cl-visually-hidden">{{ 'products.price.sale' | t }}</span>{%- endif -%}
         <span>{{ item.final_line_price | money }}</span>
       </div>
     </li>

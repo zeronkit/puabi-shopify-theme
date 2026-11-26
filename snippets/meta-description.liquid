@@ -1,0 +1,54 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Prints the meta description: the page's own description first, then the shop or collection description,
+  then a short theme text from the locale files for pages that have none (home, collections list, collection, blog,
+  search, cart, pages, policies, 404). Products and articles fall back to their own text.
+{%- endcomment -%}
+{%- liquid
+  assign free_from = settings.free_shipping_threshold | default: 0 | times: 100
+  assign free_from_money = free_from | money_without_trailing_zeros
+  assign out = page_description | strip_html | strip
+  if out == blank
+    case request.page_type
+      when 'index'
+        assign out = shop.description | strip_html | strip
+        if out == blank
+          assign out = 'general.meta.home' | t: shop: shop.name
+        endif
+      when 'list-collections'
+        assign out = 'general.meta.collections' | t: shop: shop.name, amount: free_from_money
+      when 'collection'
+        assign out = collection.description | strip_html | strip | truncatewords: 30
+        if out == blank
+          assign out = 'general.meta.collection' | t: title: collection.title, shop: shop.name, amount: free_from_money
+        endif
+      when 'blog'
+        assign out = 'general.meta.blog' | t: title: blog.title, shop: shop.name
+      when 'search'
+        assign out = 'general.meta.search' | t: shop: shop.name
+      when 'cart'
+        assign out = 'general.meta.cart' | t: shop: shop.name, amount: free_from_money
+      when 'product'
+        assign out = product.description | strip_html | strip | truncatewords: 30
+      when 'article'
+        assign out = article.excerpt_or_content | strip_html | strip | truncatewords: 30
+      when 'page'
+        assign out = page.content | strip_html | strip | truncatewords: 30
+        if out == blank
+          assign out = 'general.meta.page' | t: title: page.title, shop: shop.name
+        endif
+      when 'policy'
+        assign out = 'general.meta.policy' | t: title: page_title, shop: shop.name
+      when '404'
+        assign out = 'general.meta.not_found' | t: shop: shop.name
+      when 'password'
+        assign out = 'general.meta.password' | t: shop: shop.name
+      else
+        assign out = shop.description | strip_html | strip
+        if out == blank
+          assign out = 'general.meta.home' | t: shop: shop.name
+        endif
+    endcase
+  endif
+  echo out | escape
+-%}

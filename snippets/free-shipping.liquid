@@ -1,0 +1,32 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  Free delivery progress for the cart page and drawer.
+  Uses Theme settings > Cart > Free delivery from, which should match the free rate in Settings > Shipping and delivery.
+  0 or empty hides the bar, and so does a cart with nothing to deliver (only gift cards).
+{%- endcomment -%}
+{%- liquid
+  assign free_from = settings.free_shipping_threshold | default: 0 | times: 100 | round
+  if free_from > 0
+    assign subtotal = cart.items_subtotal_price
+    assign remaining = free_from | minus: subtotal
+    assign percent = subtotal | times: 100 | divided_by: free_from
+    if percent > 100
+      assign percent = 100
+    endif
+  endif
+-%}
+{%- if free_from > 0 and cart.item_count > 0 and cart.requires_shipping -%}
+  <div class="pb-freeship{% if remaining <= 0 %} is-done{% endif %}">
+    <p class="pb-freeship__text" role="status">
+      {%- if remaining > 0 -%}
+        {%- assign remaining_money = remaining | money -%}
+        <span>{{ 'cart.free_shipping.remaining_html' | t: amount: remaining_money }}</span>
+      {%- else -%}
+        <span class="cl-lozenge" aria-hidden="true"></span>{{ 'cart.free_shipping.done' | t }}
+      {%- endif -%}
+    </p>
+    <span class="pb-freeship__track" role="progressbar" aria-label="{{ 'cart.free_shipping.label' | t }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ percent }}">
+      <span class="pb-freeship__fill" style="inline-size: {{ percent }}%;"></span>
+    </span>
+  </div>
+{%- endif -%}

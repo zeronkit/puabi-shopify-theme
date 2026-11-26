@@ -2,7 +2,7 @@
 {%- comment -%}
   Product form: selling plans, quantity, add to cart, accelerated checkout,
   Shop Pay Installments banner and pickup availability.
-  Params: product, variant, section_id, show_checkout, show_pickup, show_quantity, hide_stock (optional)
+  Params: product, variant, section_id, show_checkout (never on gift cards), show_pickup, show_quantity, hide_stock (optional)
 {%- endcomment -%}
 {%- assign form_id = 'ProductForm-' | append: section_id -%}
 <cl-product-form>
@@ -48,7 +48,7 @@
       </button>
     </div>
 
-    {%- if show_checkout -%}
+    {%- if show_checkout and product.gift_card? == false -%}
       <div class="cl-buy__checkout">{{ form | payment_button }}</div>
     {%- endif -%}
 

@@ -12,7 +12,7 @@
     </header>
     {%- if article.image -%}
       <div class="cl-article__image cl-bezel">
-        {% render 'image', image: article.image, sizes: '(min-width: 990px) 860px, 100vw', eager: true %}
+        {% render 'image', image: article.image, sizes: '(min-width: 990px) 860px, 100vw', eager: true, alt_fallback: article.title %}
       </div>
     {%- endif -%}
     <div class="cl-rte cl-article__content">{{ article.content }}</div>
@@ -21,7 +21,7 @@
       {%- if article.tags.size > 0 -%}
         <ul class="cl-dots" role="list" aria-label="{{ 'blogs.tags' | t }}">
           {%- for tag in article.tags -%}
-            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>
+            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{% render 'term-label', term: tag %}</a></li>
           {%- endfor -%}
         </ul>
       {%- endif -%}

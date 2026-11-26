@@ -174,7 +174,16 @@
   if block.settings.content != blank
     assign bt_content = block.settings.content
   endif
+  # A gift card is sent by email: no delivery folds, sizing, engraving or certificate blocks, and no Buy it now.
+  assign gift_skip = false
+  if product.gift_card?
+    case block.type
+      when 'size_guide', 'personalise', 'assurance', 'collapsible'
+        assign gift_skip = true
+    endcase
+  endif
 -%}
+        {%- if gift_skip -%}{%- continue -%}{%- endif -%}
         {%- case block.type -%}
           {%- when '@app' -%}
             {% render block %}
@@ -208,19 +217,8 @@
 
           {%- when 'price' -%}
             <div class="cl-pdp__price" data-cl-swap="price-{{ block.id }}" {{ block.shopify_attributes }}>
-              {% render 'price', product: product, variant: variant, class: 'cl-price--large' %}
-              {%- comment -%} One short delivery line here; the full delivery and returns text lives in its fold. {%- endcomment -%}
-              {%- liquid
-                assign free_from = settings.free_shipping_threshold | default: 0 | times: 100
-                assign free_from_money = free_from | money_without_trailing_zeros
-              -%}
-              {%- if cart.taxes_included or free_from > 0 or shop.shipping_policy.body != blank -%}
-                <p class="cl-small cl-muted cl-pdp__delivery">
-                  {%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{% endif %}
-                  {%- if free_from > 0 %} {{ 'products.delivery_line' | t: amount: free_from_money }}
-                  {%- elsif shop.shipping_policy.body != blank %} {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}{% endif -%}
-                </p>
-              {%- endif -%}
+              {% render 'price', product: product, variant: variant, class: 'cl-price--large', badge: true %}
+              {% render 'pdp-delivery', product: product %}
             </div>
 
           {%- when 'divider' -%}
@@ -254,6 +252,7 @@
                 variant: variant,
                 section_id: section.id,
                 show_checkout: block.settings.show_dynamic_checkout,
+                hide_stock: product.gift_card?,
                 show_pickup: block.settings.show_pickup,
                 show_quantity: block.settings.show_quantity
               %}

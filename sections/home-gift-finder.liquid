@@ -89,7 +89,7 @@
           aria-labelledby="GiftTab-{{ block.id }}"
           tabindex="0"
         >
-          <ul class="cl-grid cl-grid--{{ section.settings.columns }} cl-grid--m2" role="list">
+          {%- capture gift_cards -%}
             {%- for product in source.products limit: 50 -%}
               {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
               {%- if product.price >= min_cents -%}
@@ -99,7 +99,23 @@
                 {%- endif -%}
               {%- endif -%}
             {%- endfor -%}
-          </ul>
+          {%- endcapture -%}
+          {%- liquid
+            comment
+              An odd number of pieces would leave an empty cell, so three pieces sit in three columns
+              and on phones an odd row scrolls sideways instead.
+            endcomment
+            assign gift_cols = section.settings.columns
+            assign gift_odd = shown | modulo: 2
+            if gift_odd == 1 and shown > 1
+              assign gift_cols = 3
+            endif
+          -%}
+          {%- if shown > 0 -%}
+            <ul class="cl-grid cl-grid--{{ gift_cols }} cl-grid--m2{% if gift_odd == 1 and shown > 1 %} cl-gifts__grid--odd{% endif %}" role="list">
+              {{- gift_cards -}}
+            </ul>
+          {%- endif -%}
           {%- if shown == 0 -%}
             <p class="cl-muted cl-gifts__empty">{{ 'sections.home.gifts_empty' | t }}</p>
             <a class="cl-button cl-button--ghost" href="{{ routes.all_products_collection_url }}">{{ 'sections.home.gifts_browse' | t }}</a>

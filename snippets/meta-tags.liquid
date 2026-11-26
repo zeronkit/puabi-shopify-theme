@@ -3,7 +3,7 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = description | default: page_description | default: shop.description | default: shop.name
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
@@ -16,7 +16,7 @@
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
-<meta property="og:description" content="{{ og_description | escape }}">
+<meta property="og:description" content="{{ og_description | escape_once }}">
 {%- if page_image -%}
   <meta property="og:image" content="http:{{ page_image | image_url: width: 1200 }}">
   <meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200 }}">
@@ -38,7 +38,7 @@
   <meta name="twitter:site" content="@{{ twitter_handle | remove: '@' | escape }}">
 {%- endif -%}
 <meta name="twitter:title" content="{{ og_title | escape }}">
-<meta name="twitter:description" content="{{ og_description | escape }}">
+<meta name="twitter:description" content="{{ og_description | escape_once }}">
 {%- if request.page_type == 'index' -%}
   {%- capture search_target -%}{{ request.origin }}{{ routes.search_url }}?q={search_term_string}{%- endcapture -%}
   <script type="application/ld+json">
@@ -63,6 +63,34 @@
         "target": {{ search_target | json }},
         "query-input": "required name=search_term_string"
       }
+    }
+  </script>
+{%- endif -%}
+{%- if request.page_type == 'product' -%}
+  {%- liquid
+    assign crumb_collection = collection
+    if crumb_collection == blank
+      for c in product.collections
+        if c.handle != 'all' and c.handle != 'frontpage'
+          assign crumb_collection = c
+          break
+        endif
+      endfor
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ 'general.breadcrumb_home' | t | json }}, "item": {{ request.origin | append: routes.root_url | json }} },
+        {%- if crumb_collection != blank -%}
+          { "@type": "ListItem", "position": 2, "name": {{ crumb_collection.title | json }}, "item": {{ request.origin | append: crumb_collection.url | json }} },
+          { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
+        {%- else -%}
+          { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
+        {%- endif -%}
+      ]
     }
   </script>
 {%- endif -%}

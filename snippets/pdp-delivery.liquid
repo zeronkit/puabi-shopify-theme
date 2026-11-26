@@ -1,0 +1,19 @@
+{%- comment -%} Puabi theme by ZeronKit (https://zeronkit.com). Free theme - not for resale or redistribution. © 2026 ZeronKit. {%- endcomment -%}
+{%- comment -%}
+  One short delivery line under the product price; the full delivery and returns text lives in its fold.
+  A gift card is sent by email, so it gets no delivery line.
+  Params: product
+{%- endcomment -%}
+{%- unless product.gift_card? -%}
+{%- liquid
+  assign free_from = settings.free_shipping_threshold | default: 0 | times: 100
+  assign free_from_money = free_from | money_without_trailing_zeros
+-%}
+{%- if cart.taxes_included or free_from > 0 or shop.shipping_policy.body != blank -%}
+  <p class="cl-small cl-muted cl-pdp__delivery">
+    {%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{% endif %}
+    {%- if free_from > 0 %} {{ 'products.delivery_line' | t: amount: free_from_money }}
+    {%- elsif shop.shipping_policy.body != blank %} {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}{% endif -%}
+  </p>
+{%- endif -%}
+{%- endunless -%}
