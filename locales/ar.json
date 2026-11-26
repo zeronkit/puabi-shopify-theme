@@ -146,7 +146,7 @@
     "colour_map": "أسود:black,أبيض:white,رمادي:grey,أخضر:green,أرجواني:purple,بنفسجي:purple,أحمر:red,أزرق:blue,كحلي:navy,بيج:beige,بني:brown,وردي:pink,ذهبي:gold,فضي:silver,كريمي:cream,زيتوني:olive,خاكي:khaki,أصفر:yellow,برتقالي:orange,سماوي:sky blue,عاجي:ivory,جملي:camel,رملي:sand,noir:black,blanc:white,gris:grey,vert:green,rouge:red,bleu:blue,marine:navy,rose:pink,jaune:yellow,beige:beige,marron:brown,violet:purple,doré:gold,argenté:silver,crème:cream,negro:black,blanco:white,gris:grey,verde:green,rojo:red,azul:blue,marino:navy,rosa:pink,amarillo:yellow,marrón:brown,morado:purple,dorado:gold,plateado:silver,crema:cream,schwarz:black,weiß:white,weiss:white,grau:grey,grün:green,rot:red,blau:blue,marineblau:navy,gelb:yellow,braun:brown,lila:purple,golden:gold,silbern:silver",
     "option_names": {
       "colour": "اللون,لون,الألوان,Color,Colour",
-      "size": "المقاس,مقاس,الحجم,Size",
+      "size": "المقاس,مقاس,الحجم,مقاس الخاتم,مقاس الإصبع,Size,Ring size",
       "metal": "المعدن,معدن,الخامة,Metal,Material,Finish",
       "stone": "الحجر,حجر,الحجر الكريم,Stone,Gemstone"
     },
