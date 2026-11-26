@@ -653,7 +653,7 @@ Many of your shoppers will see the store on a phone. Every section has its own p
 
 **Metal options show as plain buttons.** Check that the option name is in `Option names shown as tiles` in the `Variant picker` block.
 
-**The size guide link does not show.** The product needs a size option named as in `Size option names` in the `Size guide` block. Or turn off `Only show when the product has a size option`. If it shows in English but not in Arabic, your size option is translated, for example as مقاس الخاتم. Add the translated name to `Size option names`, separated by a comma.
+**The size guide link does not show.** The link needs a size option with a name from `Size option names` in the `Size guide` block, or you can turn off `Only show when the product has a size option`. On the Arabic store the theme knows the usual Arabic names by itself: المقاس, مقاس, الحجم, مقاس الخاتم and مقاس الإصبع. If you gave your size option another Arabic name, add that name to `Size option names` after a comma.
 
 **Engraving shows on products that can't be engraved.** Set `Only for products with this tag` and tag the products that can be engraved. Or set the `puabi.engravable` metafield to false on the others.
 
@@ -703,6 +703,7 @@ Fixed:
 - The cart no longer says shipping is calculated at checkout when delivery is free.
 - The contact page no longer shows an email address that isn't yours.
 - Filter groups with one real choice are left out, and every button is at least 44 pixels on touch screens.
+- On the Arabic store, rings whose size option you translated as مقاس الخاتم or مقاس الإصبع show the size guide link.
 
 To update, follow 2.3. If you copy your old `templates` files into the new theme, choose the new layouts by hand in the editor: `Centred vitrine, details under the picture` for the product, `Display cases, two large then three` for related products and New in the treasury, and `One wide case, facts above the form` for contact.
 
