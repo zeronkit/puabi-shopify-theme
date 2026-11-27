@@ -1,5 +1,88 @@
 # Changelog
 
+## 1.1.2 (2026-11-26)
+
+A small fix after the owner's second review of the Puabi Studio demo store on 26 November 2026. The review measured the descriptions that search engines and social media show for every page.
+
+### Changed
+
+- **Search descriptions are at most 155 characters** (the meta description, og:description and twitter:description). A longer text is cut at the last whole word, with no comma or colon left at the end, and ends with "…". A short SEO description you wrote yourself stays exactly as it is. Why: when a page has no SEO description, Shopify uses the first 320 characters of the page text, and the review found 27 pages over 160 characters (home, contact, the gift card, content pages and journal stories in both languages). Search engines cut such text themselves, often in the middle of a word. Now 0 pages are over 155.
+- Paragraphs, headings and table cells of the page text are joined with a space in the description, so sentences no longer run together (for example "ring.It arrives" is now "ring. It arrives").
+- Tip: for the best result, write your own SEO description in the page, product or story editor (Search engine listing), up to 155 characters.
+
+The footer links were measured again on phones, touch screens and desktop in English and Arabic: every one already has a tap area of at least 44 px since 1.1.1, so they are unchanged.
+
+### How to update your store
+
+1. In Online Store > Themes, open the menu of your current Puabi theme and choose Duplicate, so you keep a backup.
+2. Choose Add theme > Upload zip file and upload `puabi-1.1.2.zip`. It is added as an unpublished theme.
+3. Copy your settings: in the new theme, open Customize and set your logo, colours, menus and section texts again, or copy `config/settings_data.json` and your `templates/*.json` from the old theme with Edit code.
+4. No new settings. Preview the home page, a product, a page and a story in English and Arabic, then publish.
+
+### الإصدار 1.1.2 (26 نوفمبر 2026)
+
+إصلاح صغير بعد المراجعة الثانية لصاحب المتجر لمتجر Puabi Studio التجريبي في 26 نوفمبر 2026. قاست المراجعة الوصف الذي تعرضه محركات البحث ومواقع التواصل لكل صفحة.
+
+**تغيّر**
+
+- **وصف البحث لا يزيد على 155 حرفًا** (وصف الصفحة ووصف المشاركة في og وtwitter). النص الأطول يُقطع عند آخر كلمة كاملة، بلا فاصلة أو نقطتين في آخره، وينتهي بعلامة «…». وصف محركات البحث القصير الذي كتبته بنفسك يبقى كما هو تمامًا. السبب: عندما لا يكون للصفحة وصف خاص، يستخدم Shopify أول 320 حرفًا من نصها، ووجدت المراجعة 27 صفحة تزيد على 160 حرفًا (الرئيسية والتواصل وبطاقة الهدايا وصفحات المحتوى والمقالات باللغتين). الآن لا توجد صفحة تزيد على 155 حرفًا.
+- الفقرات والعناوين وخانات الجداول في نص الصفحة تُفصل بمسافة في الوصف، فلا تلتصق الجمل ببعضها.
+- نصيحة: للحصول على أفضل نتيجة اكتب وصفًا خاصًا في محرر الصفحة أو المنتج أو المقال (قائمة محركات البحث) لا يزيد على 155 حرفًا.
+
+روابط التذييل قيست من جديد على الهاتف وشاشات اللمس وسطح المكتب بالعربية والإنجليزية، وكلها بمساحة ضغط لا تقل عن 44 بكسل منذ الإصدار 1.1.1، فبقيت كما هي.
+
+**طريقة التحديث**
+
+1. من المتجر الإلكتروني > القوالب، اختر «نسخ» للقالب الحالي لتحتفظ بنسخة احتياطية.
+2. اختر إضافة قالب > رفع ملف zip وارفع `puabi-1.1.2.zip`.
+3. انقل إعداداتك: الشعار والألوان والقوائم ونصوص الأقسام، أو انسخ `config/settings_data.json` وملفات `templates/*.json` من القالب القديم.
+4. لا توجد إعدادات جديدة. عاين الصفحات بالعربية والإنجليزية ثم انشر القالب.
+
+## 1.1.1 (2026-11-26)
+
+A small update after the owner's review of the Puabi Studio demo store on 26 November 2026. The review checked how pages look when shared, the browser tab icon, the data search engines read, and the size of every tap target.
+
+### Added
+
+- **Default share image** (Theme settings > Brand assets). When a page is shared on social media, it shows the page's own picture (product, collection, story). Pages without one (home, about, contact, FAQ, policies, the journal) now show this picture, or the brand logo when it is empty. Why: the review found pages that shared with no picture at all. Use 1200 x 630 px.
+- **Phone home screen icon.** The favicon (Theme settings > Brand assets > Favicon) is now also used as the 180 px apple-touch-icon. Why: saving the store to a phone home screen showed a blank square. Use a square image of at least 180 x 180 px.
+- **Structured data for search engines**: collection pages now describe the collection and the pieces shown (CollectionPage with an ItemList), the journal describes its stories (Blog), and each story is a BlogPosting with author, dates, picture and publisher. Product, breadcrumb, organisation and website data stay as they were. Why: the review found no data on collection and journal pages.
+
+### Changed
+
+- **Every tap target is at least 44 x 44 px on every screen**, not only on phones and touch screens: the announcement pause and close buttons, the store name link, footer and policy links, size chips and piece names in the display cases, filter tray chips and journal tags. Why: the review counted many small targets on desktop and on large touch screens that report a mouse. Links inside running text keep their size, as accessibility guidelines allow.
+- The organisation data on the home page uses the favicon as the logo when no brand logo is set.
+
+### How to update your store
+
+1. In Online Store > Themes, open the menu of your current Puabi theme and choose Duplicate, so you keep a backup.
+2. Choose Add theme > Upload zip file and upload `puabi-1.1.1.zip`. It is added as an unpublished theme.
+3. Copy your settings: in the new theme, open Customize and set your logo, colours, menus and section texts again, or copy `config/settings_data.json` and your `templates/*.json` from the old theme with Edit code.
+4. New setting: Theme settings > Brand assets > Default share image. Check that Favicon is set there too.
+5. Preview the home page, a collection, a product, the journal and a story in English and Arabic, then publish.
+
+### الإصدار 1.1.1 (26 نوفمبر 2026)
+
+تحديث صغير بعد مراجعة صاحب المتجر لمتجر Puabi Studio التجريبي في 26 نوفمبر 2026. فحصت المراجعة شكل الصفحات عند مشاركتها، وأيقونة تبويب المتصفح، والبيانات التي تقرؤها محركات البحث، وحجم كل عنصر يُضغط عليه.
+
+**أضيف**
+
+- **صورة المشاركة الافتراضية** (إعدادات القالب > أصول العلامة): عند مشاركة صفحة تظهر صورتها الخاصة (منتج أو مجموعة أو مقال)، والصفحات التي ليست لها صورة (الرئيسية، من نحن، التواصل، الأسئلة الشائعة، السياسات، المدونة) تظهر بهذه الصورة، أو بشعار العلامة إذا تُركت فارغة. السبب: وجدت المراجعة صفحات تُشارك بلا صورة. استخدم صورة بحجم 1200 × 630 بكسل.
+- **أيقونة الشاشة الرئيسية للهاتف**: أيقونة الموقع تُستخدم الآن أيضًا بحجم 180 بكسل. استخدم صورة مربعة لا تقل عن 180 × 180 بكسل.
+- **بيانات منظمة لمحركات البحث**: صفحات المجموعات تصف المجموعة والقطع المعروضة، والمدونة تصف مقالاتها، وكل مقال فيه الكاتب والتاريخ والصورة والناشر. بيانات المنتج ومسار التنقل والمتجر باقية كما هي.
+
+**تغيّر**
+
+- **كل عنصر يُضغط عليه بحجم 44 × 44 بكسل على الأقل في كل الشاشات**، لا في الهاتف وشاشات اللمس فقط. الروابط داخل النصوص تبقى بحجمها كما تسمح إرشادات سهولة الوصول.
+
+**طريقة التحديث**
+
+1. من المتجر الإلكتروني > القوالب، اختر «نسخ» للقالب الحالي لتحتفظ بنسخة احتياطية.
+2. اختر إضافة قالب > رفع ملف zip وارفع `puabi-1.1.1.zip`.
+3. انقل إعداداتك: الشعار والألوان والقوائم ونصوص الأقسام، أو انسخ `config/settings_data.json` وملفات `templates/*.json` من القالب القديم.
+4. الإعداد الجديد: إعدادات القالب > أصول العلامة > صورة المشاركة الافتراضية، وتأكد من ضبط أيقونة الموقع هناك أيضًا.
+5. عاين الصفحات بالعربية والإنجليزية ثم انشر القالب.
+
 ## 1.1.0 (2026-11-26)
 
 Review fixes and new page layouts for the Puabi theme. Four store reviews found the same weak spots in every ZeronKit theme, and the Puabi Studio review found a few of its own. A layout review then found that many Puabi pages used the same arrangement as other themes. This release fixes both: every page is now arranged around one idea, symmetry and display, the way a treasury hall shows one precious object at a time in its own case.

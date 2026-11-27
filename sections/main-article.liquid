@@ -78,8 +78,33 @@
       </section>
     {%- endif -%}
   </div>
+  {%- assign post_image = article.image | default: settings.share_image -%}
+  {%- assign org_logo = settings.logo_social | default: settings.favicon -%}
   <script type="application/ld+json">
-    {{ article | structured_data }}
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ article.title | truncate: 110 | json }},
+      "url": {{ request.origin | append: article.url | json }},
+      "mainEntityOfPage": {{ request.origin | append: article.url | json }},
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+      "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+      "author": { "@type": "Person", "name": {{ article.author | default: shop.name | json }} },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }}
+        {%- if org_logo != blank -%},
+          "logo": { "@type": "ImageObject", "url": {{ org_logo | image_url: width: 600 | prepend: 'https:' | json }} }
+        {%- endif %}
+      },
+      "isPartOf": { "@type": "Blog", "name": {{ blog.title | json }}, "url": {{ request.origin | append: blog.url | json }} }
+      {%- if post_image != blank -%},
+        "image": {{ post_image | image_url: width: 1200 | prepend: 'https:' | json }}
+      {%- endif -%}
+      {%- if article.excerpt_or_content != blank -%},
+        "description": {{ article.excerpt_or_content | strip_html | strip | truncatewords: 40 | json }}
+      {%- endif %}
+    }
   </script>
 </article>
 

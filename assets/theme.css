@@ -1207,8 +1207,8 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 
 @media (min-width: 990px) { .cl-header--editorial .cl-header__logo-img { inline-size: calc(var(--cl-logo-w, 120px) * 1.6); } }
 
-/* ---------- Phones and every touch screen: every tap target at least 44px ---------- */
-@media (max-width: 749px), (pointer: coarse) {
+/* ---------- Every screen: every tap target at least 44px ---------- */
+@media all {
   .cl-announce__control { inline-size: 2.75rem; block-size: 2.75rem; }
   .cl-header__menu { min-inline-size: 2.75rem; justify-content: center; }
   .cl-header__logo-link { min-block-size: 2.75rem; align-items: center; }
@@ -1405,7 +1405,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .pb-case__add { opacity: 0; transform: translateY(-0.3rem); }
   .pb-case:hover .pb-case__add, .pb-case:focus-within .pb-case__add { opacity: 1; transform: none; }
 }
-@media (max-width: 749px), (pointer: coarse) { .pb-case__choice { min-inline-size: 2.75rem; min-block-size: 2.75rem; } .pb-case__name a { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; } }
+@media all { .pb-case__choice { min-inline-size: 2.75rem; min-block-size: 2.75rem; } .pb-case__name a { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; } }
 
 /* Cases in a rhythm of two large, then three smaller, centred on a twelve column floor */
 .pb-cases { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 2.5vw, 2.25rem); }
@@ -1448,6 +1448,6 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 .pb-foot--letter .pb-foot__row { justify-content: center; gap: 1rem 2rem; }
 .pb-foot--letter .pb-foot__base, .pb-foot--letter .pb-foot__base .cl-footer__legal { justify-content: center; text-align: center; }
 .pb-foot--letter .cl-footer__policies { justify-content: center; }
-@media (max-width: 749px), (pointer: coarse) { .cl-announce__item a { display: inline-flex; align-items: center; min-block-size: 2.75rem; } }
+@media all { .cl-announce__item a { display: inline-flex; align-items: center; min-block-size: 2.75rem; } }
 
 .pb-words .cl-pill, .pb-vit__discovery .cl-pill { min-inline-size: 2.75rem; justify-content: center; }

@@ -334,7 +334,7 @@
   .pb-tray__chips::-webkit-scrollbar { display: none; }
   .pb-tray__chip { min-block-size: 2.75rem; }
 }
-@media (pointer: coarse) { .pb-tray__chip { min-block-size: 2.75rem; } }
+.pb-tray__chip { min-block-size: 2.75rem; }
 
 /* Pagination: a centred line of numbers between lozenges */
 .cl-pagination ul { align-items: center; gap: 0; }

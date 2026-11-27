@@ -3,11 +3,40 @@
   Prints the meta description: the page's own description first, then the shop or collection description,
   then a short theme text from the locale files for pages that have none (home, collections list, collection, blog,
   search, cart, pages, policies, 404). Products and articles fall back to their own text.
+  Search engines show about 155 characters, so a longer text is cut at the last whole word (no trailing comma,
+  colon or other mark) and ends with an ellipsis. A short description of the store's own stays as it is.
 {%- endcomment -%}
 {%- liquid
   assign free_from = settings.free_shipping_threshold | default: 0 | times: 100
   assign free_from_money = free_from | money_without_trailing_zeros
-  assign out = page_description | strip_html | strip
+  assign max_chars = 155
+
+  # Own text of the page with a space at every block end, so sentences of separate paragraphs do not run together
+  assign body = ''
+  case request.page_type
+    when 'product'
+      assign body = product.description
+    when 'article'
+      assign body = article.content
+    when 'page'
+      assign body = page.content
+    when 'collection'
+      assign body = collection.description
+  endcase
+  assign body = body | newline_to_br | strip_newlines | replace: '</p>', ' </p>' | replace: '<br', ' <br' | replace: '</li>', ' </li>' | replace: '</h2>', ' </h2>' | replace: '</h3>', ' </h3>' | replace: '</h4>', ' </h4>' | replace: '</div>', ' </div>' | replace: '</summary>', ' </summary>' | replace: '</td>', ' </td>' | replace: '</th>', ' </th>' | replace: '</tr>', ' </tr>' | replace: '</blockquote>', ' </blockquote>'
+  assign body = body | strip_html | replace: '&nbsp;', ' ' | split: ' ' | join: ' '
+
+  assign out = page_description | newline_to_br | strip_newlines | replace: '<br />', ' ' | strip_html | replace: '&nbsp;', ' ' | split: ' ' | join: ' '
+  if out.size > max_chars and body != blank
+    # Shopify fills a missing SEO description with the start of the page text, block ends glued; use the spaced text then
+    # (a short description of the store's own is never replaced)
+    assign glued = body | remove: ' ' | slice: 0, 40
+    assign out_glued = out | remove: ' ' | slice: 0, 40
+    if glued == out_glued
+      assign out = body
+    endif
+  endif
+
   if out == blank
     case request.page_type
       when 'index'
@@ -18,7 +47,7 @@
       when 'list-collections'
         assign out = 'general.meta.collections' | t: shop: shop.name, amount: free_from_money
       when 'collection'
-        assign out = collection.description | strip_html | strip | truncatewords: 30
+        assign out = body
         if out == blank
           assign out = 'general.meta.collection' | t: title: collection.title, shop: shop.name, amount: free_from_money
         endif
@@ -29,11 +58,14 @@
       when 'cart'
         assign out = 'general.meta.cart' | t: shop: shop.name, amount: free_from_money
       when 'product'
-        assign out = product.description | strip_html | strip | truncatewords: 30
+        assign out = body
       when 'article'
-        assign out = article.excerpt_or_content | strip_html | strip | truncatewords: 30
+        assign out = article.excerpt | newline_to_br | strip_newlines | replace: '<br />', ' ' | strip_html
+        if out == blank
+          assign out = body
+        endif
       when 'page'
-        assign out = page.content | strip_html | strip | truncatewords: 30
+        assign out = body
         if out == blank
           assign out = 'general.meta.page' | t: title: page.title, shop: shop.name
         endif
@@ -49,6 +81,37 @@
           assign out = 'general.meta.home' | t: shop: shop.name
         endif
     endcase
+  endif
+
+  # Common entities back to characters, so the count is the count a reader sees and no entity is cut in half
+  assign out = out | replace: '&amp;', '&' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&rsquo;', '’' | replace: '&lsquo;', '‘' | replace: '&ldquo;', '“' | replace: '&rdquo;', '”' | replace: '&hellip;', '…' | replace: '&lt;', '<' | replace: '&gt;', '>' | split: ' ' | join: ' '
+
+  if out.size > max_chars
+    # Room for the ellipsis, then back to the last whole word
+    assign keep = max_chars | minus: 1
+    assign cut = out | slice: 0, keep
+    assign next_char = out | slice: keep, 1
+    assign last_char = cut | slice: -1, 1
+    if next_char != ' ' and last_char != ' '
+      assign last_word = cut | split: ' ' | last
+      assign keep = cut.size | minus: last_word.size
+      if keep > 0
+        assign cut = cut | slice: 0, keep
+      endif
+    endif
+    # No comma, colon or other loose mark before the ellipsis
+    assign marks = ',:;.-–(/،؛&'
+    for i in (1..6)
+      assign cut = cut | strip
+      assign tail = cut | slice: -1, 1
+      if tail != blank and marks contains tail
+        assign cut_end = cut.size | minus: 1
+        assign cut = cut | slice: 0, cut_end
+      else
+        break
+      endif
+    endfor
+    assign out = cut | append: '…'
   endif
   echo out | escape
 -%}

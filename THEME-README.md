@@ -14,7 +14,7 @@ Puabi is designed around the treasury of Queen Puabi of Ur, whose tomb in the Ro
 
 ## Installing
 
-1. Download the theme zip (`puabi-1.1.0.zip`).
+1. Download the theme zip (`puabi-1.1.2.zip`).
 2. In Shopify admin go to **Online Store > Themes > Add theme > Upload zip file** and choose the zip.
 3. Click **Customize**, pick a style preset in **Theme settings**, add your menus, logo and collections.
 4. Publish when you are ready.
